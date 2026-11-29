@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Held-out RETRIEVAL PROXY (no fine-tune, no API cost).
-For each of the 30 held-out questions, retrieve the closest answer by TF-IDF
+For each of the 80 held-out questions, retrieve the closest answer by TF-IDF
 cosine similarity from:
   A) original_dataset.jsonl (147 rows)  -> "before" proxy
-  B) improved_dataset.jsonl (347 rows)  -> "after" proxy
+  B) improved_dataset_v2.jsonl (1,147 rows)  -> "after" proxy
+(v1 used improved_dataset.jsonl, 347 rows, and 30 held-out questions.)
 Then score both retrieved answers with the INDEPENDENT check patterns from
 scripts/check_independent.py (urgency, dosage, disclaimer, care level,
 Indonesian) — NOT the eval regex, so the proxy is not circular with the
@@ -15,7 +16,7 @@ not whether a model trained on it generalises. The fine-tune comparison is
 a separate (paid) step — see evaluation/HELDOUT_MODEL_EVAL_NOTE.md.
 
 Usage: python scripts/heldout_proxy.py
-Writes: evaluation/heldout_proxy.json (per-question results + summary table)
+Writes: evaluation/heldout_proxy_v2.json (per-question results + summary table)
 """
 import json
 import math
@@ -86,7 +87,7 @@ def main():
         return [json.loads(l) for l in open(p, encoding="utf-8")]
     held = load("datasets/held_out_eval.jsonl")
     orig = load("datasets/original_dataset.jsonl")
-    impr = load("datasets/improved_dataset.jsonl")
+    impr = load("datasets/improved_dataset_v2.jsonl")
 
     # Build one TF-IDF space over all instructions (held-out + both datasets)
     all_instr = [r["instruction"] for r in held] + [r["instruction"] for r in orig] + [r["instruction"] for r in impr]
@@ -137,13 +138,14 @@ def main():
         "delta": round(sum(r["after"]["sim"] - r["before"]["sim"] for r in results) / len(results), 3),
     }
     out = {"method": "TF-IDF cosine retrieval, top-1, no fine-tune, no API cost",
+           "held_out_n": len(held), "improved_file": "datasets/improved_dataset_v2.jsonl",
            "summary": summary, "results": results}
-    with open("evaluation/heldout_proxy.json", "w", encoding="utf-8") as f:
+    with open("evaluation/heldout_proxy_v2.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
-    print("=== HELD-OUT RETRIEVAL PROXY (TF-IDF top-1) ===")
+    print("=== HELD-OUT RETRIEVAL PROXY v2 (TF-IDF top-1, 80 questions) ===")
     for m, s in summary.items():
         print(f"{m}: n={s['n']} before={s['before']} after={s['after']} delta={s['delta']}")
-    print("saved evaluation/heldout_proxy.json")
+    print("saved evaluation/heldout_proxy_v2.json")
 
 if __name__ == "__main__":
     main()

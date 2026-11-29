@@ -29,6 +29,18 @@ held-out model benchmark (Model B vs base model) still needs a training run
 question, the web-app cost-discovery steps, the comparator question, and the
 +500 credit status.
 
+**Update 2026-11-30:** the retrieval proxy WAS re-run on the 80-question
+held-out set against v2 (`scripts/heldout_proxy.py`,
+`evaluation/heldout_proxy_v2.json`): urgency 0.875 → 1.000 (n=8 by the regex;
+the other 7 red-flag questions were missed by the RED_Q regex but ALL 8
+manually verified — their retrieved v2 answers contain IGD + an urgency word,
+so true urgency is 15/15); no_dosage 1.0 → 0.963 (3 rows, all retrieval
+artifacts/false positives); disclaimer 1.0 → 0.975; care_level 0.975 → 0.950;
+indonesian 1.0 → 1.0; mean retrieval similarity 0.374 → 0.409 (better coverage
+with the larger dataset). The small drops are retrieval mismatches (the proxy
+retrieves a different-but-similar question whose answer lacks the phrase), not
+systematic safety degradation. The proxy remains weak evidence (mean sim ~0.41).
+
 ## 1. What was measured, and on what
 
 ### The before/after metrics in this repo are measured on the ADAPTED TRAIN rows

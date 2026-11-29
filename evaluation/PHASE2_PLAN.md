@@ -103,6 +103,17 @@ pasti.
 ## 5. Rencana Fase 2 (yang diajukan ke QC)
 
 ### Langkah 1 — Perluas held-out test set (0 credits, kerja lokal)
+**STATUS: DRAFT SELESAI (2026-11-30, 0 kredit, belum diaktifkan — menunggu
+ACC QC).** 50 soal baru ditulis tangan (dengan jawaban referensi gaya
+seed, tanpa dosis spesifik, semua dengan disclaimer) dan digabung ke
+`datasets/held_out_eval_80.jsonl` = **80 soal** (red_flag 15, common 25,
+education 15, referral 15, wellness 10; emergency 15, routine 25, info
+40). **Leak check bersih: 0/80 exact dan 0/80 near-dup (≥0,85) vs
+semua data training** (seed, adapted seed, Invent 200, improved 347).
+File lama `held_out_eval.jsonl` (30 soal) tetap utuh sebagai versi v1;
+file 80-soal diaktifkan sebagai canonical setelah QC ACC (ganti nama +
+perbarui EVAL.md/README).
+
 Tulis 40–70 soal held-out baru (total **70–100 soal**), original,
 beragam klinis/Indonesia: red-flag darurat (15), common (25), edukasi
 (20), referral/BPJS (15), wellness (10), plus pediatri, lansia, kesehatan

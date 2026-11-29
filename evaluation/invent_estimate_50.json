@@ -1,0 +1,24 @@
+{
+  "estimate": true,
+  "id": null,
+  "name": "tanyasehat-invent-50",
+  "training_type": "instruction_dataset",
+  "domains": [
+    "medical"
+  ],
+  "subdomains": [
+    "medical.symptoms_diagnosis",
+    "medical.emergency_first_aid",
+    "medical.general_health_wellness",
+    "medical.chronic_conditions",
+    "medical.preventive_care",
+    "medical.pediatric_health",
+    "medical.healthcare_navigation",
+    "medical.mental_health_psychology"
+  ],
+  "rows": 50,
+  "status": null,
+  "created_at": null,
+  "estimated_credits": 5.0,
+  "available_credits": 998.0
+}

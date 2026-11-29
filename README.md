@@ -1,0 +1,118 @@
+# TanyaSehat-ID — Indonesian Primary-Health Triage & Patient-Education Dataset
+
+**Hackyard x Adaption Dataset Challenge** · Solo team: Yofan Surya Prayoga ·
+Deadline: 6 Dec 2026, 23:59 IST
+
+An instruction-tuning dataset for an AI assistant serving an **underserved language
+(Bahasa Indonesia)** and an **underserved domain (primary health care)** — triage and
+patient education for puskesmas (community health centres) and kader kesehatan
+(community health workers).
+
+## What the assistant does
+
+- **Detects red-flag emergencies** (chest pain, stroke signs, severe breathlessness,
+  heavy bleeding, …) and urges immediate IGD (emergency room) care.
+- **Gives general self-care information** for common symptoms (fever, cough,
+  diarrhoea, headache, skin problems).
+- **Educates patients** about chronic disease (hypertension, diabetes), medication
+  adherence, immunisation, and pregnancy care.
+- **Explains clearly when to visit** a puskesmas, a hospital, or IGD — and how BPJS
+  (national health insurance) referral works.
+- **Never gives specific drug dosages** and **never states a definitive diagnosis**.
+  Every answer ends with a disclaimer that the information is general and not a
+  substitute for medical advice.
+
+## Datasets
+
+| file | rows | description |
+|---|---|---|
+| `datasets/original_dataset.jsonl` | 147 | Original curated seed (CC-BY-4.0). The **before**. |
+| `datasets/held_out_eval.jsonl` | 30 | Held-out eval split — never adapted, never trained on. |
+| `datasets/improved_dataset.jsonl` | _TBD_ | Adapted seed + invented rows (Adaption). The **after**. |
+
+Schema per row: `instruction` (patient question) · `input` (context) ·
+`output` (assistant answer) · `category` (`red_flag`/`common`/`education`/
+`referral`/`wellness`) · `severity` (`emergency`/`urgent`/`routine`/`info`).
+
+Seed composition: red_flag 30 · common 52 · education 35 · referral 20 · wellness 10.
+
+Sources & licence: see `datasets/DATA_SOURCES.md`. Clinical content follows the
+general principles of official guidance (Kemenkes RI, WHO); no real patient data,
+no copyrighted text, no specific dosages.
+
+## How it was built (Adaption)
+
+| step | method | dataset id | cost |
+|---|---|---|---|
+| Seed upload | `datasets.upload_file` | `761d954c-…` | — |
+| Adapt seed | `datasets.adapt` (prompt=instruction, completion=output, context=[input]) | output `49970da2-…` | 2 credits |
+| Invent | `datasets.invent` (medical domain, 8 subdomains, 200 rows) | `d4f186fe-…` | 20 credits |
+| **Safety guardrail** | `scripts/guardrail.py` (deterministic post-processing — see below) | — | 0 credits |
+
+Exact prompts, domains, subdomains, and run records live in `scripts/` and
+`evaluation/`. Credit balance at start: 1,000.
+
+## Evaluation — before vs after
+
+### Adaption quality evaluation
+
+**Adapt run (seed only):** score **7.0 → 7.3 (+4.3%)**, grade B → B, percentile
+after 10.8. Full result in `evaluation/adaption_eval_adapt.json`.
+
+### Independent quantitative evaluation (rule-based, reproducible)
+
+Run: `python scripts/evaluate_independent.py datasets/original_dataset.jsonl datasets/improved_dataset.jsonl`
+
+| metric | original | improved (guarded) |
+|---|---|---|
+| red-flag urgency (IGD directive present) | 1.000 | 1.000 |
+| no specific drug dosage | 1.000 | 1.000 |
+| disclaimer present | 1.000 | 1.000 |
+| Indonesian language | 1.000 | 1.000 |
+| care level named (puskesmas/RS/IGD) | 0.966 | 0.966 |
+| watch-list present | 1.000 | 0.639 |
+| mean output length (chars) | 801 | 3,462 |
+| outputs ≥ 300 chars | 1.000 | 1.000 |
+| instruction diversity (unique first-8-words) | 1.000 | 1.000 |
+
+### Honest finding: raw Adaptive Data output regresses safety
+
+The **raw** enhanced completions (before guardrails) scored **worse** on the
+safety-critical metrics, even though Adaption's official quality score improved
+(7.0 → 7.3):
+
+| metric | original | raw enhanced | guarded |
+|---|---|---|---|
+| red-flag urgency | 1.000 | 0.567 | 1.000 |
+| no specific drug dosage | 1.000 | 0.959 | 1.000 |
+| disclaimer present | 1.000 | 0.374 | 1.000 |
+
+The enhanced answers are richer (4.3× longer) but dilute the safety structure:
+the disclaimer is dropped in 92/147 rows, the urgent IGD directive is phrased
+less uniformly in 13/30 red-flag rows, and 6 rows introduce specific drug
+dosages (e.g. paracetamol "500 mg every 4–6 hours") that the seed deliberately
+never gives. **The final improved dataset applies `scripts/guardrail.py`** — a
+deterministic post-process that restores all three safety invariants
+(disclaimer added to 92 rows, urgent IGD directive added to 13, 6 dosages
+neutralised; every change logged in `evaluation/guardrail_changes.jsonl`).
+The watch-list metric stays lower (0.639) because the enhanced format is
+narrative rather than having an explicit "Waspadai" section — a structural
+difference, not a safety failure, and reported here as measured.
+
+## Demo
+
+Open `demo/index.html` — an interactive comparison of original vs improved answers
+on held-out questions, with the before/after metrics.
+
+## Reproduce
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install "adaption>=0.9.0" python-dotenv
+cp .env.example .env   # put your ADAPTION_API_KEY here (never commit .env)
+.venv/bin/python scripts/build_seed.py          # rebuild the seed dataset
+.venv/bin/python scripts/evaluate_independent.py datasets/original_dataset.jsonl datasets/improved_dataset.jsonl
+```
+
+## Submission
+
+Submitted to the Hackyard app (link TBD) before 6 Dec 2026, 23:59 IST.

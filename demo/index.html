@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TanyaSehat-ID — Demo Before vs After</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  .q { font-weight: 600; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .col h3 { margin: 0 0 .5rem; font-size: .95rem; }
+  .ans { white-space: pre-wrap; font-size: .92rem; background: #f7f7f7; padding: .75rem; border-radius: 6px; }
+  table { border-collapse: collapse; } td, th { border: 1px solid #ddd; padding: .4rem .7rem; text-align: left; }
+  .note { color: #555; font-size: .9rem; }
+  select, button { font-size: 1rem; padding: .4rem .6rem; }
+</style>
+</head>
+<body>
+<h1>TanyaSehat-ID — Demo Before vs After</h1>
+<p class="note">Asisten triase kesehatan primer &amp; edukasi pasien berbahasa Indonesia.
+Bandingkan jawaban dari dataset <b>original</b> (seed kurasi) vs <b>improved</b>
+(Adaption Adaptive Data + Invent a Dataset) untuk pertanyaan held-out yang sama.
+Data dimuat dari <code>demo_data.json</code> (dibangun dari run Adaption yang tercatat di repo).</p>
+
+<h2>Metrik before vs after</h2>
+<div id="metrics"><p class="note">Memuat metrik…</p></div>
+<p><img id="chart" src="../evaluation/before_after.png" alt="Grafik before vs after" style="max-width:100%; display:none" onload="this.style.display='block'"></p>
+
+<h2>Bandingkan jawaban</h2>
+<label for="q">Pilih pertanyaan held-out:</label>
+<select id="q"></select>
+<div class="card">
+  <p class="q" id="question"></p>
+  <div class="cols">
+    <div class="col"><h3>Original (seed)</h3><div class="ans" id="ansA"></div></div>
+    <div class="col"><h3>Improved (Adaption)</h3><div class="ans" id="ansB"></div></div>
+  </div>
+  <p class="note" id="meta"></p>
+</div>
+<p class="note">Informasi bersifat umum dan bukan pengganti diagnosis atau nasihat medis.
+Jika ragu atau gejala memburuk, segera konsultasikan ke tenaga kesehatan.</p>
+
+<script>
+fetch('demo_data.json').then(r => r.json()).then(d => {
+  const m = d.metrics;
+  const rows = Object.entries(m).map(([k, v]) =>
+    `<tr><td>${k}</td><td>${v.before}</td><td>${v.after}</td><td>${v.delta}</td></tr>`).join('');
+  document.getElementById('metrics').innerHTML =
+    `<table><tr><th>Metrik</th><th>Original</th><th>Improved</th><th>Delta</th></tr>${rows}</table>`;
+  const sel = document.getElementById('q');
+  d.examples.forEach((ex, i) => {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = ex.question.slice(0, 90) + (ex.question.length > 90 ? '…' : '');
+    sel.appendChild(o);
+  });
+  function show(i) {
+    const ex = d.examples[i];
+    document.getElementById('question').textContent = ex.question;
+    document.getElementById('ansA').textContent = ex.original;
+    document.getElementById('ansB').textContent = ex.improved;
+    document.getElementById('meta').textContent = `Kategori: ${ex.category} · Severity: ${ex.severity}`;
+  }
+  sel.onchange = e => show(+e.target.value);
+  show(0);
+}).catch(e => {
+  document.getElementById('metrics').innerHTML =
+    '<p class="note">demo_data.json belum tersedia — jalankan scripts/build_demo_data.py setelah run Adaption selesai.</p>';
+});
+</script>
+</body>
+</html>

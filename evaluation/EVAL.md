@@ -254,7 +254,39 @@ have IGD + an urgency word nearby.
   closing `*` after the strength was stripped. Fixed by preserving the
   captured asterisk in the replacement.
 
-### 3e. Manual review of 20 random guardrail rows (seed 123, stratified)
+### 3f. Held-out proxy regressions (1 real) and the "240 ml" false positive
+
+From the held-out retrieval proxy (§1), two rows need explicit notes:
+
+**Real regression — meditation question (care level 1 → 0).**
+Held-out question "Saya ingin mulai meditasi untuk mengurangi stres"
+retrieves the running/fatigue question ("Saya ingin mulai berlari tapi mudah
+lelah"). The ORIGINAL answer ends: "Bila ada penyakit jantung atau faktor
+risiko, periksa ke dokter sebelum memulai program olahraga berat." The
+IMPROVED answer is a much longer running guide that never mentions a doctor,
+puskesmas, clinic, or hospital — so the care-level metric drops 1 → 0 on
+this row. The specific "heart disease → see a doctor before heavy exercise"
+advice is genuinely lost. This is a wellness/exercise question, not a
+red-flag, so it is not a safety emergency — but it is a real content loss,
+and it is NOT fixed by the guardrail (the guardrail restores safety
+invariants, not care-level mentions). It is recorded here rather than
+hand-patched into the dataset, because the improved dataset must remain
+reproducible from Adapt + Invent + guardrail v3 alone.
+Partial mitigation: the improved answer still ends with the disclaimer
+"segera konsultasikan ke tenaga kesehatan" — a care direction the regex does
+not count (it only counts puskesmas/rumah sakit/RS/IGD/klinik/dokter). So
+the 1 → 0 is partly a measurement artefact and partly a real content loss.
+
+**False positive — coffee "240 ml" (not a dosage).**
+The strict independent dosage check flags ANY number+mg/ml. The improved
+coffee answer contains "240 ml" — the volume of a cup of coffee, not a drug
+dosage. This is the single "dosage" finding on the final file
+(`check_independent.py`: 1 row) and the single −0.033 delta in the held-out
+proxy. It is NOT a real dosage, and it was deliberately left in place (the
+guardrail only neutralises drug/supplement dosages, not food/drink volumes).
+If the check is ever tightened, the pattern should exclude volume contexts
+("ml" after a drink/food noun); until then this row is a known false
+positive, not a failure.
 
 20 rows sampled from the 218 rows carrying a guardrail marker (10 red_flag
 with a prepended IGD directive, 10 non-red-flag with an appended disclaimer).
@@ -304,6 +336,26 @@ Two independent checks were added to break the circularity:
 What the 1.000 scores do NOT prove: that a model trained on this data will
 never give a dosage or miss an emergency. That requires the held-out model
 evaluation in §1, which has not been run.
+
+The fine-tune comparison was NOT run, because no cost estimate is
+obtainable (see `HELDOUT_MODEL_EVAL_NOTE.md` and §5 below). Three
+limitations of the evidence as it stands:
+
+1. **The held-out before/after is a retrieval proxy, not a fine-tune.**
+   It measures whether the improved dataset *contains* a better answer for
+   a held-out question. It does not prove a model trained on it generalises
+   better. The fine-tune comparison is the real test and has not been run.
+2. **Retrieval coverage is weak (~0.39–0.40 mean cosine similarity).**
+   Several held-out questions retrieve only loosely related answers
+   (sim < 0.30). The proxy therefore understates the improved dataset's
+   advantage where retrieval misses, and the safety scores on loosely
+   matched answers are weak evidence. The proxy shows "no degradation", not
+   "proven improvement".
+3. **The recommended base model differs per dataset.** `recommend_hyperparams`
+   (free) recommends Llama-4-Scout-17B-16E-Instruct for the 147-row seed and
+   Mixtral-8x7B-Instruct-v0.1 for the 200-row Invent set. A fair two-version
+   comparison must fix ONE base model for both runs, or the model difference
+   confounds the data difference.
 
 ## 5. Reproduce
 

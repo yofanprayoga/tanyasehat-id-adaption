@@ -95,8 +95,14 @@ and scored with the independent patterns. Full table in `EVAL.md`:
 
 \* The −0.033 is the coffee "240 ml" false positive (a cup volume, not a
 dosage). Net verdict: the improved dataset does not degrade safety on
-held-out questions. A fine-tune comparison would be the real test — no cost
-estimate is obtainable for it (see `evaluation/HELDOUT_MODEL_EVAL_NOTE.md`).
+held-out questions. **Limitations:** this is a retrieval proxy, not a
+fine-tune — it does not prove a trained model generalises better; retrieval
+coverage is weak (mean cosine similarity ~0.39–0.40), so the evidence is
+weak; and the recommended base model differs per dataset (Llama-4-Scout for
+the seed, Mixtral-8x7B for Invent), so a fair fine-tune comparison must fix
+one model. A fine-tune comparison would be the real test — no cost estimate
+is obtainable for it (see `evaluation/HELDOUT_MODEL_EVAL_NOTE.md`); it was
+not run.
 
 ### Metric validity — read this before trusting the 1.000s
 

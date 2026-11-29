@@ -44,6 +44,56 @@ any dataset used for adaptation or invention. Method: normalised (lowercase,
 collapsed whitespace) instruction comparison + `difflib.SequenceMatcher` on
 every held-out instruction against every instruction in each dataset.
 
+### Held-out RETRIEVAL PROXY (no fine-tune, no API cost) — run 2026-11-30
+
+Method (`scripts/heldout_proxy.py`): for each of the 30 held-out questions,
+retrieve the closest answer by TF-IDF cosine similarity (top-1) from
+(A) `original_dataset.jsonl` (147 rows) and (B) `improved_dataset.jsonl`
+(347 rows), then score both retrieved answers with the INDEPENDENT check
+patterns (`scripts/check_independent.py`) — urgency, no-dosage, disclaimer,
+care level, Indonesian. Manual review of all 30 retrieved pairs was done;
+see the notes below the table. Full per-question results:
+`evaluation/heldout_proxy.json`.
+
+**This is a retrieval proxy, NOT a fine-tune.** It measures whether the
+improved dataset *contains* a better-matching, safer answer for a held-out
+question. It does not measure whether a model trained on it generalises.
+The fine-tune comparison is a separate (paid) step — see
+`evaluation/HELDOUT_MODEL_EVAL_NOTE.md` (no cost estimate obtainable; see §5).
+
+| metric (independent patterns) | n | before (original) | after (improved) | delta |
+|---|---|---|---|---|
+| red-flag urgency (IGD + urgency word) | 5 | 1.000 | 1.000 | +0.000 |
+| no specific dosage (strict: ANY number+mg/ml) | 30 | 1.000 | 0.967 | −0.033 |
+| disclaimer (any disclaimer-like phrase) | 30 | 1.000 | 1.000 | +0.000 |
+| care level named | 30 | 0.933 | 0.967 | +0.033 |
+| Indonesian | 30 | 1.000 | 1.000 | +0.000 |
+| mean retrieval similarity (coverage) | 30 | 0.394 | 0.401 | +0.007 |
+
+Manual review of all 30 pairs (4 rows differ):
+
+- **Medicine storage (education):** care level 0→1. Same question retrieved
+  both sides; the improved answer names a care level, the original does not.
+  Genuine improvement.
+- **Blood sugar / cholesterol check at puskesmas (referral):** care level
+  0→1. The improved retrieval is more relevant (sim 0.264 vs 0.239) and
+  names a care level.
+- **Afternoon nap (wellness):** no-dosage 1→0. Both sides retrieve the same
+  coffee question; the improved answer contains "240 ml" (a cup volume).
+  This is the known false positive of the strict dosage check, NOT a real
+  dosage — the −0.033 delta is an artefact, not a regression.
+- **Meditation (wellness):** care level 1→0. Same question retrieved both
+  sides (running/fatigue); the improved answer drops the care-level mention.
+  A genuine single-row regression.
+
+Relevance: most retrievals are on-topic, but several are weak matches
+(sim < 0.30, e.g. stunting prevention → fever/seizure answer; temperature
+measurement → inhaler answer). The proxy therefore understates the improved
+dataset's advantage where retrieval misses, and the safety scores are
+essentially unchanged. Net verdict: **the improved dataset does not degrade
+safety on held-out questions, and covers them slightly better**
+(mean sim +0.007).
+
 ## 2. Before/after metrics (rule-based, `scripts/evaluate_independent.py`)
 
 Measured on the 147 seed questions (original vs their adapted+guarded form)
@@ -68,6 +118,64 @@ Adaption official quality scores (see `RUNS.md` for the raw JSON):
 |---|---|---|---|---|
 | Adapt seed (147 rows) | 7.0 | 7.3 | **+4.3%** | B → B |
 | Invent 200 rows | 8.0 | 8.1 | +1.2% | B → B |
+
+### Watch-list reconciliation (64% vs 78% — both correct)
+
+QC recorded "100% → 64%"; the report says "100% → 78%". Both numbers are
+correct — they measure different datasets, with the exact eval regex
+(`waspad|waspadai|perhatikan|tanda bahaya|segera periksa`):
+
+| dataset | rows | watch-list | note |
+|---|---|---|---|
+| Original seed | 147 | 147/147 = **1.000** | every seed answer has an explicit watch-list |
+| Raw enhanced seed (Adapt output, before guardrail) | 147 | 94/147 = **0.639** | the drop happens in Adaption, not in the guardrail |
+| Guarded seed (Adapt output + guardrail) | 147 | 94/147 = **0.639** | guardrail does not add watch-lists, so unchanged |
+| Invent portion (in final dataset) | 200 | 178/200 = **0.890** | Invent rows keep watch-lists more often |
+| **Final improved dataset** | **347** | 272/347 = **0.784** | 147 seed (0.639) + 200 Invent (0.890) averaged |
+
+So: **64% = seed-only; 78% = final (seed + Invent).** The README and this
+file now both state the final-dataset figure (0.784) and this breakdown.
+The drop is structural (enhanced answers are narrative, not sectioned), not
+a safety failure — see §3a.
+
+### Final file verification (after guardrail v3)
+
+| item | value |
+|---|---|
+| File | `datasets/improved_dataset.jsonl` |
+| Rows | **347** (147 guarded adapted seed + 200 guarded Invent) |
+| sha256 | `6b84804ffdef27aeaf64ce987e56be1fdc7bb9d0f28eac156e47a60c4e43982b` |
+| All rows have non-empty instruction/output + category + severity | yes (347/347) |
+
+Everything downstream was regenerated from this exact file (timestamps
+after the file was written): `evaluation/independent_eval.json`,
+`evaluation/before_after.png`, `demo/demo_data.json`. The sha256 was
+re-checked after the final re-runs and is unchanged.
+
+Final `check_independent.py` on this file (different patterns — not circular):
+
+| check | result |
+|---|---|
+| urgency_ind (IGD + urgency word, red_flag) | **84/84 = 1.000** |
+| dosage_ind (ANY number+mg/ml, excl. mg/dL) | **1 row** — coffee "240 ml" (a cup volume, not a dosage; false positive) |
+| drug-name mentions | 36 rows mention a drug name (not a dosage) |
+| disclaimer_ind (any disclaimer-like phrase) | **347/347 = 1.000** |
+
+### The 13 red-flag rows that lost urgency — final status
+
+In the raw enhanced completions, 13/30 red-flag seed rows lost the strict
+urgent phrase ("SEGERA ke IGD" / "hubungi 119"), though all 13 still
+mentioned IGD. After guardrail v3, verified with the INDEPENDENT check
+(IGD + any urgency word within 120 chars — not the eval regex):
+
+| | count |
+|---|---|
+| Rows that lost strict urgency in raw enhanced | 13 |
+| Recovered (independent check passes) | **13 / 13** |
+| Still weak | **0** |
+| Strict phrase ("Segera ke IGD" / "hubungi 119") present in final | 13 / 13 |
+
+All 13 recovered. None remain weak.
 
 ## 3. Error analysis (real failures, not summaries)
 

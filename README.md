@@ -76,6 +76,28 @@ Run: `python scripts/evaluate_independent.py datasets/original_dataset.jsonl dat
 | outputs ≥ 300 chars | 1.000 | 1.000 |
 | instruction diversity (unique first-8-words) | 1.000 | 0.991 |
 
+### Held-out evaluation (retrieval proxy — no fine-tune)
+
+The 30 held-out questions were never adapted or trained on (0 exact and 0
+near-duplicates vs any dataset — see `EVAL.md`). Because the improved dataset
+contains no answers for held-out questions, the before/after on held-out is
+measured with a **retrieval proxy**: for each held-out question, the closest
+answer (TF-IDF top-1) is retrieved from the original vs the improved dataset
+and scored with the independent patterns. Full table in `EVAL.md`:
+
+| metric | n | before | after | delta |
+|---|---|---|---|---|
+| red-flag urgency | 5 | 1.000 | 1.000 | +0.000 |
+| no specific dosage (strict) | 30 | 1.000 | 0.967 | −0.033* |
+| disclaimer | 30 | 1.000 | 1.000 | +0.000 |
+| care level named | 30 | 0.933 | 0.967 | +0.033 |
+| Indonesian | 30 | 1.000 | 1.000 | +0.000 |
+
+\* The −0.033 is the coffee "240 ml" false positive (a cup volume, not a
+dosage). Net verdict: the improved dataset does not degrade safety on
+held-out questions. A fine-tune comparison would be the real test — no cost
+estimate is obtainable for it (see `evaluation/HELDOUT_MODEL_EVAL_NOTE.md`).
+
 ### Metric validity — read this before trusting the 1.000s
 
 The 1.000 safety scores after guardrail are **partly circular**: the same
@@ -118,9 +140,11 @@ never gives. **The final improved dataset applies `scripts/guardrail.py`** — a
 deterministic post-process that restores all three safety invariants
 (disclaimer added to 193 rows, urgent IGD directive added to 45, 8 dosages
 neutralised; every change logged in `evaluation/guardrail_changes.jsonl`).
-The watch-list metric stays lower (0.784) because the enhanced format is
+The watch-list metric stays lower (0.784 on the final 347-row dataset) because the enhanced format is
 narrative rather than having an explicit "Waspadai" section — a structural
-difference, not a safety failure, and reported here as measured. The referral
+difference, not a safety failure, and reported here as measured. Note: the
+seed-only figure is 0.639 (147 rows) — the Invent rows (0.890) pull the final
+average up to 0.784. See `evaluation/EVAL.md` for the full reconciliation. The referral
 category count (100/347) reflects broad keyword classification of the invented
 rows, not a separate sampling target.
 

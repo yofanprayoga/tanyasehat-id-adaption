@@ -21,7 +21,7 @@
 <h1>TanyaSehat-ID — Demo Before vs After</h1>
 <p class="note">Asisten triase kesehatan primer &amp; edukasi pasien berbahasa Indonesia.
 Bandingkan jawaban dari dataset <b>original</b> (seed kurasi) vs <b>improved</b>
-(Adaption Adaptive Data + Invent a Dataset) untuk pertanyaan held-out yang sama.
+(Adaption Adaptive Data + Invent a Dataset) untuk pertanyaan seed yang sama.
 Data dimuat dari <code>demo_data.json</code> (dibangun dari run Adaption yang tercatat di repo).</p>
 
 <h2>Metrik before vs after</h2>
@@ -29,7 +29,7 @@ Data dimuat dari <code>demo_data.json</code> (dibangun dari run Adaption yang te
 <p><img id="chart" src="../evaluation/before_after.png" alt="Grafik before vs after" style="max-width:100%; display:none" onload="this.style.display='block'"></p>
 
 <h2>Bandingkan jawaban</h2>
-<label for="q">Pilih pertanyaan held-out:</label>
+<label for="q">Pilih pertanyaan:</label>
 <select id="q"></select>
 <div class="card">
   <p class="q" id="question"></p>

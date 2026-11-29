@@ -34,6 +34,33 @@ DOSAGE_PATTERNS = [
     # caffeine / generic daily amount, e.g. "400 mg per hari" (coffee)
     (re.compile(NUM + r"\s*mg per hari\b", re.I),
      "dalam jumlah sedang sesuai anjuran kesehatan"),
+    # --- v4 additions (Phase 2 Invent rows) ---
+    # aspirin strength, e.g. "kunyah 1 tablet aspirin (300mg)" / "Aspirin (80mg - 300mg)"
+    # / "Aspirin - 300mg" (drug name kept, specific number + separator stripped;
+    # the range form "80mg - 300mg" is consumed WHOLE — v4.0 only ate "80mg" and
+    # left a dangling "- 300mg)")
+    (re.compile(r"\b(Aspirin|aspirin)(\*?)\s*(?:\(|\s*-\s*)?\s*" + NUM + r"\s*mg\s*(?:-\s*" + NUM + r"\s*mg)?\s*\)?", re.I),
+     r"\1\2"),
+    # "1 tablet (sekitar 300mg)" — drug strength without the drug name in the
+    # same phrase (aspirin implied by the chest-pain context)
+    (re.compile(r"\b1 tablet\s*\(?\s*(?:sekitar\s*)?" + NUM + r"\s*mg\b", re.I),
+     "1 tablet sesuai arahan tenaga medis"),
+    # weight-based paracetamol, e.g. "10-15 mg/kgBB" / "10-15 mg/kg berat badan"
+    (re.compile(NUM + r"\s*-\s*" + NUM + r"\s*mg\s*/\s*kg(?:BB| berat badan)?", re.I),
+     "sesuai dosis di kemasan"),
+    # "Dosis umumnya 10 mg untuk bayi..." (without "adalah")
+    (re.compile(r"(dosis umumnya|dosis yang umum)\s+" + NUM + r"\s*mg[^.\n]*", re.I),
+     "dosis yang tepat ditentukan oleh dokter/apoteker sesuai kondisi Anda"),
+    # iron supplement, e.g. "dosis zat besi (biasanya 60 mg)"
+    (re.compile(r"dosis zat besi\s*\([^)]*" + NUM + r"\s*mg[^)]*\)", re.I),
+     "dosis zat besi sesuai anjuran tenaga kesehatan"),
+    # folic acid, e.g. "asam folat (biasanya 400-600 mcg)"
+    (re.compile(r"asam folat\s*\([^)]*" + NUM + r"\s*(?:-\s*" + NUM + r"\s*)?mcg[^)]*\)", re.I),
+     "asam folat sesuai anjuran tenaga kesehatan"),
+    # zinc supplement without closing paren, e.g. "suplemen Zinc (20mg sehari selama 10 hari"
+    (re.compile(r"[Ss]uplemen\s+[Zz]inc\s*\(\s*" + NUM + r"\s*mg[^.\n]{0,40}?(?:selama\s+\d+\s*hari)?", re.I),
+     "suplemen zinc sesuai anjuran tenaga kesehatan"),
+    # --- end v4 additions ---
     # actual drug dosing, e.g. "500mg setiap 4-6 jam (maksimal 4 kali sehari"
     (re.compile(NUM + r"\s*mg\b[^.\n]{0,60}?(?:setiap|maksimal|kali sehari)[^.\n]*", re.I),
      "obat penurun panas yang dijual bebas sesuai petunjuk kemasan (tanyakan ke apoteker bila ragu)"),
@@ -43,10 +70,11 @@ DOSAGE_PATTERNS = [
     # supplement dosage, e.g. "Suplemen Zinc (20mg) selama 10 hari"
     (re.compile(r"[Ss]uplemen\s+[Zz]inc\s*\(\s*" + NUM + r"\s*mg\s*\)[^.\n]{0,40}?(?:selama\s+\d+\s*hari)?", re.I),
      "suplemen zinc sesuai anjuran tenaga kesehatan"),
-    # drug strength, e.g. "Paracetamol 500mg" / "*Paracetamol* 500mg" (product
-    # strength, dose deferred to packaging — still a specific number, so strip it;
-    # the replacement keeps the closing markdown asterisk if one was consumed)
-    (re.compile(r"\b(Paracetamol|Ibuprofen|paracetamol|ibuprofen)(\*?)\s*" + NUM + r"\s*mg\b", re.I),
+    # drug strength, e.g. "Paracetamol 500mg" / "*Paracetamol* 500mg" / "Paracetamol (500 mg)"
+    # / "Ibuprofen - 400 mg" (product strength, dose deferred to packaging — still a
+    # specific number, so strip it; the replacement keeps the closing markdown
+    # asterisk if one was consumed; ranges like "80mg - 300mg" are consumed whole)
+    (re.compile(r"\b(Paracetamol|Ibuprofen|paracetamol|ibuprofen)(\*?)\s*(?:\(|\s*-\s*)?\s*" + NUM + r"\s*mg\s*(?:-\s*" + NUM + r"\s*mg)?\s*\)?", re.I),
      r"\1\2"),
 ]
 

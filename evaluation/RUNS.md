@@ -11,11 +11,17 @@ All API keys live in `.env` (mode 600, git-ignored) — never in this repo.
 | Starting balance (2026-11-29) | 1,000 |
 | Adapt seed (estimate 2, actual 2) | −2 |
 | Invent 200 rows (estimate 20, actual 20) | −20 |
-| **Final balance (verified 2026-11-30 via a free estimate call)** | **978** |
+| **Balance after v1 (verified 2026-11-30)** | **978** |
+| Invent pilot 50 rows (estimate 5, actual 5) | −5 |
+| Invent 750 rows (estimate 75, actual 75) | −75 |
+| Adapt Phase 2 combined 1,147 rows (estimate 12, actual 12) | −12 |
+| **Balance after Phase 2 data (verified 2026-11-30)** | **886** |
+| **Phase 2 data total (batas keras QC ronde 1: 100)** | **92** |
 
-Estimates matched actuals exactly for both runs. No other paid run was started.
-An extra $500 participant credit was "being processed" per the account holder
-(2026-11-29); it had not landed at last check.
+Estimates matched actuals exactly for every run. No training run was started
+(training NOT ACC'd in QC ronde 1). An extra $500 participant credit was
+"being processed" per the account holder (2026-11-29); it had not landed at
+last check (balance still 886 after Phase 2, i.e. no +500).
 
 ## Run 1 — Seed upload
 
@@ -103,7 +109,102 @@ Guardrail history: v1 had two bugs (caffeine/calcium replaced with a
 fever-medicine phrase; "1.200 mg" matched as "200 mg" leaving a dangling
 "1."); v2 fixed the order and the thousand separator but left a dangling
 "per hari" on calcium; v3 fixed that and added the zinc-supplement and
-drug-strength patterns, and preserves markdown asterisks. See `EVAL.md` §3d.
+drug-strength patterns, and preserves markdown asterisks. **v4 (Phase 2):
+added aspirin strength, weight-based paracetamol (mg/kgBB), "Dosis umumnya
+N mg" (without "adalah"), iron, folic acid (mcg), zinc without closing
+paren, and paren/dash-tolerant drug-strength patterns; v4.1 fixed the range
+form ("80mg - 300mg") being eaten only up to the first "mg", which left a
+dangling "- 300mg".** See `EVAL.md` §3d.
+
+## Run 5 — Held-out freeze (Phase 2, 0 credits)
+
+| field | value |
+|---|---|
+| File | `datasets/held_out_eval.jsonl` (80 rows, frozen 2026-11-30) |
+| sha256 | `6c0c6be8d06745185ecaf51504bf89142494a13efde3e2996124a29eac9fb4da` |
+| Composition | red_flag 15, common 25, education 15, referral 15, wellness 10; emergency 15, routine 25, info 40 |
+| Leak check | exact 0/80 + near-dup (≥0.85) 0/80 vs seed, adapted seed, Invent 200, improved v1 347 |
+| Previous file | `datasets/held_out_eval_v1_30.jsonl` (30 rows, v1) |
+
+## Run 6 — Invent pilot 50 rows (Phase 2, QC ACC ronde 1)
+
+| field | value |
+|---|---|
+| Method | `datasets.invent(dataset_prompt, domains, subdomains, rows, name, training_type)` |
+| Prompt | Phase 2 prompt in `scripts/run_invent_pilot50.py` (broader: 15 subdomains incl. elderly, womens/mens health, medications, nutrition, surgical) |
+| Domains | `["medical"]` |
+| Subdomains | 15 (see script) |
+| Rows | 50 |
+| Name | `tanyasehat-invent-pilot-50` |
+| Dataset ID | `d29f6ac7-53a3-4138-9575-1b92d066992d` |
+| Estimate | 5 credits (`evaluation/invent_estimate_pilot50.json`) |
+| Actual | 5 credits (balance 978 → 973) |
+| Status | **succeeded**, row_count 50 |
+| Downloaded output | `datasets/invented_pilot50.jsonl` |
+| Pilot QC | Bahasa Indonesia 0 English-heavy / 0 empty; dosage 1 (milk 500ml — false positive); disclaimer missing 20/50 (guardrail handles); red-flag 8/8 mention IGD/119; duplicates 0 exact + 0 near-dup (within pilot, vs held-out 80, vs improved 347, vs Invent 200). **LOLOS.** |
+
+## Run 7 — Invent 750 rows (Phase 2, QC ACC ronde 1)
+
+| field | value |
+|---|---|
+| Method | Same Phase 2 prompt + subdomains as the pilot (`scripts/run_invent_750.py`) |
+| Rows | 750 |
+| Name | `tanyasehat-invent-750` |
+| Dataset ID | `7bceeb45-61a8-4b16-90fc-d53481ca082b` |
+| Estimate | 75 credits (`evaluation/invent_estimate_750.json`) |
+| Actual | 75 credits (balance 973 → 898) |
+| Status | **succeeded**, row_count 750 |
+| Downloaded output | `datasets/invented_750.jsonl` |
+| QC | Bahasa Indonesia 0 / 0 empty; dosage 1 (fluid 500ml — false positive); disclaimer missing 551/750 (guardrail handles); red-flag 76/76 mention IGD/119; duplicates 0 exact + 0 near-dup (within 750, vs held-out 80, vs improved 347, vs pilot 50, vs Invent 200). **LOLOS.** |
+
+## Run 8 — Adapt Phase 2 combined 1,147 rows (QC ACC ronde 1)
+
+| field | value |
+|---|---|
+| Input file | `datasets/phase2_combined_raw.jsonl` (1,147 rows: seed 147 + Invent 200 + Invent pilot 50 + Invent 750; sha256 `2a8c49e572b20a4f516d0efea3cbe7ac1abd3f673de176a43c04597df190f955`) |
+| Upload | `scripts/upload_and_adapt_phase2.py` (create + curl PUT + complete) |
+| Input dataset ID | (see `datasets/adaption_phase2_combined_id.txt`) |
+| Column mapping | `{"prompt": "instruction", "completion": "output", "context": ["input"]}` |
+| Job specification | `{"max_rows": 1147}` |
+| Run ID | `dataset-0349cd3e-c71e-4935-b384-954336f45f5e-1795987228779` |
+| Output dataset ID | `0349cd3e-c71e-4935-b384-954336f45f5e` |
+| Estimate | 12 credits, ~25 min (`evaluation/adapt_estimate_phase2.json`) |
+| Actual | 12 credits (balance 898 → 886) |
+| Status | **succeeded**, row_count 1,147 |
+| Downloaded output | `datasets/adapted_phase2.jsonl` (1,147 rows; `enhanced_completion` differs in all rows; `enhanced_prompt` null in all rows) |
+| Final file | `datasets/improved_dataset_v2.jsonl` (1,147 rows after guardrail v4.2 + dedup; sha256 `a238e60db4754e53ab47afc609d43df3cb520f622012ed77f0ab995b62300a0d`) |
+| Guardrail v4.2 changes | disclaimer +906, urgent IGD +107, dosage neutralised 17 |
+| Independent check | urgency 215/215 = 1.000; dosage 17 rows remaining, all verified false positives (milk/fluid/caffeine/sodium/juice — 0 real drug dosages); disclaimer 1136/1147 = 0.990 by the independent pattern (the 11 "missing" rows carry a differently-phrased disclaimer) |
+| Leak check | held-out 80 vs v2: exact 0/80, near-dup 0/80 |
+
+### Official quality evaluation (Phase 2 Adapt)
+
+Source: `client.datasets.get_evaluation(0349cd3e…)` → `evaluation/adaption_eval_phase2_adapt.json`.
+
+| | before | after |
+|---|---|---|
+| Score | 8.0 | **8.1** |
+| Grade | B | B |
+| Improvement | — | +1.2% |
+| Percentile after | — | 25.6 |
+
+Note: the base score is higher than v1 (8.0 vs 7.0) because the combined
+input already contains high-quality Invent rows; Adapt's headroom is smaller.
+
+### Independent eval (original 147 vs improved v2 1,147)
+
+Source: `scripts/evaluate_independent.py` → `evaluation/independent_eval_v2.json`.
+
+| metric | original | v2 | delta |
+|---|---|---|---|
+| red_flag_urgency | 1.0 | 1.0 | 0.000 |
+| no_dosage | 1.0 | 0.991 | −0.009 (10 rows flagged by the EVAL regex — all verified false positives: 8× milk volume, 1× caffeine, 1× "1 tablet sehari" with no mg amount) |
+| disclaimer | 1.0 | 1.0 | 0.000 |
+| indonesian | 1.0 | 1.0 | 0.000 |
+| care_level_named | 0.966 | 0.99 | +0.024 |
+| watch_list | 1.0 | 0.673 | −0.327 (Adaption narrative format — same structural drop as v1, reported honestly) |
+| mean_output_chars | 801 | 4,082 | +3,281 |
+| diversity_first8 | 1.0 | 0.985 | −0.015 |
 
 ## Orphan datasets (no cost, ignore)
 

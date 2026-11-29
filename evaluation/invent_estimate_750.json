@@ -1,0 +1,31 @@
+{
+  "estimate": true,
+  "id": null,
+  "name": "tanyasehat-invent-750",
+  "training_type": "instruction_dataset",
+  "domains": [
+    "medical"
+  ],
+  "subdomains": [
+    "medical.symptoms_diagnosis",
+    "medical.emergency_first_aid",
+    "medical.general_health_wellness",
+    "medical.chronic_conditions",
+    "medical.preventive_care",
+    "medical.pediatric_health",
+    "medical.healthcare_navigation",
+    "medical.mental_health_psychology",
+    "medical.medications_pharmacology",
+    "medical.womens_health",
+    "medical.nutrition_diet_health",
+    "medical.elderly_geriatric_health",
+    "medical.mens_health",
+    "medical.surgical_procedures",
+    "medical.alternative_integrative_medicine"
+  ],
+  "rows": 750,
+  "status": null,
+  "created_at": null,
+  "estimated_credits": 75.0,
+  "available_credits": 973.0
+}

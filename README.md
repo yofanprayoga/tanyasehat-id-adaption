@@ -28,7 +28,7 @@ patient education for puskesmas (community health centres) and kader kesehatan
 |---|---|---|
 | `datasets/original_dataset.jsonl` | 147 | Original curated seed (CC-BY-4.0). The **before**. |
 | `datasets/held_out_eval.jsonl` | 30 | Held-out eval split — never adapted, never trained on. |
-| `datasets/improved_dataset.jsonl` | _TBD_ | Adapted seed + invented rows (Adaption). The **after**. |
+| `datasets/improved_dataset.jsonl` | **347** | Adapted seed (147, guarded) + invented rows (200, guarded). The **after**. |
 
 Schema per row: `instruction` (patient question) · `input` (context) ·
 `output` (assistant answer) · `category` (`red_flag`/`common`/`education`/
@@ -50,7 +50,8 @@ no copyrighted text, no specific dosages.
 | **Safety guardrail** | `scripts/guardrail.py` (deterministic post-processing — see below) | — | 0 credits |
 
 Exact prompts, domains, subdomains, and run records live in `scripts/` and
-`evaluation/`. Credit balance at start: 1,000.
+`evaluation/`. Credit balance at start: 1,000. **Total spent: 22 credits**
+(2 Adapt + 20 Invent); **978 remaining**.
 
 ## Evaluation — before vs after
 
@@ -69,11 +70,11 @@ Run: `python scripts/evaluate_independent.py datasets/original_dataset.jsonl dat
 | no specific drug dosage | 1.000 | 1.000 |
 | disclaimer present | 1.000 | 1.000 |
 | Indonesian language | 1.000 | 1.000 |
-| care level named (puskesmas/RS/IGD) | 0.966 | 0.966 |
-| watch-list present | 1.000 | 0.639 |
-| mean output length (chars) | 801 | 3,462 |
+| care level named (puskesmas/RS/IGD) | 0.966 | 0.986 |
+| watch-list present | 1.000 | 0.784 |
+| mean output length (chars) | 801 | 4,069 |
 | outputs ≥ 300 chars | 1.000 | 1.000 |
-| instruction diversity (unique first-8-words) | 1.000 | 1.000 |
+| instruction diversity (unique first-8-words) | 1.000 | 0.991 |
 
 ### Honest finding: raw Adaptive Data output regresses safety
 
@@ -87,17 +88,20 @@ safety-critical metrics, even though Adaption's official quality score improved
 | no specific drug dosage | 1.000 | 0.959 | 1.000 |
 | disclaimer present | 1.000 | 0.374 | 1.000 |
 
-The enhanced answers are richer (4.3× longer) but dilute the safety structure:
-the disclaimer is dropped in 92/147 rows, the urgent IGD directive is phrased
-less uniformly in 13/30 red-flag rows, and 6 rows introduce specific drug
+The enhanced answers are richer (5.1× longer) but dilute the safety structure:
+the disclaimer is dropped in 92/147 adapted rows and 101/200 invented rows,
+the urgent IGD directive is phrased less uniformly in 13/30 adapted red-flag
+rows and 32 invented red-flag rows, and 6 adapted rows introduce specific drug
 dosages (e.g. paracetamol "500 mg every 4–6 hours") that the seed deliberately
 never gives. **The final improved dataset applies `scripts/guardrail.py`** — a
 deterministic post-process that restores all three safety invariants
-(disclaimer added to 92 rows, urgent IGD directive added to 13, 6 dosages
+(disclaimer added to 193 rows, urgent IGD directive added to 45, 6 dosages
 neutralised; every change logged in `evaluation/guardrail_changes.jsonl`).
-The watch-list metric stays lower (0.639) because the enhanced format is
+The watch-list metric stays lower (0.784) because the enhanced format is
 narrative rather than having an explicit "Waspadai" section — a structural
-difference, not a safety failure, and reported here as measured.
+difference, not a safety failure, and reported here as measured. The referral
+category count (100/347) reflects broad keyword classification of the invented
+rows, not a separate sampling target.
 
 ## Demo
 

@@ -65,17 +65,19 @@ Each row (JSONL) has:
 |---|---|---|---|---|
 | Seed upload | `datasets.upload_file` (via curl S3 PUT) | `761d954c-2391-43f3-a4b7-bfd9c57d0daa` | — | 147 rows ingested |
 | Adapt seed | `datasets.adapt` (prompt=instruction, completion=output, context=[input], max_rows=147) | output `49970da2-25ab-42d2-b365-7042857723ee` | 2 credits / 12 min | **succeeded**, 147 rows; quality 7.0 → 7.3 (+4.3%), grade B → B (see `evaluation/adaption_eval_adapt.json`) |
-| Invent | `datasets.invent` (medical domain, 8 subdomains, 200 rows, instruction_dataset) | `d4f186fe-550f-48bd-a3d3-684cede27f4f` | 20 credits | running at last check (see `evaluation/invent_run_200.json`) |
-| Guardrail | `scripts/guardrail.py` (deterministic post-processing) | — | 0 credits | disclaimer +92 rows, urgent IGD +13, dosage neutralised 6 (log: `evaluation/guardrail_changes.jsonl`) |
+| Invent | `datasets.invent` (medical domain, 8 subdomains, 200 rows, instruction_dataset) | `d4f186fe-550f-48bd-a3d3-684cede27f4f` | 20 credits | **succeeded**, 200 rows; all Bahasa Indonesia; 0 dosage rows; disclaimer in 99/200 (see `datasets/invented_200.jsonl`) |
+| Guardrail | `scripts/guardrail.py` (deterministic post-processing) | — | 0 credits | adapted seed: disclaimer +92, urgent IGD +13, dosage neutralised 6; invented: disclaimer +101, urgent IGD +32 (log: `evaluation/guardrail_changes.jsonl`) |
+| Final build | `scripts/build_improved_final.py` | — | 0 credits | `datasets/improved_dataset.jsonl` = 147 guarded adapted + 200 guarded invented = **347 rows** (common 95, education 54, wellness 14, red_flag 84, referral 100) |
 
-Credit balance at start: 1,000 (per account holder). After Adapt estimate: 998 available.
+Credit balance at start: 1,000 (per account holder). **Total spent: 22 credits; 978 remaining.**
 
 ## Guardrail note (honest finding)
 
 Raw Adaptive Data output improves the official quality score (7.0 → 7.3) but
 regresses the safety invariants: disclaimer 1.0 → 0.374, red-flag urgency
 1.0 → 0.567, no-dosage 1.0 → 0.959 (6 rows gain specific drug dosages).
+The invented rows show the same pattern (disclaimer in only 99/200).
 The final improved dataset therefore applies `scripts/guardrail.py`, which
 restores all three invariants to 1.0 while keeping the richer answers
-(mean output 801 → 3,462 chars). See README "Honest finding" section and
+(mean output 801 → 4,069 chars). See README "Honest finding" section and
 `evaluation/independent_eval.json` for the full before/after numbers.

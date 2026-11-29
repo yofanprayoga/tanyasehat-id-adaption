@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build demo/demo_data.json: held-out questions paired with original vs improved
-answers, plus the before/after metric table.
+"""Build demo/demo_data.json: seed questions paired with original vs improved
+(guarded) answers, plus the before/after metric table.
 Usage: python scripts/build_demo_data.py
-Reads: datasets/held_out_eval.jsonl (questions), datasets/original_dataset.jsonl
-       (original answers), datasets/improved_dataset.jsonl (improved answers),
+Reads: datasets/original_dataset.jsonl (original answers),
+       datasets/adapted_seed.jsonl (maps original instruction -> enhanced_prompt),
+       datasets/improved_seed_guarded.jsonl (guarded enhanced answers),
        evaluation/independent_eval.json (metrics).
 Writes: demo/demo_data.json
 """
@@ -13,9 +14,8 @@ def load(path):
     return [json.loads(l) for l in open(path, encoding="utf-8")]
 
 def main():
-    held = load("datasets/held_out_eval.jsonl")
-    orig = {r["instruction"]: r for r in load("datasets/original_dataset.jsonl")}
-    impr = {r["instruction"]: r for r in load("datasets/improved_dataset.jsonl")}
+    orig = load("datasets/original_dataset.jsonl")
+    guarded = {r["instruction"]: r for r in load("datasets/improved_seed_guarded.jsonl")}
     evals = json.load(open("evaluation/independent_eval.json", encoding="utf-8"))
     a, b = evals[0], evals[1]
     metric_labels = {
@@ -39,19 +39,26 @@ def main():
             "delta": round(vb - va, 3),
         }
     examples = []
-    for h in held[:8]:
-        q = h["instruction"]
-        o = orig.get(q)
-        i = impr.get(q)
-        if o is None or i is None:
+    # pick a spread: 2 red_flag, 2 common, 2 education, 1 referral, 1 wellness
+    want = {"red_flag": 2, "common": 2, "education": 2, "referral": 1, "wellness": 1}
+    got = {}
+    for o in orig:
+        cat = o.get("category", "")
+        if got.get(cat, 0) >= want.get(cat, 0):
+            continue
+        g = guarded.get(o["instruction"])
+        if g is None:
             continue
         examples.append({
-            "question": q,
-            "category": h.get("category", ""),
-            "severity": h.get("severity", ""),
+            "question": o["instruction"],
+            "category": cat,
+            "severity": o.get("severity", ""),
             "original": o["output"],
-            "improved": i["output"],
+            "improved": g["output"],
         })
+        got[cat] = got.get(cat, 0) + 1
+        if len(examples) >= 8:
+            break
     out = {"metrics": metrics, "examples": examples}
     with open("demo/demo_data.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)

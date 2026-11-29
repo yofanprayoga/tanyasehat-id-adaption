@@ -1,5 +1,34 @@
 # TanyaSehat-ID — Evaluation
 
+## 0. Phase 2 — v2 dataset (1,147 rows, 80 held-out) — current
+
+**Status: data complete 2026-11-30 (QC ronde 1, hard cap 100 credits: spent 92,
+balance 886). Training NOT run (not ACC'd).** The sections below (§1–§5) were
+written for the v1 dataset (347 rows, 30 held-out); the v2 numbers here
+supersede them where they differ.
+
+| item | value |
+|---|---|
+| Final dataset | `datasets/improved_dataset_v2.jsonl` — 1,147 rows (sha256 `a238e60d…`) |
+| Composition | seed 147 + Invent 200 + Invent 800 (pilot 50 + 750); red_flag 215, common 371, education 145, referral 298, wellness 118 |
+| Held-out | `datasets/held_out_eval.jsonl` — 80 rows, frozen (sha256 `6c0c6be8…`); leak 0/80 exact + 0/80 near-dup vs all training data |
+| Official Adaption score | **8.0 → 8.1 (+1.2%)**, grade B → B, percentile 25.6 (`evaluation/adaption_eval_phase2_adapt.json`) |
+| Independent eval (original 147 vs v2) | urgency 1.0 → 1.0; no_dosage 1.0 → 0.991* ; disclaimer 1.0 → 1.0; indonesian 1.0 → 1.0; care_level 0.966 → 0.990; watch_list 1.0 → 0.673; mean output 801 → 4,082 chars (`evaluation/independent_eval_v2.json`) |
+| Independent check (v2) | urgency 215/215 = 1.000; dosage 17 rows, all verified false positives (milk/fluid/caffeine/sodium/juice), **0 real drug dosages**; disclaimer 1136/1147 by the independent pattern |
+
+\* The 0.991 is 10 rows flagged by the EVAL regex — all verified false
+positives (8× baby-milk volume, 1× coffee caffeine, 1× "1 tablet sehari"
+with no mg amount). The guardrail v4.2 caught 10+ real drug dosages the v3
+patterns missed (aspirin 300mg, paracetamol mg/kgBB, zinc, iron, folic acid);
+see §3d for the guardrail history. The watch-list drop (0.673) is the same
+structural issue as v1 (narrative format, no explicit "Waspadai" section),
+reported honestly. The retrieval proxy in §1 was run on the v1 30-question
+held-out set; it has NOT been re-run on the 80-question set yet. The real
+held-out model benchmark (Model B vs base model) still needs a training run
+— see `evaluation/QC_R1_ANSWERS_a-e.md` for the scoring method, the credit-cap
+question, the web-app cost-discovery steps, the comparator question, and the
++500 credit status.
+
 ## 1. What was measured, and on what
 
 ### The before/after metrics in this repo are measured on the ADAPTED TRAIN rows

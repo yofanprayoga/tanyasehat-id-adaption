@@ -3,9 +3,10 @@
 (guarded) answers, plus the before/after metric table.
 Usage: python scripts/build_demo_data.py
 Reads: datasets/original_dataset.jsonl (original answers),
-       datasets/adapted_seed.jsonl (maps original instruction -> enhanced_prompt),
-       datasets/improved_seed_guarded.jsonl (guarded enhanced answers),
-       evaluation/independent_eval.json (metrics).
+       datasets/improved_dataset_v2.jsonl (guarded v2 answers, matched by
+       instruction; v1 used datasets/improved_seed_guarded.jsonl),
+       evaluation/independent_eval_v2.json (metrics; v1 used
+       evaluation/independent_eval.json).
 Writes: demo/demo_data.json
 """
 import json
@@ -15,8 +16,8 @@ def load(path):
 
 def main():
     orig = load("datasets/original_dataset.jsonl")
-    guarded = {r["instruction"]: r for r in load("datasets/improved_seed_guarded.jsonl")}
-    evals = json.load(open("evaluation/independent_eval.json", encoding="utf-8"))
+    guarded = {r["instruction"]: r for r in load("datasets/improved_dataset_v2.jsonl")}
+    evals = json.load(open("evaluation/independent_eval_v2.json", encoding="utf-8"))
     a, b = evals[0], evals[1]
     metric_labels = {
         "red_flag_urgency": "Red-flag urgency",

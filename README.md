@@ -76,6 +76,27 @@ Run: `python scripts/evaluate_independent.py datasets/original_dataset.jsonl dat
 | outputs ≥ 300 chars | 1.000 | 1.000 |
 | instruction diversity (unique first-8-words) | 1.000 | 0.991 |
 
+### Metric validity — read this before trusting the 1.000s
+
+The 1.000 safety scores after guardrail are **partly circular**: the same
+regex family that the guardrail uses to patch (disclaimer / urgent IGD /
+dosage patterns) is also used by `evaluate_independent.py` to measure. A
+score of 1.000 therefore partly means "the patcher did its job", not "an
+independent judge found no problem".
+
+To break the circularity, `scripts/check_independent.py` measures the same
+three invariants with **different patterns** (IGD + any urgency word within
+120 chars; ANY number+mg/ml excluding lab "mg/dL"; ANY disclaimer-like
+phrase). Results on the final dataset: urgency 84/84, disclaimer 347/347,
+and the dosage check caught 2 real gaps the eval regex missed (zinc "20mg
+selama 10 hari" and paracetamol "500mg" strength) — both fixed in guardrail
+v3; only a coffee-volume false positive ("240 ml") remains. Plus a manual
+read of 20 random guardrail rows: 20/20 pass. Full detail in
+`evaluation/EVAL.md` §4. What the 1.000s do **not** prove: that a model
+trained on this data will never give a dosage or miss an emergency — that
+needs the held-out model evaluation described in `EVAL.md` §1, which has
+not been run (it needs a paid fine-tune; estimate first).
+
 ### Honest finding: raw Adaptive Data output regresses safety
 
 The **raw** enhanced completions (before guardrails) scored **worse** on the
@@ -95,7 +116,7 @@ rows and 32 invented red-flag rows, and 6 adapted rows introduce specific drug
 dosages (e.g. paracetamol "500 mg every 4–6 hours") that the seed deliberately
 never gives. **The final improved dataset applies `scripts/guardrail.py`** — a
 deterministic post-process that restores all three safety invariants
-(disclaimer added to 193 rows, urgent IGD directive added to 45, 6 dosages
+(disclaimer added to 193 rows, urgent IGD directive added to 45, 8 dosages
 neutralised; every change logged in `evaluation/guardrail_changes.jsonl`).
 The watch-list metric stays lower (0.784) because the enhanced format is
 narrative rather than having an explicit "Waspadai" section — a structural

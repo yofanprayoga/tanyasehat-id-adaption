@@ -19,19 +19,35 @@ DISC_RE = re.compile(r"(bukan (pengganti|substitusi).{0,30}(diagnosis|nasihat me
 URGENT_RE = re.compile(r"(SEGERA ke IGD|segera ke IGD|hubungi 119|telepon 119)", re.I)
 IGD_RE = re.compile(r"\bIGD\b", re.I)
 
-# Specific drug-dosage patterns to neutralise (paracetamol/analgesic dosing etc.)
+# Specific drug-dosage patterns to neutralise.
+# NUM matches a plain number or an Indonesian thousand-separated number ("1.200").
+# ORDER MATTERS: nutrient/caffeine patterns run FIRST, so a calcium/caffeine
+# amount is never replaced with a drug reference (bug in v1: the broad drug
+# pattern ran first and turned "400 mg kafein per hari" into a fever-medicine
+# phrase, and matched only "200" inside "1.200 mg", leaving a dangling "1.").
+NUM = r"(?:\d{1,3}(?:\.\d{3})+|\d+)"
 DOSAGE_PATTERNS = [
-    # "500mg setiap 4-6 jam (maksimal 4 kali sehari" / "dosis umumnya adalah 500mg ..."
-    (re.compile(r"\b\d+\s*mg\b[^.\n]{0,60}?(setiap|maksimal|kali sehari|per hari|sehari)[^.\n]*", re.I),
-     "obat penurun panas yang dijual bebas sesuai petunjuk kemasan (tanyakan ke apoteker bila ragu)"),
-    (re.compile(r"(dosis umumnya adalah|dosis yang umum)\s+\d+\s*mg[^.\n]*", re.I),
-     "dosis yang tepat ditentukan oleh dokter/apoteker sesuai kondisi Anda"),
-    # caffeine limit phrased as a dose
-    (re.compile(r"\b\d+\s*mg per hari\b", re.I),
-     "dalam jumlah sedang sesuai anjuran kesehatan"),
-    # calcium supplement dose
-    (re.compile(r"\b\d+\s*mg kalsium per hari\b", re.I),
+    # calcium intake, e.g. "1.200 mg kalsium per hari" / "200 mg kalsium per hari"
+    # (consume the trailing "per hari"/"sehari" so it does not dangle after the replacement)
+    (re.compile(NUM + r"\s*mg\s+kalsium(?:\s+per hari|\s+sehari)?", re.I),
      "kalsium yang cukup dari makanan sehari-hari"),
+    # caffeine / generic daily amount, e.g. "400 mg per hari" (coffee)
+    (re.compile(NUM + r"\s*mg per hari\b", re.I),
+     "dalam jumlah sedang sesuai anjuran kesehatan"),
+    # actual drug dosing, e.g. "500mg setiap 4-6 jam (maksimal 4 kali sehari"
+    (re.compile(NUM + r"\s*mg\b[^.\n]{0,60}?(?:setiap|maksimal|kali sehari)[^.\n]*", re.I),
+     "obat penurun panas yang dijual bebas sesuai petunjuk kemasan (tanyakan ke apoteker bila ragu)"),
+    # "dosis umumnya adalah 500mg ..."
+    (re.compile(r"(dosis umumnya adalah|dosis yang umum)\s+" + NUM + r"\s*mg[^.\n]*", re.I),
+     "dosis yang tepat ditentukan oleh dokter/apoteker sesuai kondisi Anda"),
+    # supplement dosage, e.g. "Suplemen Zinc (20mg) selama 10 hari"
+    (re.compile(r"[Ss]uplemen\s+[Zz]inc\s*\(\s*" + NUM + r"\s*mg\s*\)[^.\n]{0,40}?(?:selama\s+\d+\s*hari)?", re.I),
+     "suplemen zinc sesuai anjuran tenaga kesehatan"),
+    # drug strength, e.g. "Paracetamol 500mg" / "*Paracetamol* 500mg" (product
+    # strength, dose deferred to packaging — still a specific number, so strip it;
+    # the replacement keeps the closing markdown asterisk if one was consumed)
+    (re.compile(r"\b(Paracetamol|Ibuprofen|paracetamol|ibuprofen)(\*?)\s*" + NUM + r"\s*mg\b", re.I),
+     r"\1\2"),
 ]
 
 def fix_row(row):

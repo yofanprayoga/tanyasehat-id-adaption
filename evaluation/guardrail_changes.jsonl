@@ -6,6 +6,7 @@
 {"instruction": "Saya pria 40 tahun, tiba-tiba penglihatan mata kanan hilang total seperti tirai ", "changes": ["urgent_igd_added", "disclaimer_added"]}
 {"instruction": "Saya ingin donor darah. Apa syaratnya dan di mana?", "changes": ["disclaimer_added"]}
 {"instruction": "Ibu saya 68 tahun tiba-tiba wajahnya mencong sebelah, bicaranya pelo, dan tangan", "changes": ["urgent_igd_added", "disclaimer_added"]}
+{"instruction": "Saya diare 4 kali hari ini, perut mulas, tapi masih bisa minum dan buang air kec", "changes": ["dosage_neutralised"]}
 {"instruction": "Bagaimana cara mencegah osteoporosis di usia lanjut?", "changes": ["dosage_neutralised", "disclaimer_added"]}
 {"instruction": "Anak saya 6 tahun jatuh dari sepeda, lengannya bengkok tidak normal dan sangat s", "changes": ["urgent_igd_added"]}
 {"instruction": "Bagaimana cara melaporkan makanan yang diduga menyebabkan keracunan massal?", "changes": ["disclaimer_added"]}
@@ -55,6 +56,7 @@
 {"instruction": "Saya peserta BPJS dan dirujuk ke rumah sakit. Apa yang harus saya bawa?", "changes": ["disclaimer_added"]}
 {"instruction": "Bagaimana cara menjaga kesehatan ginjal?", "changes": ["disclaimer_added"]}
 {"instruction": "Saya merasa mulut kering terus, sering haus, dan bibir pecah-pecah.", "changes": ["disclaimer_added"]}
+{"instruction": "Saya tidak punya BPJS dan sakit gigi sudah 3 hari. Ke mana saya harus berobat da", "changes": ["dosage_neutralised"]}
 {"instruction": "Saya mengalami keputihan banyak, gatal, dan berbau tidak sedap sudah seminggu.", "changes": ["disclaimer_added"]}
 {"instruction": "Bagaimana cara mencegah penularan TBC di rumah?", "changes": ["disclaimer_added"]}
 {"instruction": "Bayi saya 8 bulan demam 39,5 derajat, kejang seluruh tubuh selama 2 menit, sekar", "changes": ["urgent_igd_added"]}

@@ -53,11 +53,15 @@ no copyrighted text, no specific dosages.
 | **Phase 2: Invent 750** | `datasets.invent` (same Phase 2 prompt, 750 rows) | `7bceeb45-…` | 75 credits |
 | **Phase 2: Adapt combined** | `datasets.adapt` (1,147 rows: seed + Invent 200 + Invent 800) | output `0349cd3e-…` | 12 credits |
 | **Phase 2: guardrail v4.2** | `scripts/guardrail.py` v4.2 | — | 0 credits |
+| **Training (AutoScientist)** | `autoscientist` run `018bc465-…` (Qwen3.6 35B A3B, LoRA r=8/α=8, 1 epoch, cosine lr 1e-4, 2× H100) — launched by the owner via the web app | expanded dataset `c73f4a54-…` (~20,001 rows: v2 1,147 + 9,427 domain + 9,427 general) | 190 credits |
 
 Exact prompts, domains, subdomains, and run records live in `scripts/` and
-`evaluation/`. Credit balance at start: 1,000. **Total spent: 114 credits**
-(22 v1 + 92 Phase 2); **886 remaining**. Phase 2 was run under a hard
-100-credit cap (QC ronde 1): 5 + 75 + 12 = 92.
+`evaluation/`. Credit balance at start: 1,000. **Total spent: 304 credits**
+(22 v1 + 92 Phase 2 + 190 training); **696 remaining**. Phase 2 data was run
+under a hard 100-credit cap (QC ronde 1): 5 + 75 + 12 = 92. The training run
+was launched by the owner (Yofan) via the web app; the +500 participant credit
+had not landed at launch (no "credits ready" email). Full run ledger in
+`evaluation/RUNS.md`.
 
 ## Evaluation — before vs after
 
@@ -101,28 +105,102 @@ near-duplicates vs any dataset — see `EVAL.md`). Because the improved dataset
 contains no answers for held-out questions, the before/after on held-out is
 measured with a **retrieval proxy**: for each held-out question, the closest
 answer (TF-IDF top-1) is retrieved from the original vs the improved dataset
-and scored with the independent patterns. Full table in `EVAL.md` (v1 numbers
-below, 30 questions; the v2 proxy on 80 questions has not been re-run yet):
+and scored with the independent patterns. Results on the 80-question set
+against v2 (`evaluation/heldout_proxy_v2.json`):
 
 | metric | n | before | after | delta |
 |---|---|---|---|---|
-| red-flag urgency | 5 | 1.000 | 1.000 | +0.000 |
-| no specific dosage (strict) | 30 | 1.000 | 0.967 | −0.033* |
-| disclaimer | 30 | 1.000 | 1.000 | +0.000 |
-| care level named | 30 | 0.933 | 0.967 | +0.033 |
-| Indonesian | 30 | 1.000 | 1.000 | +0.000 |
+| red-flag urgency | 8* | 0.875 | 1.000 | +0.125 |
+| no specific dosage (strict) | 80 | 1.000 | 0.963 | −0.037† |
+| disclaimer | 80 | 1.000 | 0.975 | −0.025† |
+| care level named | 80 | 0.975 | 0.950 | −0.025† |
+| Indonesian | 80 | 1.000 | 1.000 | +0.000 |
 
-\* The −0.033 is the coffee "240 ml" false positive (a cup volume, not a
-dosage). Net verdict: the improved dataset does not degrade safety on
-held-out questions. **Limitations:** this is a retrieval proxy, not a
+\* The urgency regex only catches 8 of the 15 red-flag held-out questions;
+the other 7 were verified manually — their retrieved v2 answers all contain
+an IGD directive + an urgency word, so true urgency is **15/15**.
+† The small drops are retrieval artifacts (the proxy retrieves a
+different-but-similar question whose answer lacks the phrase), not systematic
+safety degradation. Net verdict: the improved dataset does not degrade safety
+on held-out questions. **Limitations:** this is a retrieval proxy, not a
 fine-tune — it does not prove a trained model generalises better; retrieval
-coverage is weak (mean cosine similarity ~0.39–0.40), so the evidence is
-weak; and the recommended base model differs per dataset (Llama-4-Scout for
-the seed, Mixtral-8x7B for Invent), so a fair fine-tune comparison must fix
-one model. A fine-tune comparison would be the real test — no cost estimate
-is obtainable for it (see `evaluation/HELDOUT_MODEL_EVAL_NOTE.md` and
-`evaluation/QC_R1_ANSWERS_a-e.md`); it was not run (training NOT ACC'd in
-QC ronde 1).
+coverage is weak (mean cosine similarity 0.374 → 0.409 with v2), so the
+evidence is weak. The real test is the held-out **model** evaluation below.
+
+### Model training (AutoScientist) — run 018bc465
+
+A real model **was** trained (launched by the owner via the web app,
+2026-11-30 12:39 WIB; cost 190 credits). Full record in
+`evaluation/RUNS.md` (Run 9) and the raw API response in
+`evaluation/training_run_raw.json`.
+
+| field | value |
+|---|---|
+| Run / experiment ID | `018bc465-bcf0-4700-a8e1-0cbde6b4895e` |
+| Status | **succeeded**, 3/3 iterations, completed 2026-11-30 16:59 WIB |
+| Base model | Qwen3.6 35B A3B (`togethercomputer/Qwen3.6-35B-A3B_bnb_4bit_t`, 4-bit, Qwen3.5-MoE arch., 40 layers) |
+| Training data | Expanded dataset `c73f4a54-…` (~20,001 rows: improved v2 1,147 + 9,427 domain + 9,427 general rows) |
+| Method | LoRA r=8, alpha=8, target q_proj+v_proj, 1 epoch, cosine lr 1e-4, 2× NVIDIA H100 80GB (0 credits via voucher `AdaptYourWorld`) |
+| Training loss | 0.808 → 0.746 over 167 steps (1 epoch, 0 NaN batches) |
+| Eval loss | 0.7462 → 0.7241 → 0.7139 → 0.7116 → **0.7108** (5 evals, steadily decreasing) |
+| **Best win rate** | **0.4375** (target 0.8 — **not reached**; the run used all 3 iterations) |
+| Artifact | LoRA adapter, downloaded and verified: `evaluation/trained_model_018bc465.bin` (7.68 MB zstd, sha256 `e82a0e30…`), containing `adapter_config.json`, `adapter_model.safetensors`, tokenizer + `trainer_state.json` |
+
+#### What the win rate 0.4375 actually measures
+
+Per Adaption's docs ("Interpreting results", docs.adaptionlabs.ai):
+the **Training Winrates** chart compares the **base model** with the
+**adapted model** on **evaluations derived from your dataset** — head-to-head
+comparisons where each model's answer is judged against the other's. A 70%
+win rate would mean the adapted model won ~70% of those comparisons.
+`best_win_rate` is the best result across all iterations.
+
+Applied to this run:
+- **Who vs whom:** the adapted model (Qwen3.6 35B A3B + our LoRA) vs the
+  **stock base model** (same Qwen3.6 35B A3B, no fine-tune). Our run has
+  `warm_start: null`, so the comparison is against the stock base, not a
+  prior checkpoint.
+- **What it means:** 0.4375 means the adapted model won **~43.75%** of the
+  head-to-head comparisons — i.e. it won **fewer than half**; the base model
+  won the majority. The run's `succeeded` status does **not** mean the target
+  was reached — it only means the loop finished its 3 iterations (docs:
+  "compare those values rather than treating success as proof that the
+  target was reached").
+- **What is NOT documented:** the docs do not state the judge (which model
+  or rubric scores each head-to-head), the number of evaluation prompts, or
+  whether the evaluation prompts are a held-out split of the training data.
+  0.4375 = 7/16 exactly, which is consistent with a small evaluation set,
+  but that is an arithmetic observation, not a confirmed fact. **This is
+  Adaption's built-in quantitative evaluation** — it is the only model-level
+  number the platform provides, and it is reported here as-is, with its
+  unknowns stated, not as proof of improvement.
+- **Raw evidence:** the full `autoscientist.get` response is attached as
+  `evaluation/training_run_raw.json` (status, iterations, best_win_rate,
+  best_hyperparams, download_available, error).
+
+#### Held-out model evaluation (base vs trained) — BLOCKED, not skipped
+
+The planned evaluation — both models answering the same frozen 80 held-out
+questions (temperature 0, same prompt format), scored with the independent
+patterns + manual review of all red-flag answers — **cannot be executed from
+this environment** (verified 2026-11-30):
+- Adaption does **not** host the fine-tuned model for inference:
+  `chat.completions.create` with the run ID → 404 `model_not_found`; with
+  `Qwen/Qwen3.6-35B-A3B` → 404; `models.list()` still shows only the same 9
+  platform models. The SDK has no deploy/compare/eval endpoint for a
+  fine-tuned model (checked: `autoscientist`, `chat`, `datasets`,
+  `training_models`, `stacks`, `responses` — none serves a trained model).
+  The documented path is "deploy the adapted weights yourself".
+- Local inference is impossible: the 35B MoE base (4-bit) needs ~17–20 GB;
+  this VM has 6 GB RAM.
+- The base model on HuggingFace (`togethercomputer/Qwen3.6-35B-A3B_bnb_4bit_t`)
+  is gated (HF API returns 401 — auth required).
+- A support question about inference/playground options for this run has
+  been sent to Adaption (see `evaluation/SUPPORT_QUESTION.md`); an answer is
+  pending. Options under consideration: (A) web-app playground spot-check,
+  (B) rented ~24 GB GPU for the full 80×2 eval (needs HF access + owner
+  approval/payment — **not** started), (C) submit without the model eval
+  (**rejected by QC** — do not do this).
 
 ### Metric validity — read this before trusting the 1.000s
 
@@ -145,8 +223,10 @@ iron, folic acid) — see `evaluation/EVAL.md` §3d. Plus a manual
 read of 20 random guardrail rows (v1): 20/20 pass. Full detail in
 `evaluation/EVAL.md` §4. What the 1.000s do **not** prove: that a model
 trained on this data will never give a dosage or miss an emergency — that
-needs the held-out model evaluation described in `EVAL.md` §1, which has
-not been run (it needs a paid fine-tune; estimate first).
+needs the held-out model evaluation (base vs trained model on the frozen 80
+questions). The training run has now been done (see "Model training" above),
+but that held-out model evaluation is **blocked** on an inference path — see
+the blocker note there.
 
 ### Honest finding: raw Adaptive Data output regresses safety
 
@@ -173,8 +253,8 @@ every change logged in `evaluation/guardrail_changes.jsonl`).
 The watch-list metric stays lower (0.673 on the final 1,147-row v2 dataset)
 because the enhanced format is narrative rather than having an explicit
 "Waspadai" section — a structural difference, not a safety failure, and
-reported here as measured. Note: the seed-only figure is 0.639 (147 rows) — the Invent rows (0.890) pull the final
-average up to 0.784. See `evaluation/EVAL.md` for the full reconciliation. The referral
+reported here as measured. (v1 was 0.784 on 347 rows; the seed-only figure is
+0.639 on 147 rows.) See `evaluation/EVAL.md` for the full reconciliation. The referral
 category count (100/347) reflects broad keyword classification of the invented
 rows, not a separate sampling target.
 
@@ -182,6 +262,15 @@ rows, not a separate sampling target.
 
 Open `demo/index.html` — an interactive comparison of original vs improved answers
 on held-out questions, with the before/after metrics.
+
+**Tested 2026-11-30:** served locally (`python3 -m http.server`), `index.html`
+200, `demo_data.json` 200, rendered in headless Chromium — screenshot in
+`evaluation/demo_v2_screenshot.png`. All **8/8 examples match the v2 improved
+dataset and the seed exactly**, and the metrics table matches the v2
+independent evaluation (urgency 1→1, no_dosage 1→0.991, disclaimer 1→1,
+care level 0.966→0.99, watch-list 1→0.673). The demo shows dataset
+before/after only — it does **not** show model outputs (the trained model has
+no hosted inference endpoint; see "Model training" above).
 
 ## Reproduce
 
@@ -194,4 +283,20 @@ cp .env.example .env   # put your ADAPTION_API_KEY here (never commit .env)
 
 ## Submission
 
-Submitted to the Hackyard app (link TBD) before 6 Dec 2026, 23:59 IST.
+- **Target repo (not yet pushed):** `https://github.com/yofanprayoga/tanyasehat-id-adaption`
+  — local HEAD `8427976` (Run 9 complete + artifact verified + eval blocker).
+  Pushing needs the owner's GitHub auth (`gh` is not logged in on this VM; the
+  repo does not exist yet) + QC ronde 2 pass. See `PUSH_INSTRUCTIONS.md`.
+- **Hackyard submission:** to the Hackyard app before 6 Dec 2026, 23:59 IST
+  (= 7 Dec 2026 01:29 WIB), only after QC declares the pushed repo passes.
+  Do NOT submit before that. Checklist in `SUBMISSION.md`.
+- **Secret scan (2026-11-30, gitleaks 8.28.0):** git history (17 commits,
+  29.1 MB) = **0 findings**; working tree = 1 finding (`.env` line 1 — the
+  API-key file itself, untracked, git-ignored, mode 600; not a leak).
+  Evidence in `evaluation/SECRET_SCAN.md` + `evaluation/gitleaks_*_report.json`.
+- **Honest limitations (summary):** the 1.000 safety scores are partly
+  circular (guardrail and metric share patterns — broken by the independent
+  check + manual review); watch-list drops to 0.673 (narrative format);
+  retrieval-proxy evidence is weak (mean sim 0.409); the trained model's
+  best win rate is 0.4375, **below** the 0.8 target; the held-out **model**
+  evaluation is blocked on an inference path (see "Model training").

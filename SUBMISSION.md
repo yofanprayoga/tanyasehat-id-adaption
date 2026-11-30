@@ -19,15 +19,23 @@
       guardrail v4.2, independent check urgency 215/215, 0 real drug dosages.
       Docs + demo + proxy v2 updated (HEAD dcc2401).
 - [x] Secret scan clean: `.gitignore` blocks `.env`; `.env` never committed;
-      grep for API keys in all files + full git history = 0. (Re-run before push.)
+      gitleaks 8.28.0 on git history (17 commits, 29.1 MB) = 0 findings;
+      working tree = 1 finding (`.env` itself, git-ignored, mode 600).
+      Evidence: `evaluation/SECRET_SCAN.md` + `evaluation/gitleaks_*_report.json`.
+- [x] **Training run complete** (owner-launched via web app, 190 credits,
+      balance 696): AutoScientist run `018bc465`, Qwen3.6 35B A3B LoRA r=8,
+      succeeded 3/3, best win rate 0.4375 (target 0.8 NOT reached); artifact
+      downloaded + verified (`evaluation/trained_model_018bc465.bin`).
+- [ ] **Held-out model evaluation (base vs trained, 80 questions) — BLOCKED**
+      (no hosted inference for the fine-tuned model; 35B base cannot run on
+      this VM; HF base gated). Option D (support question) in progress;
+      option B (rented GPU) proposal ready for ACC
+      (`evaluation/OPTION_B_PROPOSAL.md`); option C (submit without eval)
+      rejected by QC. See README "Model training".
 - [ ] **Repo pushed to GitHub** (blocked: needs the account holder's
       GitHub auth — `gh` is not logged in on this VM, repo not yet created).
 - [ ] **QC Claude/Jon declares the pushed repo passes.** Do NOT submit
       before this.
-- [ ] **Training decision:** AutoScientist training NOT ACC'd in QC ronde 1
-      (cap 400 without a visible price was rejected). If QC ACCs it later,
-      the model details section below must be updated; otherwise the
-      submission states no model was trained (training is optional).
 
 ## What the link covers (Hackyard requirements)
 
@@ -40,13 +48,17 @@
 | README (what it is, how to reproduce, limitations) | `README.md` |
 | Demo | `demo/index.html` + `demo/demo_data.json` (regenerated from v2, verified 8/8) |
 | Data sources & licences | `datasets/DATA_SOURCES.md`, `datasets/DATASET.md` |
-| Model details | **not applicable — no model was trained** (training is optional for this challenge; see `evaluation/QC_R1_ANSWERS_a-e.md` for the benchmark design, the credit-cap question, and why no training cost estimate is obtainable) |
+| Model details | **trained** — AutoScientist run `018bc465` (Qwen3.6 35B A3B, LoRA r=8/α=8, 1 epoch, 2× H100), best win rate 0.4375 (target 0.8 not reached); artifact `evaluation/trained_model_018bc465.bin`; raw API response `evaluation/training_run_raw.json`; full record in `evaluation/RUNS.md` (Run 9) and README "Model training". **Held-out model eval is BLOCKED** (see limitations). |
 
 ## Honest limitations to state in the submission (do not hide)
 
 1. The held-out before/after is a **retrieval proxy, not a fine-tune**
    (TF-IDF top-1); retrieval coverage is weak (~0.41 on v2), so the
-   evidence is weak. The fine-tune comparison was not run (training not ACC'd).
+   evidence is weak. The held-out **model** evaluation (base vs trained) is
+   **blocked** on an inference path (Adaption does not host the fine-tuned
+   model; see README "Model training"). The platform's own built-in
+   evaluation says the trained model won only **43.75%** of head-to-head
+   comparisons against the base (target 0.8 not reached).
 2. The post-guardrail safety scores of 1.000 are **partly circular**
    (same regex family patches and measures); broken by the independent
    check (`scripts/check_independent.py`) + a manual 20-row review.

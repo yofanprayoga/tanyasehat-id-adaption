@@ -51,20 +51,23 @@ Each row (JSONL) has:
 ## Splits
 
 - **Train / adaptation input:** `datasets/original_dataset.jsonl` — 147 rows.
-- **Held-out eval (never adapted, never trained on):** `datasets/held_out_eval.jsonl` — 30 rows
-  (5 red_flag, 10 common, 5 education, 5 referral, 5 wellness).
-- **Improved:** `datasets/improved_dataset.jsonl` — adapted seed + invented rows.
+- **Held-out eval (never adapted, never trained on):** `datasets/held_out_eval.jsonl` — **80 rows**
+  (15 red_flag, 25 common, 15 education, 15 referral, 10 wellness; 15 emergency, 25 routine, 40 info).
+  Frozen 2026-11-30, sha256 `6c0c6be8…`; leak check 0/80 exact + 0/80 near-dup vs all training.
+- **Improved v1:** `datasets/improved_dataset.jsonl` — adapted seed + invented rows (347 rows).
+- **Improved v2 (current):** `datasets/improved_dataset_v2.jsonl` — 1,147 rows
+  (red_flag 215, common 371, education 145, referral 298, wellness 118).
 
 ## Counts (train)
 
-| category | rows |
-|---|---|
-| red_flag | 30 |
-| common | 52 |
-| education | 35 |
-| referral | 20 |
-| wellness | 10 |
-| **total** | **147** |
+| category | seed (147) | improved v2 (1,147) |
+|---|---|---|
+| red_flag | 30 | 215 |
+| common | 52 | 371 |
+| education | 35 | 145 |
+| referral | 20 | 298 |
+| wellness | 10 | 118 |
+| **total** | **147** | **1,147** |
 
 ## Adaption runs (recorded)
 
@@ -74,9 +77,17 @@ Each row (JSONL) has:
 | Adapt seed | `datasets.adapt` (prompt=instruction, completion=output, context=[input], max_rows=147) | output `49970da2-25ab-42d2-b365-7042857723ee` | 2 credits / 12 min | **succeeded**, 147 rows; quality 7.0 → 7.3 (+4.3%), grade B → B (see `evaluation/adaption_eval_adapt.json`) |
 | Invent | `datasets.invent` (medical domain, 8 subdomains, 200 rows, instruction_dataset) | `d4f186fe-550f-48bd-a3d3-684cede27f4f` | 20 credits | **succeeded**, 200 rows; all Bahasa Indonesia; 0 dosage rows; disclaimer in 99/200 (see `datasets/invented_200.jsonl`) |
 | Guardrail | `scripts/guardrail.py` (deterministic post-processing) | — | 0 credits | adapted seed: disclaimer +92, urgent IGD +13, dosage neutralised 8; invented: disclaimer +101, urgent IGD +32 (log: `evaluation/guardrail_changes.jsonl`) |
-| Final build | `scripts/build_improved_final.py` | — | 0 credits | `datasets/improved_dataset.jsonl` = 147 guarded adapted + 200 guarded invented = **347 rows** (common 95, education 54, wellness 14, red_flag 84, referral 100) |
+| Final build v1 | `scripts/build_improved_final.py` | — | 0 credits | `datasets/improved_dataset.jsonl` = 147 guarded adapted + 200 guarded invented = **347 rows** (common 95, education 54, wellness 14, red_flag 84, referral 100) |
+| **Phase 2: Invent pilot** | `datasets.invent` (broader prompt, 15 subdomains, 50 rows) | `d29f6ac7-53a3-4138-9575-1b92d066992d` | 5 credits | **succeeded**, 50 rows; 0 heavy-English, 0 empty; red-flag 8/8 mention IGD/119; duplicates 0 (see `scripts/run_invent_pilot50.py`) |
+| **Phase 2: Invent 750** | `datasets.invent` (same Phase 2 prompt, 750 rows) | `7bceeb45-61a8-4b16-90fc-d53481ca082b` | 75 credits | **succeeded**, 750 rows; red-flag 76/76 mention IGD/119; duplicates 0 (see `scripts/run_invent_750.py`) |
+| **Phase 2: Adapt combined** | `datasets.adapt` (1,147 rows: seed 147 + Invent 200 + Invent 800; prompt=instruction, completion=output, context=[input]) | output `0349cd3e-c71e-4935-b384-954336f45f5e` | 12 credits / ~25 min | **succeeded**, 1,147 rows; quality 8.0 → 8.1 (+1.2%), grade B → B, percentile 25.6 (see `evaluation/adaption_eval_phase2_adapt.json`) |
+| **Phase 2: guardrail v4.2** | `scripts/guardrail.py` v4.2 | — | 0 credits | disclaimer +906, urgent IGD +107, dosage neutralised 17 |
+| **Final build v2** | `scripts/build_improved_v2.py` | — | 0 credits | `datasets/improved_dataset_v2.jsonl` = **1,147 rows**, sha256 `a238e60d…` |
+| **Training (AutoScientist)** | run `018bc465-bcf0-4700-a8e1-0cbde6b4895e` (Qwen3.6 35B A3B, LoRA r=8/α=8, 1 epoch, 2× H100) on expanded dataset `c73f4a54-…` (~20,001 rows) | — | — (web app, owner-launched) | **succeeded** 3/3, best win rate 0.4375 (target 0.8 not reached); artifact `evaluation/trained_model_018bc465.bin`; see README "Model training" |
 
-Credit balance at start: 1,000 (per account holder). **Total spent: 22 credits; 978 remaining.**
+Credit balance at start: 1,000 (per account holder). **Total spent: 304 credits
+(22 v1 + 92 Phase 2 data + 190 training); 696 remaining.** The +500 participant
+credit had not landed at training launch.
 
 ## Guardrail note (honest finding)
 

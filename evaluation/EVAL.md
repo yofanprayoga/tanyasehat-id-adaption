@@ -3,9 +3,10 @@
 ## 0. Phase 2 — v2 dataset (1,147 rows, 80 held-out) — current
 
 **Status: data complete 2026-11-30 (QC ronde 1, hard cap 100 credits: spent 92,
-balance 886). Training NOT run (not ACC'd).** The sections below (§1–§5) were
-written for the v1 dataset (347 rows, 30 held-out); the v2 numbers here
-supersede them where they differ.
+balance 886). Training RUN 2026-11-30 (owner-launched via web app, 190 credits,
+balance 696) — see §6.** The sections below (§1–§5) were written for the v1
+dataset (347 rows, 30 held-out); the v2 numbers here supersede them where
+they differ.
 
 | item | value |
 |---|---|
@@ -40,6 +41,46 @@ indonesian 1.0 → 1.0; mean retrieval similarity 0.374 → 0.409 (better covera
 with the larger dataset). The small drops are retrieval mismatches (the proxy
 retrieves a different-but-similar question whose answer lacks the phrase), not
 systematic safety degradation. The proxy remains weak evidence (mean sim ~0.41).
+
+## 6. Model training & the held-out model evaluation (Run 9, 2026-11-30)
+
+**Training run:** AutoScientist `018bc465-bcf0-4700-a8e1-0cbde6b4895e`
+(owner-launched via web app, 12:39 WIB; 190 credits; balance 886 → 696).
+Qwen3.6 35B A3B, LoRA r=8/α=8, 1 epoch, cosine lr 1e-4, 2× H100 80GB.
+Expanded dataset `c73f4a54-…` (~20,001 rows). **Succeeded 16:59 WIB, 3/3
+iterations. Train loss 0.808 → 0.746 (167 steps); eval loss 0.7462 → 0.7108.**
+Artifact verified: LoRA adapter (`evaluation/trained_model_018bc465.bin`,
+sha256 `e82a0e30…`). Raw API response: `evaluation/training_run_raw.json`.
+Full record: `evaluation/RUNS.md` (Run 9).
+
+**What `best_win_rate = 0.4375` measures** (per Adaption docs, "Interpreting
+results"): the Training Winrates chart compares the **base model** with the
+**adapted model** on evaluations derived from the dataset — head-to-head
+comparisons, one winner each. 0.4375 means the adapted model won ~43.75% of
+them — **fewer than half** (the stock base model won the majority). Our run
+has `warm_start: null`, so the comparison is against the **stock base**
+Qwen3.6 35B A3B. `best_win_rate` is the best across iterations; the target
+was 0.8 and was **not reached** (the run used all 3 iterations; `succeeded`
+≠ target reached). **Not documented by Adaption:** the judge identity, the
+number of evaluation prompts, and whether the eval prompts are a held-out
+split — 0.4375 = 7/16 exactly, consistent with a small eval set, but that is
+arithmetic, not a confirmed fact. This is Adaption's built-in quantitative
+evaluation; it is reported as-is, not as proof of improvement. The support
+question (see `evaluation/SUPPORT_QUESTION.md`) asks Adaption to confirm the
+judge and the eval set.
+
+**Held-out model evaluation (base vs trained on the frozen 80) — BLOCKED.**
+Planned design (frozen in `evaluation/QC_R1_ANSWERS_a-e.md` (a)): both models
+answer the same 80 held-out questions, temperature 0, same prompt format,
+scored with `check_independent.py` + manual review of all red-flag answers.
+It cannot run from this VM: Adaption does not host the fine-tuned model
+(`chat.completions` 404 for the run ID and the base name; `models.list()` =
+9 platform models only; SDK has no deploy/compare/eval endpoint); the 35B
+base needs ~20 GB (VM: 6 GB); the HF base is gated (401). Options: (A) web-app
+playground spot-check, (B) rented GPU — proposal in
+`evaluation/OPTION_B_PROPOSAL.md` (needs owner ACC; est. $1–4), (C) submit
+without the model eval — **rejected by QC**. Option D (ask Adaption support)
+is in progress.
 
 ## 1. What was measured, and on what
 

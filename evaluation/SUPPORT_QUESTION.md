@@ -1,22 +1,21 @@
 # Opsi D — Pertanyaan ke support Adaption (inference model terlatih)
 
-**Status: DRAFT — menunggu kanal support resmi (hasil recon browser masih jalan).
-Belum terkirim.**
+**Status: DRAFT — belum terkirim. Gmail Yofan belum terhubung ke Muse
+(status: not_connected, dicek 2026-11-30), jadi email tidak bisa dikirim
+dari sini sampai Gmail dihubungkan atau Yofan mengirimnya sendiri.**
 
-## Kanal yang sudah dicek (2026-11-30)
+## Kanal resmi (terverifikasi browser, 2026-11-30 17:25–17:28 WIB)
 
-- SDK Python `adaption` 0.20.0: tidak ada resource `deploy`/`evaluate`/`compare`.
-  `chat.completions` hanya melayani 9 model platform; model terlatih tidak ada
-  di `models.list()`.
-- Docs (docs.adaptionlabs.ai): "Interpreting results" + "Download the model"
-  — deliverable adalah arsip checkpoint untuk di-deploy sendiri; tidak ada
-  endpoint inference model terlatih yang didokumentasikan.
-- Web search: tidak menemukan alamat email support atau invite Discord resmi
-  Adaption Labs yang terverifikasi (adaptionlabs.com yang muncul di hasil
-  pencarian adalah perusahaan aplikasi mobile lain, bukan platform AI ini).
-- Recon browser (task `browser-task:6b1164df-…`) sedang memeriksa footer/header
-  adaptionlabs.ai dan docs.adaptionlabs.ai untuk email support / Discord /
-  GitHub resmi.
+- **Email support: `support@adaptionlabs.ai`** — tercantum di
+  https://docs.adaptionlabs.ai/resources/support/ ("Email us at
+  support@adaptionlabs.ai for private support inquiries"), di FAQ
+  (https://docs.adaptionlabs.ai/resources/faq/), dan di Privacy Policy.
+- **Discord: https://discord.gg/sHhG8kwVav** — "Join our Discord server",
+  tercantum di halaman Support docs, homepage docs, dan footer adaptionlabs.ai.
+- Bukan kanal support: `info@adaptionlabs.ai` (Terms, umum),
+  `legal@adaptionlabs.ai` (DMCA/privasi). Tidak ada link GitHub support umum;
+  halaman contact-us (adaptionlabs.ai/contact-us) 404.
+- In-app help di belakang login — belum terverifikasi (butuh sign-in Yofan).
 
 ## Draf pertanyaan (kirim dalam bahasa Inggris)
 
@@ -57,3 +56,14 @@ Belum terkirim.**
 
 (Tambahkan di sini setelah jawaban diterima: tanggal, kanal, isi jawaban,
 dan tindak lanjut yang diambil.)
+
+## Cara kirim (untuk Yofan)
+
+- **Opsi 1 (gua yang kirim):** hubungkan Gmail ke Muse (link koneksi dari
+  Muse), lalu beri gua lampu hijau — gua kirim draf di atas apa adanya dari
+  yofanprayoga@gmail.com ke support@adaptionlabs.ai.
+- **Opsi 2 (Yofan kirim sendiri):** copy draf di atas ke Gmail/Discord
+  (discord.gg/sHhG8kwVav), kirim dari akun Yofan.
+- Jangan kirim dari alamat lain (mis. Muse Mail) — pertanyaan ini menyangkut
+  akun Adaption yofanprayoga@gmail.com, jadi pengirim harus alamat itu supaya
+  support bisa mengidentifikasi akunnya.

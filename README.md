@@ -196,11 +196,14 @@ this environment** (verified 2026-11-30):
 - The base model on HuggingFace (`togethercomputer/Qwen3.6-35B-A3B_bnb_4bit_t`)
   is gated (HF API returns 401 — auth required).
 - A support question about inference/playground options for this run has
-  been sent to Adaption (see `evaluation/SUPPORT_QUESTION.md`); an answer is
-  pending. Options under consideration: (A) web-app playground spot-check,
-  (B) rented ~24 GB GPU for the full 80×2 eval (needs HF access + owner
-  approval/payment — **not** started), (C) submit without the model eval
-  (**rejected by QC** — do not do this).
+  been **drafted** (see `evaluation/SUPPORT_QUESTION.md` — verified channels:
+  support@adaptionlabs.ai, Discord discord.gg/sHhG8kwVav); it is **not sent
+  yet** — Gmail is not connected to Muse, so it needs the owner's Gmail
+  connection or the owner sending it. An answer is pending. Options under
+  consideration: (A) web-app playground spot-check, (B) rented ~24 GB GPU
+  for the full 80×2 eval (needs HF access + owner approval/payment — **not**
+  started; proposal in `evaluation/OPTION_B_PROPOSAL.md`), (C) submit without
+  the model eval (**rejected by QC** — do not do this).
 
 ### Metric validity — read this before trusting the 1.000s
 

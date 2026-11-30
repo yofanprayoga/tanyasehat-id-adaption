@@ -302,7 +302,7 @@ cp .env.example .env   # put your ADAPTION_API_KEY here (never commit .env)
 ## Submission
 
 - **Target repo (not yet pushed):** `https://github.com/yofanprayoga/tanyasehat-id-adaption`
-  — local HEAD `8427976` (Run 9 complete + artifact verified + eval blocker).
+  — local HEAD `473d711` (Run 9 complete + artifact verified + eval blocker + CPU eval).
   Pushing needs the owner's GitHub auth (`gh` is not logged in on this VM; the
   repo does not exist yet) + QC ronde 2 pass. See `PUSH_INSTRUCTIONS.md`.
 - **Hackyard submission:** to the Hackyard app before 6 Dec 2026, 23:59 IST

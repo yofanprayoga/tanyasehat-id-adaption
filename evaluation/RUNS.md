@@ -17,11 +17,15 @@ All API keys live in `.env` (mode 600, git-ignored) — never in this repo.
 | Adapt Phase 2 combined 1,147 rows (estimate 12, actual 12) | −12 |
 | **Balance after Phase 2 data (verified 2026-11-30)** | **886** |
 | **Phase 2 data total (batas keras QC ronde 1: 100)** | **92** |
+| AutoScientist training Run 9 (Jon, web app, 2026-11-30) | −190 |
+| **Balance after training launch (Jon, verified 2026-11-30)** | **696** |
 
-Estimates matched actuals exactly for every run. No training run was started
-(training NOT ACC'd in QC ronde 1). An extra $500 participant credit was
-"being processed" per the account holder (2026-11-29); it had not landed at
-last check (balance still 886 after Phase 2, i.e. no +500).
+Estimates matched actuals exactly for every data run. The training run was
+launched by Jon himself via the web app (QC ronde 1 had NOT ACC'd training;
+Jon's launch is his own decision as owner — recorded here, not re-litigated).
+An extra $500 participant credit was "being processed" per the account holder
+(2026-11-29); it had NOT landed at launch (no "credits ready" email in the
+inbox; balance 886 → 696 after the 190-credit training cost).
 
 ## Run 1 — Seed upload
 
@@ -205,6 +209,31 @@ Source: `scripts/evaluate_independent.py` → `evaluation/independent_eval_v2.js
 | watch_list | 1.0 | 0.673 | −0.327 (Adaption narrative format — same structural drop as v1, reported honestly) |
 | mean_output_chars | 801 | 4,082 | +3,281 |
 | diversity_first8 | 1.0 | 0.985 | −0.015 |
+
+## Run 9 — AutoScientist training (LAUNCHED by Jon via web app, 2026-11-30)
+
+**Status: RUNNING** (verified live via `client.autoscientist.get` at 12:41 WIB:
+status `running`, iterations 0/3, best_win_rate null, error null). Monitored by
+cron `tanyasehat-training-monitor` (every 30 min; notifies on status/iteration
+change, removes itself when the run reaches a terminal state).
+Scripts: `scripts/check_training_run.py`, `scripts/monitor_training_run.py`;
+snapshots in `evaluation/training_run_status.json`.
+
+| field | value |
+|---|---|
+| Launched by | Jon (Yofan), via the Adaption web app — NOT via the API/SDK |
+| Launched at | 2026-11-30 05:39:10 UTC = 12:39 WIB |
+| Run / experiment ID | `018bc465-bcf0-4700-a8e1-0cbde6b4895e` |
+| Base dataset | `indonesian_medical_advice` = improved v2 `0349cd3e-c71e-4935-b384-954336f45f5e` (1,147 rows) |
+| Data expansion (web app) | Domain +9,427 rows, Diversity/general +9,427 rows → effective ~20,001 rows |
+| Expanded dataset ID (from API) | `c73f4a54-7d26-4bea-b676-9693e63b2fec` (created by the web app's expansion; this is the dataset the run trains on) |
+| Model (resolved by API) | `Qwen/Qwen3.6-35B-A3B` |
+| Training method | LoRA r=8, alpha=8, epochs=1, optimizer cosine, lr=0.0001 |
+| Compute | 2x NVIDIA H100 80GB — 0 credits (voucher `AdaptYourWorld` active) |
+| max_iterations / target_win_rate (API) | 3 / 0.8 — NOTE: differs from the QC-round-1 design I proposed (max_iterations=1); Jon launched with the web-app defaults |
+| Total cost | **190 credits** (balance 886 → **696**). The +500 participant credit had NOT landed at launch (no "credits ready" email in inbox) |
+| Monitor URL | https://adaptionlabs.ai/app/dataset/0349cd3e-c71e-4935-b384-954336f45f5e?tab=finetune |
+| Next step (when completed) | Real held-out Before vs After model evaluation (base model vs trained model `018bc465…`) on the frozen 80 questions, then update EVAL.md / README.md / demo with real numbers + model details, then QC ronde 2 before GitHub push. Do NOT start another paid run without ACC. |
 
 ## Orphan datasets (no cost, ignore)
 

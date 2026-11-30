@@ -5,11 +5,11 @@
   "dataset_id": "c73f4a54-7d26-4bea-b676-9693e63b2fec",
   "created_at": "2026-11-30 05:39:10.450000+00:00",
   "completed_at": "None",
-  "iterations_completed": 0.0,
+  "iterations_completed": 2.0,
   "max_iterations": 3.0,
   "target_win_rate": 0.8,
-  "best_win_rate": null,
-  "best_hyperparams": null,
+  "best_win_rate": 0.4375,
+  "best_hyperparams": "BestHyperparams(training_type='lora', n_epochs=1.0, learning_rate=0.0001, batch_size='max', lora_r=8.0, lora_alpha=8.0, lora_dropout=0.0, lora_trainable_modules='q_proj,v_proj', lr_scheduler_type='cosine', min_lr_ratio=0.1, scheduler_num_cycles=0.5, warmup_ratio=0.1, max_grad_norm=1.0, weight_decay=0.0, train_on_inputs=False, dpo_beta=None, dpo_normalize_logratios_by_length=None, rpo_alpha=None, simpo_gamma=None)",
   "download_available": false,
   "error": null
 }

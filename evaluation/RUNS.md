@@ -219,6 +219,45 @@ change, removes itself when the run reaches a terminal state).
 Scripts: `scripts/check_training_run.py`, `scripts/monitor_training_run.py`;
 snapshots in `evaluation/training_run_status.json`.
 
+**COMPLETED 2026-11-30 16:59 WIB** (verified live via API at 17:20 WIB):
+status `succeeded`, iterations 3/3, completed_at 09:59:31 UTC,
+**best_win_rate 0.4375 — BELOW the 0.8 target** (internal head-to-head eval vs
+the base model, per the runbook). The run stopped at max_iterations=3 without
+reaching the target. Monitor cron removed itself on completion.
+
+**Trained-model artifact — DOWNLOADED and VERIFIED:**
+`evaluation/trained_model_018bc465.bin` (7,684,199 bytes, zstd, sha256
+`e82a0e307c01b57c1a29b01451761d004efa6e7db600f6da9bb1d4203dc2215d`) =
+24,156,160-byte tar (sha256 `19325d19842a15dfcf5a3bfb06ccbfb0428d59b78fda8a2699c4de8f78e4e0ec`)
+containing a PEFT LoRA adapter: r=8, alpha=8, target q_proj+v_proj,
+task CAUSAL_LM; base `togethercomputer/Qwen3.6-35B-A3B_bnb_4bit_t`
+(Qwen3_5MoeForCausalLM, 40 layers, hidden 2048, vocab 248,320, 4-bit);
+`trainer_state.json`: 167 steps, 1 epoch, train loss 0.808 → 0.746,
+eval loss 0.7462 → 0.7241 → 0.7139 → 0.7116 → 0.7108 (5 evals, steadily
+decreasing), 0 NaN batches, total_flos 1.17e18.
+
+**BLOCKER — real Before vs After model evaluation CANNOT run from this VM
+(verified 2026-11-30 17:20 WIB):**
+- Adaption does NOT host the fine-tuned model for inference:
+  `chat.completions.create` with the run ID → 404 model_not_found; with
+  `Qwen/Qwen3.6-35B-A3B` → 404; `models.list()` still shows only the same 9
+  platform models (no fine-tuned model, no Qwen3.6 base). The platform's
+  deliverable is the downloadable weights ("deploy the adapted weights"
+  yourself), not a hosted endpoint.
+- Local inference is impossible: the 35B MoE base (4-bit) needs ~17–20GB;
+  this VM has 6GB RAM / 1.5 CPU.
+- The base model on HuggingFace (`togethercomputer/Qwen3.6-35B-A3B_bnb_4bit_t`)
+  is gated — HF API returns 401 (auth required); no free download without
+  credentials/approval.
+- Options for Jon/QC: (A) spot-check a few held-out red-flag questions in the
+  web app's model playground if one exists (Jon's hands, qualitative only);
+  (B) rent a ~24GB+ GPU VM and run the full 80×2 eval (needs HF access for
+  the base + Jon's approval/payment); (C) submit without the model-vs-model
+  eval — training is OPTIONAL per Hackyard rules; report the run honestly
+  (succeeded, best win rate 0.4375 < 0.8, artifact verified) with the
+  dataset-level evidence (v2 evals + retrieval proxy); (D) ask Adaption
+  support how to run inference on a fine-tuned model.
+
 | field | value |
 |---|---|
 | Launched by | Jon (Yofan), via the Adaption web app — NOT via the API/SDK |

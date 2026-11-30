@@ -28,9 +28,9 @@ def main():
         "download_available": getattr(run, "download_available", None),
         "error": getattr(run, "error", None),
     }
-    print(json.dumps(snap, indent=2, ensure_ascii=False))
+    print(json.dumps(snap, indent=2, ensure_ascii=False, default=str))
     with open("evaluation/training_run_status.json", "w", encoding="utf-8") as f:
-        json.dump(snap, f, indent=2, ensure_ascii=False)
+        json.dump(snap, f, indent=2, ensure_ascii=False, default=str)
 
 if __name__ == "__main__":
     main()

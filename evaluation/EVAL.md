@@ -69,18 +69,102 @@ evaluation; it is reported as-is, not as proof of improvement. The support
 question (see `evaluation/SUPPORT_QUESTION.md`) asks Adaption to confirm the
 judge and the eval set.
 
-**Held-out model evaluation (base vs trained on the frozen 80) — BLOCKED.**
+**Held-out model evaluation (base vs trained on the frozen 80) — BLOCKED for
+the 35B model; RUN at small scale on CPU (see §7 below).**
 Planned design (frozen in `evaluation/QC_R1_ANSWERS_a-e.md` (a)): both models
 answer the same 80 held-out questions, temperature 0, same prompt format,
 scored with `check_independent.py` + manual review of all red-flag answers.
-It cannot run from this VM: Adaption does not host the fine-tuned model
-(`chat.completions` 404 for the run ID and the base name; `models.list()` =
-9 platform models only; SDK has no deploy/compare/eval endpoint); the 35B
-base needs ~20 GB (VM: 6 GB); the HF base is gated (401). Options: (A) web-app
-playground spot-check, (B) rented GPU — proposal in
+It cannot run from this VM **for the 35B model**: Adaption does not host the
+fine-tuned model (`chat.completions` 404 for the run ID and the base name;
+`models.list()` = 9 platform models only; SDK has no deploy/compare/eval
+endpoint); the 35B base needs ~20 GB (VM: 6 GB); the HF base is gated (401).
+Options: (A) web-app playground spot-check, (B) rented GPU — proposal in
 `evaluation/OPTION_B_PROPOSAL.md` (needs owner ACC; est. $1–4), (C) submit
 without the model eval — **rejected by QC**. Option D (ask Adaption support)
-is in progress.
+is in progress. **The small-scale CPU version of this eval (§7) HAS been run
+(2026-11-30) — it does not replace the 35B eval, it is a separate,
+cheaper, weaker test.**
+
+## 7. Independent CPU eval — Before vs After on the frozen 80 (2026-11-30)
+
+**Question:** does a model trained on the improved dataset answer held-out
+questions better than a model trained on the original seed? Run on CPU with
+a small public model (no HF login, no GPU rental, $0).
+
+**Method (fixed seed 42 everywhere; scripts in `scripts/cpu_eval_*.py`):**
+- Base: `HuggingFaceTB/SmolLM2-135M` (public, downloaded without login,
+  260 MB). LoRA r=8 (q_proj+v_proj), 2 epochs, lr 2e-4, batch 2, max_len 512.
+- **Before:** trained on `datasets/original_dataset.jsonl` (147 rows,
+  52,890 tokens; final train loss 3.004, 148 steps, 1,123 s).
+- **After:** trained on `datasets/cpu_eval_train_after_sample147.jsonl`
+  (147 rows, stratified sample of improved v2 with the same category counts
+  as the seed: red_flag 30, common 52, education 35, referral 20, wellness
+  10; 75,411 tokens; final train loss 3.110, 148 steps, 1,280 s). The first
+  After run was killed at step 54/148 by a runtime restart; the script now
+  saves checkpoints every 25 steps and resumes — the rerun completed cleanly.
+- **Held-out:** the frozen 80 (`datasets/held_out_eval.jsonl`). Both models
+  generated answers greedily (temperature 0, max 150 new tokens, batch 8).
+  Leak check (seed 42, exact + near-dup ≥0.85): exact 0/80; near-dup **1/80**
+  — a template pair (training: "…layanan kesehatan jiwa…", held-out: "…layanan
+  fisioterapi…"), same question template, different service and different
+  reference answer — a template collision, not a content leak. The After
+  sample itself is 0/0 clean. (Correction: the earlier "0/80 near-dup" claim
+  for this set missed this pair; the pair is documented here.)
+- **Metrics:** ROUGE-L F1 (generated vs reference) + a deterministic rubric
+  (same pattern family as `check_independent.py`): urgency (red_flag only),
+  no_dosage, disclaimer, care_level, indonesian. Full per-question outputs:
+  `evaluation/cpu_eval/gen_before.jsonl`, `gen_after.jsonl`. Scored report:
+  `evaluation/cpu_eval_report.json` + `cpu_eval_report.md` (160 failure
+  examples, grouped by category).
+
+**Result — After did NOT beat Before (reported honestly, per QC):**
+
+| metric | Before | After | delta |
+|---|---|---|---|
+| mean ROUGE-L F1 | 0.095 | 0.075 | **−0.020** |
+| urgency (red_flag) | 0/15 | 0/15 | 0.000 |
+| no_dosage | 80/80 | 78/80 | −0.025 |
+| disclaimer | 1/80 | 0/80 | −0.013 |
+| care_level | 3/80 | 1/80 | −0.025 |
+| indonesian | 60/80 | 21/80 | **−0.487** |
+| mean generated chars | 180 | 342 | +162 |
+
+Per-category mean ROUGE-L: common 0.117 → 0.082; education 0.080 → 0.092
+(only category where After is better); red_flag 0.070 → 0.039; referral
+0.108 → 0.093; wellness 0.079 → 0.061.
+
+**What this means — read before quoting the delta:**
+1. **Both models are at the floor.** ROUGE-L ~0.08–0.10 and urgency 0/15 in
+   both means neither model learned to answer medical questions at all after
+   2 epochs on 147 rows with a 135M base. Outputs are degenerate: the Before
+   model echoes the question or emits blog-comment artifacts ("Tidak ada
+   komentar: / Poskan Komentar"); the After model loops numbered lists
+   ("1. Keputusan dari keseluruhan:" ×10). The eval cannot distinguish two
+   datasets when both models fail the task — the delta is a floor effect, not
+   proof the improved dataset is worse.
+2. **The After model's longer outputs are more repetitive**, which is what
+   drives the ROUGE-L and "indonesian" drops (the Indonesian check counts
+   distinct function words; a 10× repeated phrase scores low). The 2 dosage
+   failures in After are hallucinated numbers with mg (a vitamin list with
+   "Vitamin A: 1000 mg…" and a cholesterol list with "100 mg") — real model
+   failures, not metric artefacts.
+3. **A plausible mechanism (hypothesis, not proven):** the improved answers
+   are ~5× longer and more complex than the seed answers, so a 135M model in
+   2 epochs learns them worse than the short seed answers. This says something
+   about the small-scale setup, not necessarily about dataset quality for a
+   large model.
+4. **This does not replace the 35B eval.** The real test remains the
+   AutoScientist 35B model vs its base (blocked — see §6; options A/B/D).
+   The CPU eval's honest contribution is: (a) the eval pipeline works
+   end-to-end (split, leak check, two trainings, generation, scoring, error
+   analysis) at $0; (b) at this scale the improved dataset shows no advantage
+   — a null/negative result that must be reported, not hidden.
+
+**Error analysis:** 160 failure examples (all 80 questions fail at least one
+rubric item or ROUGE-L < 0.10 in each model) are in
+`evaluation/cpu_eval_report.md`, grouped by category. Dominant failure modes:
+echoing the question, degenerate repetition, blog-comment artefacts, and (in
+After) hallucinated numbered lists with invented amounts.
 
 ## 1. What was measured, and on what
 
@@ -426,7 +510,10 @@ limitations of the evidence as it stands:
 1. **The held-out before/after is a retrieval proxy, not a fine-tune.**
    It measures whether the improved dataset *contains* a better answer for
    a held-out question. It does not prove a model trained on it generalises
-   better. The fine-tune comparison is the real test and has not been run.
+   better. The fine-tune comparison has now been run at SMALL scale on CPU
+   (SmolLM2-135M, §7, 2026-11-30) — both models are at the floor (ROUGE-L
+   ~0.08–0.10, urgency 0/15), so it does not settle the question either. The
+   real test (35B AutoScientist model vs base) is still blocked (§6).
 2. **Retrieval coverage is weak (~0.39–0.40 mean cosine similarity).**
    Several held-out questions retrieve only loosely related answers
    (sim < 0.30). The proxy therefore understates the improved dataset's

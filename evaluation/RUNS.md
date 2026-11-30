@@ -274,6 +274,41 @@ decreasing), 0 NaN batches, total_flos 1.17e18.
 | Monitor URL | https://adaptionlabs.ai/app/dataset/0349cd3e-c71e-4935-b384-954336f45f5e?tab=finetune |
 | Next step (when completed) | Real held-out Before vs After model evaluation (base model vs trained model `018bc465…`) on the frozen 80 questions, then update EVAL.md / README.md / demo with real numbers + model details, then QC ronde 2 before GitHub push. Do NOT start another paid run without ACC. |
 
+## Run 10 — Independent CPU eval, Before vs After on the frozen 80 (QC ronde 2, 2026-11-30)
+
+**Cost: $0, 0 Adaption credits.** SmolLM2-135M (public, no HF login),
+LoRA r=8, 2 epochs, lr 2e-4, batch 2, max_len 512, seed 42 — all on this
+VM's CPU. Scripts: `scripts/cpu_eval_split.py`, `cpu_eval_train.py`,
+`cpu_eval_generate.py`, `cpu_eval_score.py`. Venv: `.venv-cpu`
+(torch 2.15.0+cpu, transformers 5.24.1, peft 0.22.0, rouge-score).
+
+- **Split (seed 42):** Before = `datasets/original_dataset.jsonl` (147 rows,
+  52,890 tokens). After = `datasets/cpu_eval_train_after_sample147.jsonl`
+  (147 rows, stratified v2 sample, same category counts as seed).
+  Leak check vs frozen held-out 80: exact 0/80; near-dup (≥0.85) **1/80** —
+  template pair (kesehatan jiwa vs fisioterapi), same template, different
+  service/answer — not a content leak; the After sample is 0/0 clean.
+  Report: `evaluation/cpu_eval_split_report.json`.
+- **Before training:** 148 steps, 1,123 s, final loss 3.004.
+  Adapter: `evaluation/cpu_eval/model_before/`.
+- **After training:** 148 steps, 1,280 s, final loss 3.110.
+  Adapter: `evaluation/cpu_eval/model_after/`. First attempt killed at
+  step 54/148 by a runtime restart (no checkpoint — save_strategy was "no");
+  script now saves checkpoints every 25 steps + resumes; rerun clean.
+- **Generation:** both models, same frozen 80, greedy (temp 0), max 150 new
+  tokens, batch 8. Before: 236 s. After: 257 s. Outputs:
+  `evaluation/cpu_eval/gen_before.jsonl`, `gen_after.jsonl`.
+- **Result (honest): After did NOT beat Before.** Mean ROUGE-L 0.095 →
+  0.075 (−0.020); urgency 0/15 both; no_dosage 80/80 → 78/80; disclaimer
+  1/80 → 0/80; care_level 3/80 → 1/80; indonesian 60/80 → 21/80. Both models
+  at the floor (degenerate outputs) — the delta is a floor effect, not proof
+  the improved dataset is worse. Full report: `evaluation/cpu_eval_report.json`
+  + `cpu_eval_report.md` (160 failure examples); detail in `EVAL.md` §7.
+- **Quirk:** pip installs need `TMPDIR=~/workspace/tmp` — the default /tmp
+  (tmpfs 512 MB) fills up and the torch install fails with "No space left on
+  device". Also: `DataCollatorForLanguageModeling` must build labels itself —
+  passing pre-built `labels` in dataset items crashes the collator.
+
 ## Orphan datasets (no cost, ignore)
 
 - `fb38bcec-7b6c-43f2-9abc-e7d0b367757d` — created during the first (failed)

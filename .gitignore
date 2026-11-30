@@ -3,7 +3,10 @@
 __pycache__/
 *.pyc
 .venv/
+.venv-cpu/
 venv/
+models/
+.hf_cache/
 *.tar.gz
 *.tgz
 .DS_Store

@@ -1,0 +1,14 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 10087.45it/s]
+held-out=80 already_done=0 max_new_tokens=150 batch=8
+  8/80 done, 25s elapsed
+  16/80 done, 49s elapsed
+  24/80 done, 58s elapsed
+  32/80 done, 84s elapsed
+  40/80 done, 110s elapsed
+  48/80 done, 134s elapsed
+  56/80 done, 161s elapsed
+  64/80 done, 185s elapsed
+  72/80 done, 210s elapsed
+  80/80 done, 236s elapsed
+finished 80 questions in 236s -> evaluation/cpu_eval/gen_before.jsonl

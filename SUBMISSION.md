@@ -26,10 +26,14 @@
       balance 696): AutoScientist run `018bc465`, Qwen3.6 35B A3B LoRA r=8,
       succeeded 3/3, best win rate 0.4375 (target 0.8 NOT reached); artifact
       downloaded + verified (`evaluation/trained_model_018bc465.bin`).
-- [ ] **Held-out model evaluation (base vs trained, 80 questions) — BLOCKED**
-      (no hosted inference for the fine-tuned model; 35B base cannot run on
-      this VM; HF base gated). Option D (support question) in progress;
-      option B (rented GPU) proposal ready for ACC
+- [ ] **Held-out model evaluation (base vs trained, 80 questions) — BLOCKED
+      for the 35B model; small-scale CPU version RUN** (SmolLM2-135M LoRA,
+      $0, 2026-11-30): After did NOT beat Before (ROUGE-L 0.095 → 0.075;
+      urgency 0/15 both) — both models at the floor, so it does not settle
+      the 35B question. See `evaluation/EVAL.md` §7. The 35B eval stays
+      blocked (no hosted inference for the fine-tuned model; 35B base cannot
+      run on this VM; HF base gated). Option D (support question) drafted,
+      **menunggu dikirim Fan**; option B (rented GPU) proposal ready for ACC
       (`evaluation/OPTION_B_PROPOSAL.md`); option C (submit without eval)
       rejected by QC. See README "Model training".
 - [ ] **Repo pushed to GitHub** (blocked: needs the account holder's

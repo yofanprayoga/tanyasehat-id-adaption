@@ -4,6 +4,18 @@
 atau login baru. Opsi C (submit tanpa eval) DITOLAK QC; opsi B tanpa ACC juga
 dilarang.**
 
+## Ringkasan (untuk ACC)
+
+| item | nilai |
+|---|---|
+| GPU | **1× NVIDIA RTX 4090 24 GB** (rekomendasi) — alternatif: 1× A100 40 GB |
+| Penyedia | **RunPod Secure Cloud** (rekomendasi; stabil, on-demand) — alternatif: Vast.ai spot (lebih murah, bisa ter-interupsi) |
+| Estimasi biaya total | **RTX 4090: ±$1–2 USD; A100 40 GB: ±$2–4 USD** (harga live 30 Nov 2026; verifikasi ulang saat booking) |
+| Batas biaya (ACC) | **maks $5 USD total** — hentikan dan lapor bila mendekati batas |
+| Durasi | **±2–3 jam** (setup + download ±1 jam; generasi 160 jawaban ±1–1,5 jam) |
+| Akun yang perlu login | **HuggingFace** (akses base model gated — tangan Yofan) + **RunPod/Vast.ai** (akun + kartu pembayaran — tangan Yofan) |
+| Yang dievaluasi | base Qwen3.6 35B A3B vs model terlatih run `018bc465`, 80 soal held-out, temp 0 |
+
 ## Masalah yang diselesaikan
 
 Syarat (c) QC: evaluasi model nyata Before vs After pada held-out split

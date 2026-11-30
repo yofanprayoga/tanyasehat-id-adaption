@@ -178,12 +178,12 @@ Applied to this run:
   `evaluation/training_run_raw.json` (status, iterations, best_win_rate,
   best_hyperparams, download_available, error).
 
-#### Held-out model evaluation (base vs trained) — BLOCKED, not skipped
+#### Held-out model evaluation (base vs trained) — BLOCKED for the 35B model; run at small scale on CPU
 
 The planned evaluation — both models answering the same frozen 80 held-out
 questions (temperature 0, same prompt format), scored with the independent
 patterns + manual review of all red-flag answers — **cannot be executed from
-this environment** (verified 2026-11-30):
+this environment for the 35B model** (verified 2026-11-30):
 - Adaption does **not** host the fine-tuned model for inference:
   `chat.completions.create` with the run ID → 404 `model_not_found`; with
   `Qwen/Qwen3.6-35B-A3B` → 404; `models.list()` still shows only the same 9
@@ -196,14 +196,29 @@ this environment** (verified 2026-11-30):
 - The base model on HuggingFace (`togethercomputer/Qwen3.6-35B-A3B_bnb_4bit_t`)
   is gated (HF API returns 401 — auth required).
 - A support question about inference/playground options for this run has
-  been **drafted** (see `evaluation/SUPPORT_QUESTION.md` — verified channels:
-  support@adaptionlabs.ai, Discord discord.gg/sHhG8kwVav); it is **not sent
-  yet** — Gmail is not connected to Muse, so it needs the owner's Gmail
-  connection or the owner sending it. An answer is pending. Options under
+  been **drafted — STATUS: menunggu dikirim Fan** (see
+  `evaluation/SUPPORT_QUESTION.md` — copy-paste ready, verified channels:
+  support@adaptionlabs.ai, Discord discord.gg/sHhG8kwVav). It is **NOT
+  sent yet** — Gmail is deliberately NOT connected; the owner sends it
+  manually. An answer is pending. Options under
   consideration: (A) web-app playground spot-check, (B) rented ~24 GB GPU
   for the full 80×2 eval (needs HF access + owner approval/payment — **not**
   started; proposal in `evaluation/OPTION_B_PROPOSAL.md`), (C) submit without
   the model eval (**rejected by QC** — do not do this).
+
+**Small-scale CPU version — RUN 2026-11-30 (does not replace the 35B eval):**
+SmolLM2-135M (public, no HF login), LoRA r=8, 2 epochs, seed 42 — trained
+twice on CPU at $0: Before on the original seed (147 rows, loss 3.004) and
+After on a stratified 147-row sample of improved v2 (loss 3.110). Both models
+answered the same frozen 80 (greedy, temp 0, max 150 tokens). **Result,
+reported honestly: After did NOT beat Before** — mean ROUGE-L 0.095 → 0.075
+(−0.020); urgency 0/15 in both; disclaimer 1/80 → 0/80; care_level 3/80 →
+1/80. Both models are at the floor (degenerate outputs: question echoing,
+repetitive numbered lists), so the delta is a floor effect, not proof the
+improved dataset is worse — and it does not settle the 35B question. Full
+detail, per-category numbers and 160 failure examples:
+`evaluation/EVAL.md` §7, `evaluation/cpu_eval_report.md`,
+`evaluation/cpu_eval/gen_before.jsonl`, `gen_after.jsonl`.
 
 ### Metric validity — read this before trusting the 1.000s
 

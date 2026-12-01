@@ -1,0 +1,41 @@
+=== seed 42 11:04:57 ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+held-out rows: 80; already answered: 0; adapter: evaluation/cpu_eval_v3/model_after_seed42
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|▍         | 13/290 [00:00<00:03, 84.65it/s]Loading weights:  19%|█▉        | 55/290 [00:00<00:01, 229.95it/s]Loading weights:  28%|██▊       | 81/290 [00:00<00:01, 145.70it/s]Loading weights:  34%|███▍      | 100/290 [00:00<00:01, 114.62it/s]Loading weights:  56%|█████▌    | 163/290 [00:00<00:00, 217.73it/s]Loading weights:  68%|██████▊   | 197/290 [00:01<00:00, 233.40it/s]Loading weights:  79%|███████▊  | 228/290 [00:01<00:00, 244.21it/s]Loading weights:  89%|████████▊ | 257/290 [00:01<00:00, 241.97it/s]Loading weights:  98%|█████████▊| 284/290 [00:01<00:00, 221.68it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 207.12it/s]
+batch 1/10: 8/80 answered
+batch 2/10: 16/80 answered
+batch 3/10: 24/80 answered
+batch 4/10: 32/80 answered
+batch 5/10: 40/80 answered
+batch 6/10: 48/80 answered
+batch 7/10: 56/80 answered
+batch 8/10: 64/80 answered
+batch 9/10: 72/80 answered
+batch 10/10: 80/80 answered
+done. 80 new answers appended to evaluation/cpu_eval_v3/gen_after_seed42.jsonl
+=== seed 43 11:13:07 ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+held-out rows: 80; already answered: 0; adapter: evaluation/cpu_eval_v3/model_after_seed43
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 53/290 [00:00<00:00, 516.94it/s]Loading weights:  37%|███▋      | 108/290 [00:00<00:00, 536.11it/s]Loading weights:  56%|█████▌    | 162/290 [00:00<00:00, 463.07it/s]Loading weights:  72%|███████▏  | 210/290 [00:00<00:00, 424.42it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 510.94it/s]
+batch 1/10: 8/80 answered
+batch 2/10: 16/80 answered
+batch 3/10: 24/80 answered
+batch 4/10: 32/80 answered
+batch 5/10: 40/80 answered
+batch 6/10: 48/80 answered
+batch 7/10: 56/80 answered
+batch 8/10: 64/80 answered
+batch 9/10: 72/80 answered
+batch 10/10: 80/80 answered
+done. 80 new answers appended to evaluation/cpu_eval_v3/gen_after_seed43.jsonl
+=== seed 44 11:21:07 ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+held-out rows: 80; already answered: 0; adapter: evaluation/cpu_eval_v3/model_after_seed44
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 108/290 [00:00<00:00, 728.91it/s]Loading weights:  66%|██████▌   | 191/290 [00:00<00:00, 764.85it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 830.51it/s]
+batch 1/10: 8/80 answered
+batch 2/10: 16/80 answered
+batch 3/10: 24/80 answered
+batch 4/10: 32/80 answered
+batch 5/10: 40/80 answered
+batch 6/10: 48/80 answered
+batch 7/10: 56/80 answered

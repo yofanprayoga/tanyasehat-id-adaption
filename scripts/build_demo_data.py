@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Build demo/demo_data.json: seed questions paired with original vs improved
 (guarded) answers, plus the before/after metric table.
-Usage: python scripts/build_demo_data.py
+Usage: python scripts/build_demo_data.py [--version v2|v3]
 Reads: datasets/original_dataset.jsonl (original answers),
-       datasets/improved_dataset_v2.jsonl (guarded v2 answers, matched by
-       instruction; v1 used datasets/improved_seed_guarded.jsonl),
-       evaluation/independent_eval_v2.json (metrics; v1 used
-       evaluation/independent_eval.json).
+       datasets/improved_dataset_v3.jsonl (guarded v3 answers, matched by
+       instruction; v2 used datasets/improved_dataset_v2.jsonl),
+       evaluation/independent_eval_v3.json (metrics).
 Writes: demo/demo_data.json
 """
 import json
@@ -16,8 +15,8 @@ def load(path):
 
 def main():
     orig = load("datasets/original_dataset.jsonl")
-    guarded = {r["instruction"]: r for r in load("datasets/improved_dataset_v2.jsonl")}
-    evals = json.load(open("evaluation/independent_eval_v2.json", encoding="utf-8"))
+    guarded = {r["instruction"]: r for r in load("datasets/improved_dataset_v3.jsonl")}
+    evals = json.load(open("evaluation/independent_eval_v3.json", encoding="utf-8"))
     a, b = evals[0], evals[1]
     metric_labels = {
         "red_flag_urgency": "Red-flag urgency",

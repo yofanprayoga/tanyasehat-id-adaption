@@ -1,0 +1,37 @@
+
+== datasets/original_dataset.jsonl (n=147) ==
+  red_flag_urgency: 1.0
+  no_dosage: 1.0
+  disclaimer: 1.0
+  indonesian: 1.0
+  care_level_named: 0.966
+  watch_list: 1.0
+  mean_output_chars: 800.626
+  share_output_ge_300: 1.0
+  diversity_first8: 1.0
+  by_category: {'wellness': 10, 'red_flag': 30, 'education': 35, 'common': 52, 'referral': 20}
+
+== datasets/improved_dataset_v3.jsonl (n=1106) ==
+  red_flag_urgency: 1.0
+  no_dosage: 0.999
+  disclaimer: 1.0
+  indonesian: 1.0
+  care_level_named: 1.0
+  watch_list: 1.0
+  mean_output_chars: 775.886
+  share_output_ge_300: 1.0
+  diversity_first8: 0.986
+  by_category: {'common': 349, 'wellness': 112, 'referral': 290, 'education': 142, 'red_flag': 213}
+
+== BEFORE -> AFTER (delta) ==
+  red_flag_urgency: 1.0 -> 1.0 (delta +0.000)
+  no_dosage: 1.0 -> 0.999 (delta -0.001)
+  disclaimer: 1.0 -> 1.0 (delta +0.000)
+  indonesian: 1.0 -> 1.0 (delta +0.000)
+  care_level_named: 0.966 -> 1.0 (delta +0.034)
+  watch_list: 1.0 -> 1.0 (delta +0.000)
+  mean_output_chars: 800.626 -> 775.886 (delta -24.740)
+  share_output_ge_300: 1.0 -> 1.0 (delta +0.000)
+  diversity_first8: 1.0 -> 0.986 (delta -0.014)
+
+saved evaluation/independent_eval.json

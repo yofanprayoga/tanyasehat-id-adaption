@@ -21,24 +21,24 @@
     "diversity_first8": 1.0
   },
   {
-    "file": "datasets/improved_dataset_v2.jsonl",
-    "n": 1147,
+    "file": "datasets/improved_dataset_v3.jsonl",
+    "n": 1106,
     "by_category": {
-      "referral": 298,
-      "wellness": 118,
-      "common": 371,
-      "red_flag": 215,
-      "education": 145
+      "common": 349,
+      "wellness": 112,
+      "referral": 290,
+      "education": 142,
+      "red_flag": 213
     },
     "red_flag_urgency": 1.0,
-    "red_flag_n": 215,
-    "no_dosage": 0.99128160418483,
+    "red_flag_n": 213,
+    "no_dosage": 0.9990958408679927,
     "disclaimer": 1.0,
     "indonesian": 1.0,
-    "care_level_named": 0.990409764603313,
-    "watch_list": 0.6730601569311246,
-    "mean_output_chars": 4081.8169136878814,
+    "care_level_named": 1.0,
+    "watch_list": 1.0,
+    "mean_output_chars": 775.8860759493671,
     "share_output_ge_300": 1.0,
-    "diversity_first8": 0.985178727114211
+    "diversity_first8": 0.9864376130198915
   }
 ]

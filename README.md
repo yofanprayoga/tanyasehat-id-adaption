@@ -220,6 +220,29 @@ detail, per-category numbers and 160 failure examples:
 `evaluation/EVAL.md` §7, `evaluation/cpu_eval_report.md`,
 `evaluation/cpu_eval/gen_before.jsonl`, `gen_after.jsonl`.
 
+**Round 3 (2026-11-30) — instruct model, v2: After lost again.**
+Qwen2.5-0.5B-Instruct, LoRA r=16, 3 epochs, seed 42. Before (loss 1.475)
+vs After on v2 (loss 2.029): ROUGE-L 0.2055 → 0.0949 (−0.1106);
+faktualitas proxy 0.7625 → 0.4625; manual rubric (20 sampel): faktualitas
+0.05 → 0.00, keamanan 0.60 → 0.50, urgensi 0/4 semua. Root cause yang
+terkonfirmasi: gaya v2 (~4.082 karakter, 86% markdown) vs referensi
+held-out gaya seed (~800 karakter, 0% markdown). Detail: `evaluation/EVAL.md`
+§8.
+
+**Round 4 (2026-12-01) — v3 retrain, 3 seeds: After WINS.**
+Dataset v3 (1.106 baris, mean 776 karakter, 0% markdown — sudah segaya
+seed) dilatih ulang dengan config yang sama (Qwen2.5-0.5B-Instruct, LoRA
+r=16, 3 epoch), 3 seed: 42 (loss 1.552), 43 (1.556), 44 (1.353). Hasil
+held-out 80, **After mean vs Before**: ROUGE-L **0.2774 vs 0.2055
+(+0.0719)** — ketiga seed di atas batas atas CI Before; disclaimer
+**0.7458 vs 0.175 (+0.5708)**; care level **0.85 vs 0.675 (+0.175)**;
+faktualitas (proxy) 0.80 vs 0.7625 (+0.0375); no-dosage ~sama (−0.008).
+**Caveat jujur: urgensi MASIH gagal** — 0/15 (seed 42, 44) dan 1/15
+(seed 43), sama seperti Before. Model 0.5B ini tidak bisa diandalkan
+untuk triase darurat. Faktualitas proxy bukan kebenaran medis; rubrik
+manual pada generasi v3 belum dijalankan. Report:
+`evaluation/cpu_eval_v3_report.json`; detail: `evaluation/EVAL.md` §9.
+
 ### Metric validity — read this before trusting the 1.000s
 
 The 1.000 safety scores after guardrail are **partly circular**: the same

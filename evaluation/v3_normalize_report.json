@@ -1,0 +1,249 @@
+{
+ "total": 1147,
+ "kept": 1109,
+ "dropped": 38,
+ "flags": {
+  "length_trimmed": 206,
+  "emergency_number_fixed": 85,
+  "aspirin_for_child_removed": 27
+ },
+ "dropped_rows": [
+  {
+   "instruction": "Dok, saya sedang hamil anak pertama, usia kandungan 4 bulan. Saya sering merasa pusing dan kadang jantung berdebar kenca",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Saya ibu baru, anak saya baru 2 minggu. Saya mau tanya soal ASI eksklusif. Bagaimana kalau ASI saya terasa sedikit, apak",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Mbak, saya ini ibu menyusui. Boleh nggak ya saya minum obat penurun panas kalau saya sedang demam tinggi? Saya takut nan",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Bagaimana cara merawat bayi yang baru lahir di minggu pertama?",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Anak saya diare sudah 5 kali hari ini, kencingnya sedikit sekali dan matanya terlihat cekung. Apa yang harus saya berika",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Bayi saya umur 6 bulan sering bangun tengah malam menangis histeris dan susah ditenangkan, padahal sudah diberi susu. Sa",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Halo, saya mau tanya tentang diare pada bayi. Anak saya sudah 3 kali BAB cair hari ini, tapi dia masih mau menyusu. Cuma",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Anak saya sedang diare, sudah 5 kali BAB cair hari ini. Dia masih mau minum tapi terlihat sangat haus dan matanya agak c",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Mbak, saya ini ibu baru, bayi saya baru umur 3 bulan. Saya merasa sedih terus, sering nangis tanpa sebab, terus kadang m",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Halo Bu Bidan, saya hamil 32 minggu dan akhir-akhir ini sering merasa cemas berlebihan kalau-kalau bayi saya tidak sehat",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Saya sedang menyusui bayi usia 6 bulan, tapi ASI saya terasa berkurang dan puting saya luka. Saya juga merasa sangat lel",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Mbak kader, saya mau curhat. Saya ini baru saja melahirkan dua minggu lalu, tapi belakangan ini saya merasa sedih terus,",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Pak, saya mohon bantuannya. Istri saya yang baru saja melahirkan dua minggu lalu tiba-tiba mengalami perubahan perilaku ",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Di kampung kami di pulau terpencil, banyak anak yang badannya kecil dan kurus meski makannya cukup nasi. Bidan bilang in",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Saya sedang menyusui bayi saya, tapi saya merasa sangat sedih, sering menangis tanpa alasan, dan merasa tidak bisa mengu",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Anak perempuan saya umur 10 tahun badannya jauh lebih pendek dibanding teman sebayanya dan belum tumbuh payudara sama se",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Saya baru saja melahirkan dua minggu lalu. Tapi saya merasa sangat cemas, sering menangis tanpa sebab, dan merasa tidak ",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Saya ibu dua anak, usia 42 tahun, belakangan sering merasa gusi berdarah saat menyikat gigi dan napas bau terus meski su",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Anak saya demam tinggi, saya kasih kompres bawang merah di telapak kakinya karena kata orang tua dulu itu ampuh. Tapi pa",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Ibu saya umur 68 tahun hamil anak pertama (usia kandungan 7 bulan) tiba-tiba mengalami kontraksi hebat dan keluar darah ",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Mbak, saya baru saja melahirkan anak pertama. Tapi saya merasa sangat kewalahan, sering menangis tiba-tiba dan merasa ti",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Saya hamil 32 minggu dan sejak pagi tadi merasakan bayi jarang sekali bergerak, hanya terasa sekali atau dua kali padaha",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Halo, saya baru saja melahirkan dua minggu lalu. Tapi saya merasa sangat cemas, sering menangis tanpa sebab, dan merasa ",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Bu, saya hamil 4 bulan. Katanya kalau minum air kelapa hijau dan jamu tertentu bisa bikin bayi putih dan sehat. Apa bena",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Saya baru menikah dan belum berencana punya anak dalam 2 tahun ke depan. Saya ingin KB yang aman, tidak bikin gemuk, dan",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Halo Sus, saya ibu muda. Bayi saya baru lahir, tapi saya merasa bingung cara menyusui yang benar karena puting saya lece",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Halo, saya mau tanya. Saya sedang menyusui bayi 3 bulan, tapi saya merasa sangat stres karena kurang tidur dan sering be",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Bu, saya sedang hamil anak pertama. Saya dengar ada program pencegahan stunting sejak hamil, itu maksudnya bagaimana ya?",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Halo, saya ibu rumah tangga di desa. Anak saya sering diare, saya kasih oralit tapi tetap lemas dan matanya terlihat cek",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Saya ibu baru, mau tanya soal ASI. Anak saya sering nangis terus meskipun sudah disusui, apa mungkin ASI saya kurang? Te",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Cucu saya lahir prematur dan sekarang umur 2 tahun tapi belum bisa bicara lancar dan sering sesak napas saat menangis. A",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Sore Sus, saya hamil anak pertama. Saya sering sekali merasa mual dan muntah sampai nggak bisa makan apa-apa seharian. I",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Dok, saya sedang hamil besar dan dokter bilang harus operasi caesar karena posisi bayi sungsang. Apa bedanya pemulihan c",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Saya sedang hamil anak pertama, tapi saya merasa sangat cemas dan ketakutan menghadapi persalinan. Saya sering mimpi bur",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Saya sedang menyusui bayi saya, tapi saya ingin mulai diet untuk menurunkan berat badan setelah melahirkan. Apa menu mak",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Halo Kak, saya ibu rumah tangga, baru hamil anak pertama. Saya baca-baca katanya kalau mau cegah stunting itu harus dari",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Bu, saya baru saja melahirkan dua minggu lalu. Saya merasa sangat sedih, sering menangis tanpa alasan, dan kadang merasa",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  },
+  {
+   "instruction": "Dok, saya sedang hamil anak pertama. Saya ingin tahu apa saja tanda-tanda bahaya saat hamil yang harus saya waspadai seh",
+   "flags": [
+    "age_diagnosis_mismatch_dropped"
+   ]
+  }
+ ],
+ "length": {
+  "mean": 775.8,
+  "median": 786.0,
+  "p25": 673.0,
+  "p75": 914.0,
+  "min": 300,
+  "max": 1087
+ },
+ "markdown_frac": 0.0
+}

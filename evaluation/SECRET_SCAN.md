@@ -20,3 +20,11 @@
 ## Conclusion
 The repository as it would be pushed contains **zero secrets**. The only
 credential lives in the git-ignored, mode-600 `.env` on this VM.
+
+## Ronde 4 (2026-12-01, v3 commit)
+- gitleaks 8.28.0 `protect --staged` on the v3 commit: **0 findings**
+  (report: `evaluation/gitleaks_staged_v3.json`).
+- gitleaks 8.28.0 `git` (full history, re-run): **0 findings**
+  (report: `evaluation/gitleaks_git_report.json`, overwritten).
+- `.env` remains untracked, git-ignored, mode 600 (the only finding ever
+  was `.env` itself in the worktree scan — a credential file, not a leak).

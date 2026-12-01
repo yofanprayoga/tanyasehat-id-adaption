@@ -19,6 +19,8 @@ All API keys live in `.env` (mode 600, git-ignored) — never in this repo.
 | **Phase 2 data total (batas keras QC ronde 1: 100)** | **92** |
 | AutoScientist training Run 9 (Jon, web app, 2026-11-30) | −190 |
 | **Balance after training launch (Jon, verified 2026-11-30)** | **696** |
+| Adapt v3 (estimate 12, actual 12, QC ronde 4, 2026-12-01) | −12 |
+| **Balance after Adapt v3** | **684** |
 
 Estimates matched actuals exactly for every data run. The training run was
 launched by Jon himself via the web app (QC ronde 1 had NOT ACC'd training;
@@ -308,6 +310,51 @@ VM's CPU. Scripts: `scripts/cpu_eval_split.py`, `cpu_eval_train.py`,
   (tmpfs 512 MB) fills up and the torch install fails with "No space left on
   device". Also: `DataCollatorForLanguageModeling` must build labels itself —
   passing pre-built `labels` in dataset items crashes the collator.
+
+## Run 11 — QC ronde 4: v3 dataset build + Adapt + retrain + eval (2026-12-01)
+
+**Cost: 12 Adaption credits (Adapt v3 only). CPU work $0.** Balance before:
+696 → after Adapt v3: **684**.
+
+- **v3 base** (`scripts/build_improved_v3_base.py`): normalized v2 to seed
+  style — strip markdown + AI preamble, extract first substantive intro,
+  reassemble in seed format (intro + "Yang bisa dilakukan di rumah:" +
+  "Waspadai dan segera periksa jika muncul:" + IGD/puskesmas directive +
+  standard disclaimer), cap 950 chars. 1.147 → **1.109 rows** (38 dropped:
+  age/diagnosis mismatch; 85 emergency numbers fixed 109/192/118 → 119;
+  27 child-aspirin rows removed; 206 length-trimmed). Mean 775.8 chars,
+  0% markdown. Report: `evaluation/v3_normalize_report.json`.
+- **Adapt v3** (`scripts/upload_and_adapt_v3.py` + `run_adapt_v3.py`):
+  input dataset `abf8870b-98bd-48bf-9307-714700e1bea8` (1.109 rows);
+  estimate 12 credits / ~24 min; run
+  `dataset-a895dda6-1f1d-4900-80d9-9fcdb1d8aa99-1796083744892`,
+  output `a895dda6-1f1d-4900-80d9-9fcdb1d8aa99`, **SUCCEEDED 1.109 rows,
+  16 min, actual 12 credits**. Downloaded `datasets/adapted_v3.jsonl`
+  (enhanced mean 3.734 chars, 82.5% markdown — Adapt re-introduced both).
+- **Final v3** (`scripts/build_improved_v3.py`): re-normalized the Adapt
+  output + guardrail v4.2 + dedup → `datasets/improved_dataset_v3.jsonl`
+  = **1.106 rows**, mean 775.9 chars, 0% markdown, sha256
+  `288c62ccedb7cab5bf2e24085c68c4fdeede3217d1519ecf6df9ebf75ee1d5e4`.
+  Independent check: urgency 213/213, disclaimer 1106/1106, 0 real drug
+  dosages (1 false positive: "150 ml" jamu volume).
+- **Retrain After v3** (`scripts/cpu_eval_train_v2.py`, same config as
+  round 3: Qwen2.5-0.5B-Instruct, LoRA r=16, 3 epochs, lr 2e-4, seed
+  42/43/44, train file `datasets/cpu_eval_train_after_v3_sample147.jsonl`
+  stratified 147): seed 42 loss **1.552** (3.098 s, 52 min); seed 43 loss
+  **1.556** (2.954 s, 49 min); seed 44 loss **1.353** (resume 1.639 s;
+  first attempt died step 104/222 on a VM restart ~14:26 WIB, resumed
+  from checkpoint-100). Adapters in `evaluation/cpu_eval_v3/model_after_seed{42,43,44}/`.
+- **Generation + scoring** (`scripts/cpu_eval_run_gen_score_v3.sh`):
+  held-out 80, greedy, rep penalty 1.2, 180 tokens. Zero-shot + Before
+  copied verbatim from round 3 (identical model/decoding/held-out).
+  Generation died once at seed 44 56/80 on another VM restart (~18:27
+  WIB); resumed (resumable script) and completed. Scoring exit 0.
+- **Result: After WINS on v3.** ROUGE-L mean 0.2774 vs Before 0.2055
+  (**+0.0719**; all 3 seeds above Before's CI upper bound); disclaimer
+  0.7458 vs 0.175 (**+0.5708**); care level 0.85 vs 0.675 (**+0.175**);
+  factuality proxy 0.80 vs 0.7625 (+0.0375); no-dosage −0.008 (noise).
+  **Caveat: urgency still ~0** (0/15, 1/15, 0/15) — same as Before.
+  Report: `evaluation/cpu_eval_v3_report.json`; detail: `EVAL.md` §9.
 
 ## Orphan datasets (no cost, ignore)
 

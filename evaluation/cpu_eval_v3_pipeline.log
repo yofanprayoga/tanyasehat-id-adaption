@@ -1,0 +1,15 @@
+=== 2026-12-01T11:50:39Z After seed 42 ===
+after seed 42 exit: 0
+=== 2026-12-01T11:51:04Z After seed 43 ===
+after seed 43 exit: 0
+=== 2026-12-01T11:51:23Z After seed 44 ===
+after seed 44 exit: 0
+=== 2026-12-01T11:54:05Z scoring ===
+score exit: 0
+    80 evaluation/cpu_eval_v3/gen_zeroshot.jsonl
+    80 evaluation/cpu_eval_v3/gen_before.jsonl
+    80 evaluation/cpu_eval_v3/gen_after_seed42.jsonl
+    80 evaluation/cpu_eval_v3/gen_after_seed43.jsonl
+    80 evaluation/cpu_eval_v3/gen_after_seed44.jsonl
+   400 total
+=== pipeline done 2026-12-01T11:54:09Z ===

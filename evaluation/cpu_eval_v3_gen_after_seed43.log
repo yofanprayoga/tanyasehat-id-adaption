@@ -1,0 +1,4 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+held-out rows: 80; already answered: 80; adapter: evaluation/cpu_eval_v3/model_after_seed43
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 53/290 [00:00<00:00, 437.51it/s]Loading weights:  33%|███▎      | 97/290 [00:00<00:00, 342.64it/s]Loading weights:  47%|████▋     | 135/290 [00:00<00:00, 319.84it/s]Loading weights:  60%|██████    | 175/290 [00:00<00:00, 327.64it/s]Loading weights:  79%|███████▊  | 228/290 [00:00<00:00, 381.47it/s]Loading weights:  92%|█████████▏| 268/290 [00:00<00:00, 345.41it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 376.57it/s]
+done. 0 new answers appended to evaluation/cpu_eval_v3/gen_after_seed43.jsonl

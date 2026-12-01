@@ -285,6 +285,81 @@ revisi improved_dataset ke v3 (normalisasi gaya/panjang + filter halusinasi);
 train ulang After di v3. Hasil ronde 3 ini TIDAK disembunyikan — ia adalah
 temuan negatif yang dilaporkan apa adanya.
 
+## 9. Independent CPU eval, round 4 — v3 retrain, 3 seeds (QC ronde 4, 2026-12-01)
+
+**Vonis: After MENANG di v3.** Revisi dataset (normalisasi gaya/panjang ke
+gaya seed + filter halusinasi) membalik hasil ronde 3. Ini bukan klaim
+"dataset v3 lebih baik secara umum" — ini hasil terukur pada held-out 80
+yang sama, model yang sama, config yang sama, 3 seed.
+
+### Metode (identik dengan ronde 3, kecuali dataset After)
+
+- Base: Qwen2.5-0.5B-Instruct, LoRA r=16/alpha 32, 3 epoch, lr 2e-4, chat
+  template, prompt di-mask. Train Before = seed 147 (sama seperti ronde 3,
+  adapter dipakai ulang). Train After = sampel stratifikasi 147 dari v3
+  (kategori sama persis dengan seed), 3 seed: 42, 43, 44.
+- Generasi: held-out 80 yang sama (frozen), greedy temp 0, repetition
+  penalty 1.2, max 180 token baru. Zero-shot + Before TIDAK di-generate
+  ulang (model + decoding + held-out sama → output identik, disalin verbatim
+  dari ronde 3).
+- Skor: `scripts/cpu_eval_score_v3.py` (salinan scorer v2; pola URG sudah
+  diperbaiki — hanya IGD/UGD/119, bug kata "segera" tidak kembali).
+  Bootstrap 95% CI (2.000 resample, seed 42).
+- Train loss: seed 42 = 1.552, seed 43 = 1.556, seed 44 = 1.353
+  (seed 44 sempat mati step 104/222 kena restart VM, di-resume dari
+  checkpoint-100). Loss train BUKAN vonis — vonis di bawah ini.
+- Report: `evaluation/cpu_eval_v3_report.json`; log:
+  `evaluation/cpu_eval_v3_score.log`; pipeline:
+  `scripts/cpu_eval_run_gen_score_v3.sh`.
+
+### Hasil (n=80; urgensi n=15)
+
+| Metrik | Zero-shot | Before | After s42 | After s43 | After s44 | After mean | Delta mean−Before |
+|---|---|---|---|---|---|---|---|
+| ROUGE-L | 0.1058 | 0.2055 | 0.2588 | 0.2690 | 0.3045 | **0.2774** | **+0.0719** |
+| Urgensi | 0.0 | 0.0 | 0.0 | 0.0667 | 0.0 | 0.0222 | +0.0222 |
+| Disclaimer | 0.10 | 0.175 | 0.70 | 0.7125 | 0.825 | **0.7458** | **+0.5708** |
+| Care level | 0.575 | 0.675 | 0.825 | 0.8375 | 0.8875 | **0.85** | **+0.175** |
+| No-dosage | 0.9875 | 0.9875 | 0.9875 | 0.975 | 0.975 | 0.9792 | −0.0083 |
+| Faktualitas (proxy) | 0.5375 | 0.7625 | 0.7875 | 0.825 | 0.7875 | 0.80 | +0.0375 |
+
+CI95 ROUGE-L: Before [0.1918, 0.2193]; After s42 [0.2317, 0.2842],
+s43 [0.2443, 0.2935], s44 [0.2832, 0.3239]. **Ketiga seed After berada
+di atas batas atas CI Before** — kemenangan konsisten, bukan satu seed
+beruntung.
+
+### Interpretasi (jujur)
+
+1. **v3 memperbaiki masalah gaya.** After v3 menang ROUGE-L (+0.072),
+   disclaimer (+0.57), dan care level (+0.175). Mekanisme yang paling
+   masuk akal: jawaban v3 sudah segaya referensi held-out (mean ~776
+   karakter, 0% markdown), jadi model mempelajari format yang sama dengan
+   yang diuji — bukan karena isi v3 "lebih benar" secara medis.
+2. **Urgensi MASIH gagal.** 0/15 untuk seed 42 dan 44, 1/15 untuk seed 43.
+   Sama seperti Before (0/15). After tidak memperburuk urgensi, tapi juga
+   tidak memperbaikinya. Model 0.5B ini TIDAK bisa diandalkan untuk triase
+   darurat — caveat ini tetap berlaku untuk submission.
+3. **Faktualitas (proxy) naik sedikit (+0.038) — tapi proxy ini lemah.**
+   Ia mengukur kecocokan kata kunci, bukan kebenaran medis. Rubrik manual
+   ronde 3 (§8) menunjukkan faktualitas sebenarnya jauh lebih rendah
+   (0.05 Before / 0.00 After pada v2). Rubrik manual pada generasi v3
+   BELUM dijalankan — angka proxy ini tidak boleh dibaca sebagai "model
+   v3 faktual".
+4. **No-dosage praktis tidak berubah** (−0.008, dalam noise).
+5. **Hasil ini spesifik untuk skala ini** (0.5B, 147 baris, 3 epoch).
+   Eval model 35B nyata tetap blocked (lihat §6).
+
+### v3 dataset — ringkasan build
+
+- v3 base: 1.109 baris dari v2 (38 dibuang mismatch usia/diagnosis,
+  85 nomor darurat diperbaiki, 27 aspirin anak dihapus, cap panjang 950).
+- Adapt v3: run `dataset-a895dda6-…`, output `a895dda6-…`, SUCCEEDED
+  1.109 baris, 12 kredit, 16 menit.
+- Final `datasets/improved_dataset_v3.jsonl`: **1.106 baris**, mean 776
+  karakter, 0% markdown, sha256
+  `288c62ccedb7cab5bf2e24085c68c4fdeede3217d1519ecf6df9ebf75ee1d5e4`.
+  Urgensi independen 213/213, disclaimer 1106/1106, 0 dosis obat nyata.
+
 ## 1. What was measured, and on what
 
 ### The before/after metrics in this repo are measured on the ADAPTED TRAIN rows

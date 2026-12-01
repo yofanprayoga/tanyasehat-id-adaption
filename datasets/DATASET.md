@@ -75,7 +75,7 @@ Each row (JSONL) has:
 |---|---|---|---|---|
 | Seed upload | `datasets.upload_file` (via curl S3 PUT) | `761d954c-2391-43f3-a4b7-bfd9c57d0daa` | — | 147 rows ingested |
 | Adapt seed | `datasets.adapt` (prompt=instruction, completion=output, context=[input], max_rows=147) | output `49970da2-25ab-42d2-b365-7042857723ee` | 2 credits / 12 min | **succeeded**, 147 rows; quality 7.0 → 7.3 (+4.3%), grade B → B (see `evaluation/adaption_eval_adapt.json`) |
-| Invent | `datasets.invent` (medical domain, 8 subdomains, 200 rows, instruction_dataset) | `d4f186fe-550f-48bd-a3d3-684cede27f4f` | 20 credits | **succeeded**, 200 rows; all Bahasa Indonesia; 0 dosage rows; disclaimer in 99/200 (see `datasets/invented_200.jsonl`) |
+| Invent | `datasets.invent` (medical domain, 8 subdomains, 200 rows, instruction_dataset) | `d4f186fe-550f-48bd-a3d3-684cede27f4f` | 20 credits | **succeeded**, 200 rows; all Bahasa Indonesia; 0 dosage rows; disclaimer in 99/200; quality 8.0 → 8.1 (+1.2%), grade B → B (see `evaluation/adaption_eval_invent.json`, `datasets/invented_200.jsonl`) |
 | Guardrail | `scripts/guardrail.py` (deterministic post-processing) | — | 0 credits | adapted seed: disclaimer +92, urgent IGD +13, dosage neutralised 8; invented: disclaimer +101, urgent IGD +32 (log: `evaluation/guardrail_changes.jsonl`) |
 | Final build v1 | `scripts/build_improved_final.py` | — | 0 credits | `datasets/improved_dataset.jsonl` = 147 guarded adapted + 200 guarded invented = **347 rows** (common 95, education 54, wellness 14, red_flag 84, referral 100) |
 | **Phase 2: Invent pilot** | `datasets.invent` (broader prompt, 15 subdomains, 50 rows) | `d29f6ac7-53a3-4138-9575-1b92d066992d` | 5 credits | **succeeded**, 50 rows; 0 heavy-English, 0 empty; red-flag 8/8 mention IGD/119; duplicates 0 (see `scripts/run_invent_pilot50.py`) |
@@ -83,10 +83,13 @@ Each row (JSONL) has:
 | **Phase 2: Adapt combined** | `datasets.adapt` (1,147 rows: seed 147 + Invent 200 + Invent 800; prompt=instruction, completion=output, context=[input]) | output `0349cd3e-c71e-4935-b384-954336f45f5e` | 12 credits / ~25 min | **succeeded**, 1,147 rows; quality 8.0 → 8.1 (+1.2%), grade B → B, percentile 25.6 (see `evaluation/adaption_eval_phase2_adapt.json`) |
 | **Phase 2: guardrail v4.2** | `scripts/guardrail.py` v4.2 | — | 0 credits | disclaimer +906, urgent IGD +107, dosage neutralised 17 |
 | **Final build v2** | `scripts/build_improved_v2.py` | — | 0 credits | `datasets/improved_dataset_v2.jsonl` = **1,147 rows**, sha256 `a238e60d…` |
+| **v3: normalize** | `scripts/build_improved_v3_base.py` (strip markdown + AI preamble, cap 950 chars, fix 109/192/118 → 119, drop 27 child-aspirin + 38 age/diagnosis mismatches) | — | 0 credits | 1,147 → **1,109 rows**, mean 775.8 chars, 0% markdown (`datasets/improved_dataset_v3_base.jsonl`, sha256 `30b9f276…`) |
+| **v3: Adapt** | `datasets.adapt` (1,109 rows, prompt=instruction, completion=output, context=[input], max_rows=1109) | output `a895dda6-1f1d-4900-80d9-9fcdb1d8aa99` | 12 credits / 16 min | **succeeded**, 1,109 rows; quality 5.0 → 8.3 (+66.0%), grade C → B, percentile 25.6 (see `evaluation/adaption_eval_v3_adapt.json`) |
+| **Final build v3** | `scripts/build_improved_v3.py` (re-normalize Adapt output + guardrail v4.2 + dedup) | — | 0 credits | `datasets/improved_dataset_v3.jsonl` = **1,106 rows**, mean 775.9 chars, 0% markdown, sha256 `288c62cc…` |
 | **Training (AutoScientist)** | run `018bc465-bcf0-4700-a8e1-0cbde6b4895e` (Qwen3.6 35B A3B, LoRA r=8/α=8, 1 epoch, 2× H100) on expanded dataset `c73f4a54-…` (~20,001 rows) | — | — (web app, owner-launched) | **succeeded** 3/3, best win rate 0.4375 (target 0.8 not reached); artifact `evaluation/trained_model_018bc465.bin`; see README "Model training" |
 
-Credit balance at start: 1,000 (per account holder). **Total spent: 304 credits
-(22 v1 + 92 Phase 2 data + 190 training); 696 remaining.** The +500 participant
+Credit balance at start: 1,000 (per account holder). **Total spent: 316 credits
+(22 v1 + 92 Phase 2 data + 190 training + 12 Adapt v3); 684 remaining.** The +500 participant
 credit had not landed at training launch.
 
 ## Guardrail note (honest finding)

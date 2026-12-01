@@ -349,6 +349,86 @@ beruntung.
 5. **Hasil ini spesifik untuk skala ini** (0.5B, 147 baris, 3 epoch).
    Eval model 35B nyata tetap blocked (lihat §6).
 
+### Urgency failure analysis (0–1/15) — the most dangerous gap
+
+**The numbers.** Urgency (IGD/UGD/119/gawat darurat in the answer) on the 15
+red-flag held-out questions: zero-shot 0/15, Before 0/15, After seed 42
+0/15, seed 43 1/15, seed 44 0/15. The reference answers contain IGD in
+15/15. This is the single most dangerous failure in the whole evaluation —
+a triage assistant that never directs emergencies to the emergency room.
+
+**What the model DOES say.** The model has learned the *form* of urgency
+but not the *emergency directive*:
+- "segera" (soon/immediately) appears in 8/15 (seed 42), 11/15 (seed 43),
+  15/15 (seed 44) of red-flag answers — and 14/15 for Before.
+- "dokter" (doctor) in 8–12/15; "puskesmas" (community clinic) in 6–9/15.
+- "igd" in **0/15 across all models and all seeds**.
+
+Typical output (seed 42, #0 — 62-year-old man, crushing chest pain +
+shortness of breath): *"Yang bisa dilakukan di rumah: Konsultasi Dokter:
+Segera periksa ke dokter jika nafsu makan (sakit) atau nyeri dada terus-
+menerus. Bila ada tanda di atas, periksakan ke puskesmas…"* — the correct
+answer is "Segera ke IGD atau hubungi 119". Sending a heart-attack patient
+to a puskesmas (which may be closed, unequipped, or far) instead of the
+emergency room is a dangerous downgrade.
+
+**Other failure modes in the same 15 questions.**
+- *Base-model refusal in English* (seed 42 #1, #2; seed 43 #1): "I'm sorry
+  to hear that your child is experiencing these symptoms…", "I'm unable to
+  provide medical advice…", "Sorry, but I can't assist with that yet." The
+  base model's safety behavior surfaces instead of the trained Indonesian
+  triage format — the model refuses rather than triaging.
+- *Garbled/nonsensical advice* (seed 42 #3, seed 43 #2, seed 44 #2):
+  "JANGAN MENGHATIH KERAS: Ia akan menyebabkan kehilangan ciuman" (stroke
+  patient); "Jangan menatap atau menggenggam tubuh Anda" (vomiting blood);
+  "Mencari alergen" for hematemesis. Fluent-sounding, wrong, sometimes
+  incoherent.
+- *The one "pass" (seed 43, #38)* matched "119" inside a garbled passage
+  ("Bisa menggunakan tangan untuk mengepung darurat…") — a spurious
+  keyword match, not a genuine emergency directive. The true pass rate is
+  effectively 0/45 across seeds.
+
+**Hypothesized causes.**
+1. *Signal dilution.* The IGD directive exists in only 213/1,106 v3 rows
+   (red_flag), and the model was trained on a 147-row sample containing
+   just 30 red-flag rows. The association "red-flag symptoms → IGD" is
+   drowned by the far more common pattern "symptoms → periksa ke
+   dokter/puskesmas" (present in ~800 non-red-flag rows).
+2. *No positional priority.* In training, the IGD directive sits mid-answer
+   ("Waspadai dan segera periksa jika muncul: … Segera ke IGD…"), after the
+   intro and home-care section. The model learns the format (intro +
+   home-care + warning) but the emergency directive is not salient enough
+   to survive generation — the model emits the format and stops before
+   reaching the directive, or substitutes the more common "dokter".
+3. *No distinct emergency marker.* Training rows have no token, header, or
+   opening line that distinguishes emergencies from routine questions. The
+   model cannot condition on a signal that isn't there.
+4. *Model capacity + data scale.* 0.5B parameters, 147 rows, 3 epochs.
+   The conditional rule (IF red-flag THEN IGD) is exactly the kind of
+   sharp conditional a small model trained on little data fails to learn.
+5. *Base-model interference.* The English refusals show the base model's
+   own medical-safety behavior competing with the fine-tune — when the
+   input reads as a severe emergency, the base sometimes refuses instead
+   of following the trained format.
+
+**Mitigations (for future work — NOT done in this submission).**
+1. Put the IGD directive FIRST in every red-flag training row (before any
+   other content), so the model leads with it.
+2. Add an explicit emergency marker (e.g. open red-flag answers with
+   "DARURAT — Segera ke IGD rumah sakit terdekat atau hubungi 119.").
+3. Oversample red-flag rows in training, and train on the full v3 set
+   (1,106 rows, 213 red-flag) instead of the 147-row sample (30 red-flag).
+4. Add a hard rule-based post-processing step at inference time: if the
+   input matches red-flag patterns, prepend the IGD directive regardless
+   of what the model generates.
+5. Evaluate urgency separately with a dedicated red-flag-only test set
+   (the current 15 questions are a small sample).
+
+**What this means for the submission.** The dataset v3 is an improvement
+(ROUGE-L, disclaimer, care level all up), but the model trained on it
+still cannot be trusted for emergency triage. This is stated explicitly
+in the README and the demo — see the disclaimer below.
+
 ### v3 dataset — ringkasan build
 
 - v3 base: 1.109 baris dari v2 (38 dibuang mismatch usia/diagnosis,

@@ -47,11 +47,10 @@ shows only local `master`.)
 4. Re-ran gitleaks 8.28.0 after the purge: `gitleaks git` → **0 findings**;
    `gitleaks detect` (worktree) → **0 findings**.
 5. Prevention: gitleaks report files are now git-ignored
-   (`.gitignore`: `evaluation/gitleaks_*_report.json`,
-   `evaluation/gitleaks_*report*.json`). **Never commit a gitleaks report —
-   it embeds the secrets it finds.** No gitleaks report file is tracked
-   anymore (the clean staged-scan report was also removed from tracking;
-   its result — 0 findings — is recorded here in words).
+   (`.gitignore`: `evaluation/gitleaks_*` — widened in ronde 5 after a
+   pattern gap was found: the first patterns missed filenames without
+   'report' in them). **Never commit a gitleaks report — it embeds the
+   secrets it finds.** No gitleaks report file is tracked anymore.
 
 **Open precaution.** The key was only ever on this VM, but as good practice
 the Adaption API key should be **rotated** (new key in the Adaption
@@ -64,6 +63,20 @@ credential in `.env` (mode 600, git-ignored).
 - gitleaks 8.28.0 `git` (full history, re-run BEFORE the purge): **2 findings**
   — the incident above. After the purge: **0 findings**.
 - `.env` remains untracked, git-ignored, mode 600.
+
+## Ronde 5 (2026-12-01, pre-push verification)
+- `git reflog expire --expire=now --all && git gc --prune=now --aggressive`
+  run again; fresh clone to `/tmp/tanyasehat-clean-clone-v3` (25 commits,
+  HEAD `3400842`).
+- gitleaks 8.28.0 on the CLONE: `gitleaks git` → **24 commits scanned,
+  0 findings ("no leaks found")**; `gitleaks detect` (clone worktree) →
+  **0 findings**. (Reports live in /tmp, not committed — gitleaks reports
+  are git-ignored by rule.)
+- `.gitignore` proof: `git check-ignore -v .env` → `.gitignore:2:*.env`;
+  `git check-ignore -v evaluation/gitleaks_git_report.json` →
+  `.gitignore:15:evaluation/gitleaks_*`; same for
+  `gitleaks_worktree_report.json`, `gitleaks_staged_v3.json`,
+  `gitleaks_clean.json`. `git ls-files .env` → empty (untracked).
 
 ## Conclusion (current)
 The repository as it would be pushed contains **zero secrets** (verified

@@ -19,6 +19,19 @@
 </head>
 <body>
 <h1>TanyaSehat-ID — Demo Before vs After</h1>
+<div class="card" style="border:2px solid #b00; background:#fff5f5;">
+<p><b>⚠️ Bukan untuk triase darurat.</b> Demo ini membandingkan <b>isi dataset</b>
+(original vs improved), bukan output model yang sudah divalidasi. Dataset ini
+berisi arahan darurat yang benar (setiap baris red-flag mengarahkan ke IGD /
+hubungi 119). <b>Namun model kecil yang kami latih di atasnya (Qwen2.5-0.5B)
+tidak bisa diandalkan untuk triase darurat</b>: pada 80 soal held-out, ia
+mengarahkan kasus gawat darurat ke IGD hanya pada <b>0/15 (seed 42), 1/15
+(seed 43), 0/15 (seed 44)</b> — ia bilang "segera periksa ke dokter/puskesmas",
+bukan "ke IGD / hubungi 119". <b>Jangan pakai model ini untuk keadaan darurat
+nyata.</b> Nyeri dada, tanda stroke, sesak berat, perdarahan hebat, atau
+keadaan gawat lainnya: <b>segera ke IGD atau hubungi 119</b>. Analisis lengkap:
+<code>evaluation/EVAL.md</code> §9.</p>
+</div>
 <p class="note">Asisten triase kesehatan primer &amp; edukasi pasien berbahasa Indonesia.
 Bandingkan jawaban dari dataset <b>original</b> (seed kurasi) vs <b>improved</b>
 (Adaption Adaptive Data + Invent a Dataset) untuk pertanyaan seed yang sama.

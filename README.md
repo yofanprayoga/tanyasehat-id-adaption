@@ -3,6 +3,22 @@
 **Hackyard x Adaption Dataset Challenge** · Solo team: Yofan Surya Prayoga ·
 Deadline: 6 Dec 2026, 23:59 IST
 
+> **⚠️ NOT FOR EMERGENCY TRIAGE — READ THIS FIRST.**
+> This repository is a **dataset** for the Hackyard x Adaption Dataset
+> Challenge, not a deployed medical system. The dataset itself contains
+> correct emergency directives (every red-flag row directs the patient to
+> IGD / call 119). **But the small model we trained on it (Qwen2.5-0.5B,
+> 147 rows, 3 epochs) does NOT reliably produce those directives**: on the
+> frozen 80-question held-out set it directed red-flag emergencies to IGD
+> in **0/15 (seed 42), 1/15 (seed 43), 0/15 (seed 44)** cases — it says
+> "see a doctor soon / go to a puskesmas" instead of "go to the emergency
+> room / call 119". **Do not use this model, or any model trained on this
+> dataset without further validation, to triage real emergencies.** If you
+> have chest pain, stroke signs, severe breathlessness, heavy bleeding, or
+> any emergency: **go to IGD immediately or call 119 (Indonesia)**.
+> Full failure analysis: `evaluation/EVAL.md` §9 ("Urgency failure
+> analysis").
+
 An instruction-tuning dataset for an AI assistant serving an **underserved language
 (Bahasa Indonesia)** and an **underserved domain (primary health care)** — triage and
 patient education for puskesmas (community health centres) and kader kesehatan
@@ -29,7 +45,8 @@ patient education for puskesmas (community health centres) and kader kesehatan
 | `datasets/original_dataset.jsonl` | 147 | Original curated seed (CC-BY-4.0). The **before**. |
 | `datasets/held_out_eval.jsonl` | **80** | Held-out eval split — never adapted, never trained on. Frozen 2026-11-30 (sha256 `6c0c6be8…`). |
 | `datasets/improved_dataset.jsonl` | 347 | v1: adapted seed (147, guarded) + invented rows (200, guarded). |
-| `datasets/improved_dataset_v2.jsonl` | **1,147** | **v2 (current): Phase 2 — seed 147 + Invent 200 + Invent 800 (pilot 50 + 750), Adapted once + guardrail v4.2. The after.** |
+| `datasets/improved_dataset_v2.jsonl` | 1,147 | v2: Phase 2 — seed 147 + Invent 200 + Invent 800 (pilot 50 + 750), Adapted once + guardrail v4.2. |
+| `datasets/improved_dataset_v3.jsonl` | **1,106** | **v3 (current, submission): normalized to seed style (mean 776 chars, 0% markdown) + Adapt + guardrail v4.2. The after.** |
 
 Schema per row: `instruction` (patient question) · `input` (context) ·
 `output` (assistant answer) · `category` (`red_flag`/`common`/`education`/
@@ -53,15 +70,18 @@ no copyrighted text, no specific dosages.
 | **Phase 2: Invent 750** | `datasets.invent` (same Phase 2 prompt, 750 rows) | `7bceeb45-…` | 75 credits |
 | **Phase 2: Adapt combined** | `datasets.adapt` (1,147 rows: seed + Invent 200 + Invent 800) | output `0349cd3e-…` | 12 credits |
 | **Phase 2: guardrail v4.2** | `scripts/guardrail.py` v4.2 | — | 0 credits |
+| **v3: normalize to seed style** | `scripts/build_improved_v3_base.py` (strip markdown + AI preamble, cap 950 chars, fix emergency numbers, drop child-aspirin + age/diagnosis mismatches) | 1,147 → 1,109 rows | 0 credits |
+| **v3: Adapt** | `datasets.adapt` (1,109 rows: prompt=instruction, completion=output, context=[input], max_rows=1109) | output `a895dda6-…` | 12 credits |
+| **v3: re-normalize + guardrail + final build** | `scripts/build_improved_v3.py` (normalize Adapt output again + guardrail v4.2 + dedup) | `datasets/improved_dataset_v3.jsonl` = **1,106 rows** | 0 credits |
 | **Training (AutoScientist)** | `autoscientist` run `018bc465-…` (Qwen3.6 35B A3B, LoRA r=8/α=8, 1 epoch, cosine lr 1e-4, 2× H100) — launched by the owner via the web app | expanded dataset `c73f4a54-…` (~20,001 rows: v2 1,147 + 9,427 domain + 9,427 general) | 190 credits |
 
 Exact prompts, domains, subdomains, and run records live in `scripts/` and
-`evaluation/`. Credit balance at start: 1,000. **Total spent: 304 credits**
-(22 v1 + 92 Phase 2 + 190 training); **696 remaining**. Phase 2 data was run
-under a hard 100-credit cap (QC ronde 1): 5 + 75 + 12 = 92. The training run
-was launched by the owner (Yofan) via the web app; the +500 participant credit
-had not landed at launch (no "credits ready" email). Full run ledger in
-`evaluation/RUNS.md`.
+`evaluation/`. Credit balance at start: 1,000. **Total spent: 316 credits**
+(22 v1 + 92 Phase 2 + 190 training + 12 Adapt v3); **684 remaining**. Phase 2
+data was run under a hard 100-credit cap (QC ronde 1): 5 + 75 + 12 = 92. The
+training run was launched by the owner (Yofan) via the web app; the +500
+participant credit had not landed at launch (no "credits ready" email). Full
+run ledger in `evaluation/RUNS.md`.
 
 ## Evaluation — before vs after
 
@@ -70,10 +90,24 @@ had not landed at launch (no "credits ready" email). Full run ledger in
 **Adapt run (seed only, v1):** score **7.0 → 7.3 (+4.3%)**, grade B → B, percentile
 after 10.8. Full result in `evaluation/adaption_eval_adapt.json`.
 
+**Invent run (200 rows, v1):** score **8.0 → 8.1 (+1.2%)**, grade B → B,
+percentile after 17.8. Full result in `evaluation/adaption_eval_invent.json`.
+
 **Adapt run (Phase 2 combined, 1,147 rows):** score **8.0 → 8.1 (+1.2%)**, grade B → B,
 percentile after 25.6. Full result in `evaluation/adaption_eval_phase2_adapt.json`.
 The base score is higher because the combined input already contains
 high-quality Invent rows, so Adapt's headroom is smaller.
+
+**Adapt run (v3, 1,109 rows — the submission dataset):** score **5.0 → 8.3
+(+66.0%)**, grade C → B, percentile after 25.6. Full result in
+`evaluation/adaption_eval_v3_adapt.json`. The input scored low (5.0, grade C)
+because the v3 base is deliberately plain seed-style text (short, no markdown);
+Adapt's output scored 8.3 — the largest improvement of any Adapt run here.
+Note: Adaption's quality score measures dataset quality as Adaption defines
+it, not clinical safety — the independent safety checks below are the ones
+that test the safety invariants.
+
+### Independent evaluation (rule-based, before vs after)
 
 ### Independent quantitative evaluation (rule-based, reproducible)
 

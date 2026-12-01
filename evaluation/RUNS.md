@@ -356,6 +356,31 @@ VM's CPU. Scripts: `scripts/cpu_eval_split.py`, `cpu_eval_train.py`,
   **Caveat: urgency still ~0** (0/15, 1/15, 0/15) — same as Before.
   Report: `evaluation/cpu_eval_v3_report.json`; detail: `EVAL.md` §9.
 
+## Run 12 — QC ronde 5 (2026-12-01, pre-push) — 0 credits
+
+- **History verification:** `git reflog expire --expire=now --all &&
+  git gc --prune=now --aggressive`; fresh clone to
+  `/tmp/tanyasehat-clean-clone-v3` (25 commits, HEAD `3400842` at the
+  time). Gitleaks 8.28.0 on the clone: `git` → 24 commits, **0 findings**;
+  `detect` (worktree) → **0 findings**. `.gitignore` gap found + fixed:
+  first patterns missed filenames without "report" in them — now
+  `evaluation/gitleaks_*` (verified via `git check-ignore` on 4
+  filenames). `git check-ignore -v .env` → `.gitignore:2:*.env`.
+- **v3 Adapt quality eval fetched** (`scripts/get_adapt_eval_v3.py`):
+  output `a895dda6-…`, score **5.0 → 8.3 (+66.0%)**, grade C → B,
+  percentile 25.6. Saved to `evaluation/adaption_eval_v3_adapt.json`.
+- **Urgency error analysis** (EVAL.md §9): model says "segera ke
+  dokter/puskesmas" but never "IGD" (0/15 all seeds); base-model English
+  refusals; garbled advice; hypothesized causes + mitigations.
+- **Not-for-emergency-triage disclaimer** added at the top of README and
+  as a red box in `demo/index.html`; fresh screenshot
+  `evaluation/demo_v3_final_screenshot.png` (render verified).
+- **SUBMISSION.md + PUSH_INSTRUCTIONS.md updated to v3** (HEAD `d18f89e`).
+- **Push still BLOCKED on the owner:** GitHub repo not yet created,
+  `gh` not logged in on this VM. Push instructions in
+  `PUSH_INSTRUCTIONS.md`. **Old Adaption API key must not be used for
+  new runs after push** (rotation recommended, owner action).
+
 ## Orphan datasets (no cost, ignore)
 
 - `fb38bcec-7b6c-43f2-9abc-e7d0b367757d` — created during the first (failed)

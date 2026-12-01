@@ -12,5 +12,4 @@ models/
 .DS_Store
 *.pyc
 # gitleaks reports can embed the secrets they find — never commit them
-evaluation/gitleaks_*_report.json
-evaluation/gitleaks_*report*.json
+evaluation/gitleaks_*

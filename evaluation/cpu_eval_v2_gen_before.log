@@ -1,0 +1,12 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+held-out rows: 80; already answered: 16; adapter: evaluation/cpu_eval_v2/model_before
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|▍         | 11/290 [00:00<00:02, 107.01it/s]Loading weights:  22%|██▏       | 63/290 [00:00<00:00, 301.29it/s]Loading weights:  35%|███▌      | 102/290 [00:00<00:00, 312.76it/s]Loading weights:  48%|████▊     | 138/290 [00:00<00:00, 311.69it/s]Loading weights:  65%|██████▍   | 188/290 [00:00<00:00, 318.03it/s]Loading weights:  76%|███████▌  | 221/290 [00:00<00:00, 303.93it/s]Loading weights:  87%|████████▋ | 252/290 [00:00<00:00, 298.97it/s]Loading weights:  97%|█████████▋| 282/290 [00:00<00:00, 274.86it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 296.31it/s]
+batch 1/8: 8/64 answered
+batch 2/8: 16/64 answered
+batch 3/8: 24/64 answered
+batch 4/8: 32/64 answered
+batch 5/8: 40/64 answered
+batch 6/8: 48/64 answered
+batch 7/8: 56/64 answered
+batch 8/8: 64/64 answered
+done. 64 new answers appended to evaluation/cpu_eval_v2/gen_before.jsonl

@@ -1,0 +1,13 @@
+=== 2026-11-30T22:08:22Z zero-shot baseline ===
+zeroshot exit: 0
+=== 2026-11-30T22:08:44Z Before ===
+before exit: 0
+=== 2026-11-30T22:15:55Z After ===
+after exit: 0
+=== 2026-11-30T22:24:22Z scoring ===
+score exit: 0
+    80 evaluation/cpu_eval_v2/gen_zeroshot.jsonl
+    80 evaluation/cpu_eval_v2/gen_before.jsonl
+    80 evaluation/cpu_eval_v2/gen_after.jsonl
+   240 total
+=== pipeline done 2026-11-30T22:24:25Z ===

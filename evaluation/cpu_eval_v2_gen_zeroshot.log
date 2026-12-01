@@ -1,0 +1,4 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+held-out rows: 80; already answered: 80; adapter: NONE (zero-shot baseline)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  10%|▉         | 28/290 [00:00<00:01, 259.65it/s]Loading weights:  19%|█▊        | 54/290 [00:00<00:02, 113.76it/s]Loading weights:  37%|███▋      | 107/290 [00:00<00:00, 208.39it/s]Loading weights:  47%|████▋     | 135/290 [00:00<00:01, 144.95it/s]Loading weights:  54%|█████▍    | 156/290 [00:00<00:00, 155.26it/s]Loading weights:  61%|██████    | 176/290 [00:01<00:00, 157.66it/s]Loading weights:  81%|████████  | 234/290 [00:01<00:00, 234.12it/s]Loading weights:  91%|█████████▏| 265/290 [00:01<00:00, 246.55it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 206.38it/s]
+done. 0 new answers appended to evaluation/cpu_eval_v2/gen_zeroshot.jsonl

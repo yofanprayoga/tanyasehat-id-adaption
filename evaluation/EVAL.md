@@ -1016,3 +1016,121 @@ tawon"/"napas susah" terbalik), perdarahan postpartum (#13,
 pada prompt mirip yang ringan. Recall TURUN dari 15/15 (ronde 4)
 menjadi 9/15; dicatat di README Limitations, detektor TIDAK dituning
 ulang (perintah QC).
+
+## 10. Sprint penyempurnaan — v4 (TAHAP 1–2, 2026-12-04)
+
+### 10.1 Paket produksi + test suite (TAHAP 1)
+
+Paket `tanyasehat/` (redflag, guardrail, pipeline, CLI) + `tests/`,
+pytest **31/31 PASS**. Detektor baru (normalisasi slang/typo +
+co-occurrence) mencapai recall red-flag **83/83 = 100%** (15 held-out
++ 15 ronde-4 + 15 blind + 38 adversarial; detektor lama blind 9/15)
+dan FP **0/155**. Guardrail baru: 14/14 dosis obat dinetralkan, 8/8
+volume cairan (kopi 240 ml, ASI 500 ml, air 200 ml) TIDAK disentuh.
+Guardrail baru di v3 (1.106 baris) → 0 perubahan. Commit 9b996c9,
+a5cffa3, 9459a42, 95f7004. Demo TIDAK disentuh.
+
+### 10.2 Dataset v4 — base (dari v3)
+
+`scripts/build_improved_v4_base.py` → `datasets/improved_dataset_v4_base.jsonl`
+(**1.156 baris**, sha256 `168c242b…`): v3 1.106 + 38 kasus adversarial
+red-flag (`tests/data/adversarial_redflag.jsonl`, recall detektor 100%)
++ 12 baris baru (2 per kategori miss blind-test: stroke, thunderclap,
+abdomen, pinggul, anafilaksis, postpartum). Red-flag 213 → **263**.
+
+**Perbaikan regresi §3f (meditasi).** Baris 16 (berlari) dan 384
+(yoga/meditasi) — wellness tentang MEMULAI aktivitas fisik — outputnya
+hanya menyebut dokter secara generik dan kehilangan saran spesifik
+"penyakit jantung → periksa ke dokter sebelum olahraga berat" dari
+seed. Kalimat itu ditambahkan kembali sebelum disclaimer di kedua
+baris. Baris 189 (red-flag panik, sudah ada IGD/119), 629
+(pasca-caesar, clearance bedah bukan jantung), 762 (OCD), 769
+(rujukan kesehatan mental) TIDAK dipatch — kalimat jantung off-topic
+di sana. Laporan: `evaluation/v4_base_report.json`.
+
+### 10.3 Adapt v4
+
+Upload v4 base (dataset `21fa6d6b…`), estimasi **12 kredit**,
+gate lolos (12 + training 190 = 202 ≤ 250, sisa 482 ≥ 400).
+Run `dataset-4abbec14-0ac9-419d-b6bd-09df24fc3991-1796318794228`
+(output `4abbec14…`), **SUCCEEDED 1156/1156** (progress sempat
+terlihat stuck di 87% ~7 menit lalu lompat ke 100% — counter kasar,
+bukan gagal; polling sempat mati kena restart VM, run server-side
+selamat, polling di-resume). Kualitas Adaption: **5.0 (C) → 8.2 (B),
++64%** (`evaluation/adaption_eval_v4_adapt.json`) — sedikit di bawah
+v3 (8.3, +66%), dilaporkan apa adanya.
+
+Final `datasets/improved_dataset_v4.jsonl` (**1.148 baris**, sha256
+`7b4a0332…`, mean 774.9 karakter, 0% markdown): Adapt output 1.156 →
+normalisasi buang 8 (mismatch) → dedup → 1.148. Kategori: common 346,
+referral 287, education 141, red_flag 263, wellness 111. Red-flag
+**263/263 IGD/119**. Kalimat jantung DIPULIHKAN di kedua baris
+olahraga (Adapt menghapusnya; `scripts/build_improved_v4.py`
+me-restore otomatis, tercatat). Normalisasi: length_trimmed 222,
+emergency_number_fixed 129, aspirin_for_child_removed 23; guardrail:
+dosage_neutralised 2. Independent eval (`scripts/check_independent.py`):
+urgency 263/263 = 1.0, disclaimer 1148/1148 = 1.0, dosage_ind 2 baris —
+keduanya volume cairan (500 ml batas cairan cuci darah, 150 ml jamu),
+BUKAN dosis obat (false positive check ketat, sama seperti kopi
+240 ml di v3).
+
+### 10.4 CPU eval v4 — 3 seed (Qwen2.5-0.5B-Instruct)
+
+Config identik v3 (LoRA r=16/α32, 3 epoch, lr 2e-4, greedy, 180
+token, rep penalty 1.2). Before = seed 147 (sama). After = sampel
+stratifikasi 147 dari v4 (`datasets/cpu_eval_train_after_v4_sample147.jsonl`,
+sha256 `747292ec…`, counts = seed persis; sample-vs-held exact 0,
+near_dup 0, `evaluation/cpu_eval_split_v4_report.json`). Zeroshot +
+Before disalin byte-identik dari v3 (sha256 terverifikasi). Train loss:
+s42 1.5617 (54:27), s43 1.3287 (45:32 + 10:13 resume dari
+checkpoint-180 setelah restart VM), s44 1.5580 (~52 mnt). Scorer:
+`scripts/cpu_eval_score_v4.py`. Report:
+`evaluation/cpu_eval_v4/cpu_eval_v4_report.json`. Perbandingan lengkap:
+`evaluation/cpu_eval_v4/v4_vs_v3.md`.
+
+| metrik | Before | After-v3 mean | After-v4 mean | Δ v4−v3 |
+|---|---|---|---|---|
+| ROUGE-L | 0.2055 | 0.2774 | **0.3120** | +0.0346 |
+| Urgensi mentah (/15) | 0/15 | 1/45 | 1/45 | 0 |
+| Disclaimer | 0.175 | 0.7458 | **0.8792** | +0.1334 |
+| Care level | 0.675 | 0.85 | **0.9083** | +0.0583 |
+| No-dosage | 1.0 | 1.0 | 1.0 | 0 |
+| Faktualitas (proxy) | 0.7625 | 0.80 | 0.7917 | −0.0083 |
+
+Per-seed ROUGE-L v4: s42 0.3082, s43 0.3125, s44 0.3152 — ketiganya
+mengalahkan counterpart v3 (0.2588 / 0.2690 / 0.3045). Guardrail:
+urgensi mentah 1/45 → **15/15 setelah guardrail** di semua model;
+rows changed v4 mean 23.7 vs v3 30.0 (turun karena disclaimer
+membaik). Detektor prompt 15/15 TP, 0 FP.
+
+**NEGATIVE FINDING (tidak disembunyikan): urgensi mentah TETAP 1/45
+(0.0222) — identik dengan v3.** Dua dari tiga seed v4 menghasilkan
+NOL jawaban red-flag yang menyebut IGD/119. Data v4 memperbaiki
+ROUGE-L, disclaimer, dan care level, tapi TIDAK memperbaiki gap
+paling berbahaya; guardrail tetap load-bearing. Faktualitas −0.008
+adalah noise (CI tumpang tindih).
+
+### 10.5 Training 35B v4 (AutoScientist, BERJALAN)
+
+Run `153630fe-8abf-4fa3-8e25-8a565f15bbb0` (API, dibuat 2026-12-03
+17:58 UTC): model `Qwen/Qwen3.6-35B-A3B`, LoRA r=8/α=8,
+q_proj+v_proj, 1 epoch, lr 1e-4 cosine, max 3 iterasi, target win
+rate 0.8, augmentasi 9.427 domain + 9.427 general (~20.002 baris
+efektif). Dataset latih = final v4 (1.148 baris) di-upload mode
+`processing_mode="raw"` (dataset `81f20830…`, `succeeded`).
+
+Tiga blocker API berhasil diatasi (terdokumentasi, bukan
+disembunyikan): (1) Model web-app
+`togethercomputer/Qwen3.6-35B-A3B_bnb_4bit_t` DITOLAK API (422
+Unknown model) — diganti `Qwen/Qwen3.6-35B-A3B` dari `list_models`;
+`recommend_hyperparams` konfirmasi hyperparam identik run lama.
+(2) Upload mode default stuck "awaiting_column_selection" —
+solusi `processing_mode="raw"` + `column_mapping`.
+(3) `autoscientist.create` menolak `column_mapping` eksplisit (400)
+karena ingest mengkanonikalisasi nama kolom — solusi: omit
+`column_mapping` (server infer).
+
+Status saat EVAL ini ditulis: **running, iterasi 2.0/3.0,
+best_win_rate 0.3163** (iterasi 1). Angka final (best_win_rate,
+iterasi, artifact) akan ditambahkan saat run selesai. Kredit
+terpakai: **518/1000 (sisa 482)**.

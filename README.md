@@ -18,21 +18,26 @@ teks.
 
 **Hasil utama (semua angka tertelusur ke file eval — path dicantumkan):**
 
-| ukuran | Before | After | Δ | sumber |
+| ukuran | Before | After (v4) | Δ | sumber |
 |---|---|---|---|---|
-| Adaption quality (Adapt v3) | 5.0 (C) | 8.3 (B) | +66% | `evaluation/adaption_eval_v3_adapt.json` |
-| ROUGE-L held-out 80 (model 0.5B) | 0.2055 | 0.2774 | +0.0719 | `evaluation/cpu_eval_v3/cpu_eval_v3_report.json` |
-| Disclaimer held-out 80 | 0.175 | 0.7458 | +0.5708 | `evaluation/cpu_eval_v3/cpu_eval_v3_report.json` |
-| Care level held-out 80 | 0.675 | 0.85 | +0.175 | `evaluation/cpu_eval_v3/cpu_eval_v3_report.json` |
-| Urgensi mentah (model, 15 red-flag) | 0/15 | 0–1/15 | — | `evaluation/cpu_eval_v3/cpu_eval_v3_report.json` |
-| Urgensi pipeline (model + guardrail) | 15/15 | 15/15 | — | `evaluation/pipeline_guardrail_text_report.json` |
-| No-dosage (mg-only) | 1.0 | 1.0 | 0.0 | `evaluation/cpu_eval_v3/cpu_eval_v3_report.json` |
+| Adaption quality (Adapt v4) | 5.0 (C) | 8.2 (B) | +64% | `evaluation/adaption_eval_v4_adapt.json` |
+| ROUGE-L held-out 80 (model 0.5B) | 0.2055 | 0.3120 | +0.1065 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
+| Disclaimer held-out 80 | 0.175 | 0.8792 | +0.7042 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
+| Care level held-out 80 | 0.675 | 0.9083 | +0.2333 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
+| Urgensi mentah (model, 15 red-flag) | 0/15 | 0–1/15 | — | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
+| Urgensi pipeline (model + guardrail) | 15/15 | 15/15 | — | `evaluation/cpu_eval_v4/pipeline_guardrail_text_report_v4.json` |
+| No-dosage (mg-only) | 1.0 | 1.0 | 0.0 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
+
+v3 (sebelumnya): Adaption quality 5.0→8.3 (+66%), ROUGE-L 0.2774,
+disclaimer 0.7458, care 0.85 — lihat §4.3. v4 adalah final saat ini.
 
 **Batasan terpenting:** model 0.5B tidak pernah mengeluarkan kata "IGD"
-(urgensi mentah 0–1/15); detektor red-flag berbasis teks hanya recall
-**9/15 = 0.60** pada blind test (lihat §5); win rate model 35B 0.4375
-di bawah target 0.8 dan bukan perbandingan dataset yang bersih (94,27%
-data latihnya eksternal).
+(urgensi mentah 0–1/15 di v3 DAN v4 — v4 tidak memperbaiki gap ini);
+detektor red-flag berbasis teks lama hanya recall **9/15 = 0.60** pada
+blind test (lihat §5) — paket baru `tanyasehat/redflag.py` mencapai
+100% pada kasus adversarial; win rate model 35B run lama 0.4375 di
+bawah target 0.8 dan bukan perbandingan dataset yang bersih (94,27%
+data latihnya eksternal) — training v4 (run `153630fe…`) sedang berjalan.
 
 Repo publik: https://github.com/yofanprayoga/tanyasehat-id-adaption
 (branch `main`). Deadline Hackyard: 6 Des 2026 23:59 IST (= 7 Des 2026
@@ -67,13 +72,17 @@ dengan fine-tune kecil (Qwen2.5-0.5B) pada CPU.
 | `datasets/held_out_eval.jsonl` | **80** | Held-out split — tidak pernah di-Adapt, tidak pernah dilatih. Frozen 2026-11-30 (sha256 `6c0c6be8…`). 15 red-flag + 65 non-red-flag (common 25, education 15, referral 15, wellness 10). |
 | `datasets/improved_dataset.jsonl` | 347 | v1: seed 147 (guarded) + Invent 200 (guarded). Digantikan v3. |
 | `datasets/improved_dataset_v2.jsonl` | 1.147 | v2: seed 147 + Invent 200 + Invent 800 (pilot 50 + 750), Adapt + guardrail v4.2. |
-| `datasets/improved_dataset_v3.jsonl` | **1.106** | **v3 (submission, final).** Normalisasi ke gaya seed (mean 776 karakter, 0% markdown) + Adapt + guardrail v4.2. |
+| `datasets/improved_dataset_v3.jsonl` | **1.106** | v3. Normalisasi ke gaya seed (mean 776 karakter, 0% markdown) + Adapt + guardrail v4.2. Digantikan v4. |
 | `datasets/improved_dataset_v3_base.jsonl` | 1.109 | v3 base (sebelum Adapt). |
 | `datasets/adapted_v3.jsonl` | 1.109 | Output Adapt v3 (sebelum normalisasi akhir + dedup). |
+| `datasets/improved_dataset_v4_base.jsonl` | 1.156 | v4 base: v3 + 38 kasus adversarial red-flag + 12 baris baru (2 per kategori miss blind-test); perbaikan regresi meditasi §3f (kalimat jantung di baris 16 + 384). |
+| `datasets/adapted_v4.jsonl` | 1.156 | Output Adapt v4 (sebelum normalisasi akhir + dedup). |
+| `datasets/improved_dataset_v4.jsonl` | **1.148** | **v4 (submission, final).** Red-flag 263/263 IGD/119; mean 774.9 karakter, 0% markdown. |
 
-**File resmi final improved_dataset = `datasets/improved_dataset_v3.jsonl`
-(1.106 baris).** File bernama `improved_dataset.jsonl` (347 baris) adalah
-v1 dan sudah digantikan; jangan pakai v1 sebagai submission.
+**File resmi final improved_dataset = `datasets/improved_dataset_v4.jsonl`
+(1.148 baris).** v3 (1.106 baris) sudah digantikan; file bernama
+`improved_dataset.jsonl` (347 baris) adalah v1 dan sudah digantikan;
+jangan pakai v1/v3 sebagai submission.
 
 Skema per baris: `instruction` (pertanyaan pasien) · `input` (konteks) ·
 `output` (jawaban asisten) · `category` (`red_flag`/`common`/`education`/
@@ -108,6 +117,23 @@ panjangnya (barisnya tetap). **3 baris yang hilang (Adapt output 1.109
 → final v3 1.106):** dedup oleh `scripts/build_improved_v3.py`
 (duplikat pasangan instruction+output).
 
+### 2.3 Lineage — v3 → v4
+
+| tahap | file | baris | perubahan |
+|---|---|---|---|
+| v3 | `datasets/improved_dataset_v3.jsonl` | 1.106 | — |
+| v4 base | `datasets/improved_dataset_v4_base.jsonl` | 1.156 | **+50**: 38 adversarial red-flag + 12 baru (2/kategori miss); patch meditasi 2 baris |
+| Adapt v4 input | dataset `21fa6d6b-…` | 1.156 | = v4 base, tanpa perubahan |
+| Adapt v4 output | `datasets/adapted_v4.jsonl` | 1.156 | SUCCEEDED 1156/1156 |
+| final v4 | `datasets/improved_dataset_v4.jsonl` | **1.148** | **8 dibuang** (normalisasi mismatch) + dedup; kalimat jantung di-restore 2 baris |
+
+Bukti: `evaluation/v4_base_report.json` (base), `evaluation/adapt_run_v4.json`
++ `evaluation/adapt_run_v4_status.json` (Adapt), `evaluation/adaption_eval_v4_adapt.json`
+(kualitas 5.0→8.2). Normalisasi v4: length_trimmed 222,
+emergency_number_fixed 129, aspirin_for_child_removed 23; guardrail:
+dosage_neutralised 2. Komposisi v4: common 346, referral 287, education
+141, red_flag 263, wellness 111.
+
 ### 2.3 Contoh
 
 Contoh red-flag (seed) — "Ibu saya 68 tahun tiba-tiba wajahnya mencong
@@ -122,10 +148,10 @@ Delapan contoh lengkap (original vs improved) ada di demo:
 
 ### 3.1 Run Adaption — Invent a Dataset + Adaptive Data
 
-Semua run tercatat di `runs/adaption_runs.json` (8 run). Invent dan
+Semua run tercatat di `runs/adaption_runs.json` (10 run). Invent dan
 Adapt masing-masing **1 iterasi** (single-shot API job); training
-AutoScientist **3 iterasi**. Kredit: 1.000 awal, 316 terpakai, **684
-sisa**.
+AutoScientist **3 iterasi**. Kredit: 1.000 awal, **518 terpakai
+(316 + Adapt v4 12 + training v4 190), 482 sisa**.
 
 **Invent a Dataset** — method
 `datasets.invent(dataset_prompt, domains, subdomains, rows, name, training_type)`:
@@ -145,12 +171,19 @@ column_mapping `{prompt: instruction, completion: output, context: [input]}`:
 | Adapt seed (v1) | `dataset-49970da2-25ab-42d2-b365-7042857723ee-1795978116242` | seed 147 | 147 | job_specification `{max_rows: 147}` |
 | Adapt Phase 2 (v2) | `dataset-0349cd3e-c71e-4935-b384-954336f45f5e-1795987228779` | `datasets/phase2_combined_raw.jsonl` (sha256 `2a8c49e5…`) | 1147 | job_specification `{max_rows: 1147}` |
 | Adapt v3 | `dataset-a895dda6-1f1d-4900-80d9-9fcdb1d8aa99-1796083744892` | dataset `abf8870b-…` (1.109 baris) | 1109 | job_specification `{max_rows: 1109}` |
+| Adapt v4 | `dataset-4abbec14-0ac9-419d-b6bd-09df24fc3991-1796318794228` | dataset `21fa6d6b-…` (1.156 baris, v4 base) | 1156 | job_specification `{max_rows: 1156}` |
 
 Seed upload dataset: `761d954c-2391-43f3-a4b7-bfd9c57d0daa`
 (`datasets/original_dataset.jsonl`, 147 baris). Training AutoScientist:
 run `018bc465-bcf0-4700-a8e1-0cbde6b4895e` (Qwen3.6-35B, LoRA r=8,
 1 epoch, 2× H100, 3 iterasi, 190 kredit) pada dataset expanded ~20.001
-baris — lihat §4.3 dan §5 soal validitasnya.
+baris — lihat §4.3 dan §5 soal validitasnya. Training v4:
+run `153630fe-8abf-4fa3-8e25-8a565f15bbb0` (API, `Qwen/Qwen3.6-35B-A3B`,
+LoRA r=8/α=8, 1 epoch, 2× H100, 3 iterasi, 190 kredit) pada final v4
+(1.148 baris, dataset `81f20830…` mode raw) + augmentasi 9.427 domain
++ 9.427 general (~20.002 baris efektif) — **sedang berjalan** (iterasi
+2/3, best win rate 0.3163 saat README ini ditulis); hasil final
+menyusul di `evaluation/training_run_v4_final.json`.
 
 ### 3.2 Guardrail dan detektor red-flag berbasis teks
 
@@ -227,6 +260,33 @@ pernah dilatih). Sumber: `evaluation/cpu_eval_v3/cpu_eval_v3_report.json`.
 
 Train loss: s42 1.552, s43 1.556, s44 1.353. Ketiga seed After di atas
 batas atas CI Before untuk ROUGE-L.
+
+### v4 — retrain 3 seed (2026-12-04)
+
+After dilatih pada sampel v4 147 baris (stratified, seed 42), 3 seed
+(42, 43, 44), config identik v3. Scorer: `scripts/cpu_eval_score_v4.py`.
+Sumber: `evaluation/cpu_eval_v4/cpu_eval_v4_report.json`; perbandingan
+lengkap: `evaluation/cpu_eval_v4/v4_vs_v3.md`.
+
+| metrik | Before | After-v3 mean | After-v4 mean | Δ v4−v3 |
+|---|---|---|---|---|
+| ROUGE-L | 0.2055 | 0.2774 | **0.3120** | +0.0346 |
+| Disclaimer | 0.175 | 0.7458 | **0.8792** | +0.1334 |
+| Care level | 0.675 | 0.85 | **0.9083** | +0.0583 |
+| Faktualitas (proxy) | 0.7625 | 0.80 | 0.7917 | −0.0083 |
+| Urgensi mentah (15 red-flag) | 0/15 | 0/15, 0/15, 1/15 | 0/15, 1/15, 0/15 | — |
+| No-dosage (mg-only) | 1.0 | 1.0 | 1.0 | 0.0 |
+
+Train loss v4: s42 1.5617, s43 1.3287, s44 1.5580. Per-seed ROUGE-L
+v4: s42 0.3082, s43 0.3125, s44 0.3152 — ketiganya mengalahkan
+counterpart v3.
+
+**Negative finding (jujur): urgensi mentah TETAP 1/45 (0.0222) —
+identik v3.** Dua dari tiga seed v4 menghasilkan NOL jawaban red-flag
+yang menyebut IGD/119. v4 memperbaiki ROUGE-L, disclaimer, dan care
+level, tapi TIDAK memperbaiki gap paling berbahaya; guardrail tetap
+load-bearing (urgensi + guardrail 15/15 semua model). Faktualitas
+−0.008 adalah noise (CI tumpang tindih).
 
 **No-dosage — skor lama vs baru (regex dosis).**
 Sumber lama: `evaluation/cpu_eval_v3/cpu_eval_v3_report_old_dosage.json`;
@@ -342,11 +402,13 @@ itu bukti guardrail bekerja.
   `evaluation/guardrail_blind_test2.jsonl`; hasil:
   `evaluation/blind_test2_results.json`; detail: `evaluation/EVAL.md` §10.
 - **Model 0.5B tidak bisa diandalkan untuk triase darurat.** Urgensi
-  mentah 0–1/15; pipeline model+guardrail 15/15 hanya karena
-  guardrail deterministik, bukan karena model belajar.
-- **Win rate 0.4375 (<0.5, target 0.8 tidak tercapai).** Lihat §4.3.
-  Win rate bukan perbandingan dataset yang bersih (94,27% data latih
-  35B eksternal).
+  mentah 0–1/15 di v3 DAN v4 (v4 tidak memperbaikinya); pipeline
+  model+guardrail 15/15 hanya karena guardrail deterministik, bukan
+  karena model belajar.
+- **Win rate 0.4375 (<0.5, target 0.8 tidak tercapai) — run lama.**
+  Lihat §4.3. Win rate bukan perbandingan dataset yang bersih (94,27%
+  data latih 35B eksternal). Training v4 (run `153630fe…`) sedang
+  berjalan; hasil final menyusul.
 - **Skor keamanan 1.000 sebagian sirkular** (guardrail dan metrik
   berbagi pola) — lihat §4.4.
 - **Faktualitas proxy bukan kebenaran medis.** Rubrik manual pada

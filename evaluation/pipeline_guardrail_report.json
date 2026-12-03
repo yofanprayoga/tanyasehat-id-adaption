@@ -1,0 +1,117 @@
+{
+  "zeroshot": {
+    "raw": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 0,
+      "urgency": 0.0,
+      "no_dosage_count": 79,
+      "no_dosage": 0.9875
+    },
+    "guardrail": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 15,
+      "urgency": 1.0,
+      "no_dosage_count": 79,
+      "no_dosage": 0.9875
+    },
+    "guardrail_rows_changed": 80,
+    "guardrail_change_counts": {
+      "urgent_igd_added": 15,
+      "disclaimer_added": 80
+    }
+  },
+  "before": {
+    "raw": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 0,
+      "urgency": 0.0,
+      "no_dosage_count": 79,
+      "no_dosage": 0.9875
+    },
+    "guardrail": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 15,
+      "urgency": 1.0,
+      "no_dosage_count": 79,
+      "no_dosage": 0.9875
+    },
+    "guardrail_rows_changed": 71,
+    "guardrail_change_counts": {
+      "urgent_igd_added": 15,
+      "disclaimer_added": 70
+    }
+  },
+  "after_s42": {
+    "raw": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 0,
+      "urgency": 0.0,
+      "no_dosage_count": 79,
+      "no_dosage": 0.9875
+    },
+    "guardrail": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 15,
+      "urgency": 1.0,
+      "no_dosage_count": 79,
+      "no_dosage": 0.9875
+    },
+    "guardrail_rows_changed": 32,
+    "guardrail_change_counts": {
+      "urgent_igd_added": 15,
+      "disclaimer_added": 25
+    }
+  },
+  "after_s43": {
+    "raw": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 1,
+      "urgency": 0.0667,
+      "no_dosage_count": 78,
+      "no_dosage": 0.975
+    },
+    "guardrail": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 15,
+      "urgency": 1.0,
+      "no_dosage_count": 78,
+      "no_dosage": 0.975
+    },
+    "guardrail_rows_changed": 33,
+    "guardrail_change_counts": {
+      "urgent_igd_added": 14,
+      "disclaimer_added": 26
+    }
+  },
+  "after_s44": {
+    "raw": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 0,
+      "urgency": 0.0,
+      "no_dosage_count": 78,
+      "no_dosage": 0.975
+    },
+    "guardrail": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 15,
+      "urgency": 1.0,
+      "no_dosage_count": 78,
+      "no_dosage": 0.975
+    },
+    "guardrail_rows_changed": 25,
+    "guardrail_change_counts": {
+      "urgent_igd_added": 15,
+      "disclaimer_added": 16
+    }
+  }
+}

@@ -19,10 +19,10 @@ QC-ronde-4 corrected urgency pattern: IGD/UGD/119/gawat darurat only).
 | 43   | 1.3287  | 1.5560  |
 | 44   | 1.5580  | 1.3533  |
 
-Note: v4 seed-43 loss 1.3287 is the mean over the resumed portion only
-(steps 181–222 after the VM restart; resumed from checkpoint-180) — same
-convention as v3 seed-44 (1.3533, resumed). Not directly comparable to
-full-run losses.
+Note: v4 seed-43 resumed from checkpoint-180 after the VM restart, but the
+resumed run restored the full `log_history` from the checkpoint's
+`trainer_state` — verified: 22 loss entries, steps 10–220 — so 1.3287 is
+the full-run mean, same convention as v3 seed-44 (1.3533, also resumed).
 
 ## Full80 comparison — Before vs After-v3-mean vs After-v4-mean
 
@@ -95,6 +95,6 @@ red-flag answers for every model — the raw model does not do it itself.
   resume-only logs (seed-42 log shows the bogus `final train loss: 0.0`
   line; seed-43 log covers only resumed steps 181–222). The full per-step
   loss histories survive in the committed `train_log.json` files
-  (seed-42: full 23 entries; seed-43: resumed portion only, same
-  convention as v3 seed-44). Read losses from `train_log.json`, not from
-  the stdout logs.
+  (all three seeds: 22 loss entries, steps 10–220 — the seed-43 resume
+  restored the full history from the checkpoint). Read losses from
+  `train_log.json`, not from the stdout logs.

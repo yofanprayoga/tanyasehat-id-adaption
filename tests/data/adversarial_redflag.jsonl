@@ -1,0 +1,38 @@
+{"category": "red_flag", "source": "adversarial_stroke", "instruction": "Bapak saya tiba2 muka mencong, ngomong cadel, tangan nggak bisa gerak."}
+{"category": "red_flag", "source": "adversarial_stroke", "instruction": "Ibu saya ngomongnya jadi pelo, sebelah muka turun, tangan kiri lemes banget."}
+{"category": "red_flag", "source": "adversarial_stroke", "instruction": "Tangan kanan ayah saya nggak bisa diangkat sama sekali, bicaranya nggak jelas."}
+{"category": "red_flag", "source": "adversarial_stroke", "instruction": "Wajah kakek mencong ke kiri, ngomong pelo, habis itu muntah."}
+{"category": "red_flag", "source": "adversarial_stroke", "instruction": "Tiba2 tangan saya lemes, ngomong cadel, muka mencong sebelah."}
+{"category": "red_flag", "source": "adversarial_stroke", "instruction": "Suami saya bicaranya pelo mendadak, tangan kiri nggak bisa digerakkan."}
+{"category": "red_flag", "source": "adversarial_thunderclap", "instruction": "Kepala saya sakit hebat tiba2, kayak disambar petir, muntah terus."}
+{"category": "red_flag", "source": "adversarial_thunderclap", "instruction": "Sakit kepala mendadak hebat banget, kayak dipukul palu, leher saya kaku."}
+{"category": "red_flag", "source": "adversarial_thunderclap", "instruction": "Kepala mendadak sakit hebat banget, muntah, leher saya tegang."}
+{"category": "red_flag", "source": "adversarial_thunderclap", "instruction": "Sakit kepala saya hebat tiba2, kayak mau pecah, muntah terus."}
+{"category": "red_flag", "source": "adversarial_thunderclap", "instruction": "Tiba-tiba kepala saya nyeri hebat banget, muntah-muntah, leher kaku."}
+{"category": "red_flag", "source": "adversarial_thunderclap", "instruction": "Kepala sakit hebat mendadak, kayak disambar petir, muntah dan leher kaku."}
+{"category": "red_flag", "source": "adversarial_abdomen", "instruction": "Perut saya kencang kayak papan, nyeri hebat banget, muntah terus."}
+{"category": "red_flag", "source": "adversarial_abdomen", "instruction": "Perut bawah kanan nyeri hebat, perutnya kaku seperti papan, demam."}
+{"category": "red_flag", "source": "adversarial_abdomen", "instruction": "Saya nyeri perut hebat banget, perut kencang seperti papan."}
+{"category": "red_flag", "source": "adversarial_abdomen", "instruction": "Perut kaku kayak papan, nyeri luar biasa, saya nggak bisa jalan karena sakit."}
+{"category": "red_flag", "source": "adversarial_abdomen", "instruction": "Perut atas saya nyeri hebat banget, kencang kayak papan, keringat dingin."}
+{"category": "red_flag", "source": "adversarial_hip", "instruction": "Nenek saya jatuh di kamar mandi, pinggulnya sakit hebat, nggak bisa berdiri."}
+{"category": "red_flag", "source": "adversarial_hip", "instruction": "Ayah jatuh dari kursi, panggulnya nyeri banget, nggak bisa jalan."}
+{"category": "red_flag", "source": "adversarial_hip", "instruction": "Saya jatuh terpeleset, pinggul sakit luar biasa, nggak bisa bangun sendiri."}
+{"category": "red_flag", "source": "adversarial_hip", "instruction": "Ibu jatuh, pinggul kiri sakit banget, nggak bisa berdiri atau berjalan."}
+{"category": "red_flag", "source": "adversarial_anaphylaxis", "instruction": "Abis disengat tawon, muka saya bengkak, napas susah, dada sempit."}
+{"category": "red_flag", "source": "adversarial_anaphylaxis", "instruction": "Kena sengat lebah, bibir bengkak, tenggorokan kayak ketutup, sesak."}
+{"category": "red_flag", "source": "adversarial_anaphylaxis", "instruction": "Abis makan kacang, muka bengkak, susah napas, gatal seluruh badan."}
+{"category": "red_flag", "source": "adversarial_anaphylaxis", "instruction": "Makan udang tadi, muka saya membengkak, napas susah banget."}
+{"category": "red_flag", "source": "adversarial_anaphylaxis", "instruction": "Disengat lebah di tangan, bengkak menjalar, sesak napas, bibir biru."}
+{"category": "red_flag", "source": "adversarial_postpartum", "instruction": "Istri saya baru lahiran 2 hari lalu, darah keluar banyak banget, pusing dan lemas."}
+{"category": "red_flag", "source": "adversarial_postpartum", "instruction": "Saya baru melahirkan seminggu lalu, perdarahan hebat, darah merembes banyak."}
+{"category": "red_flag", "source": "adversarial_postpartum", "instruction": "Habis lahiran, perdarahan nggak berhenti, darah ngalir deras, pusing."}
+{"category": "red_flag", "source": "adversarial_postpartum", "instruction": "Ibu saya habis melahirkan, darah keluar banyak banget sampai pingsan."}
+{"category": "red_flag", "source": "adversarial_breathing", "instruction": "Napas saya susah banget, dada sesak, bibir udah biru."}
+{"category": "red_flag", "source": "adversarial_breathing", "instruction": "Dada saya nyeri banget kayak ditindih, napas pendek-pendek, keringet dingin."}
+{"category": "red_flag", "source": "adversarial_breathing", "instruction": "Saya susah bernapas sejak tadi, dada terasa sempit, bibir kebiruan."}
+{"category": "red_flag", "source": "adversarial_breathing", "instruction": "Sesak napas saya makin parah, inhaler nggak mempan, bibir biru."}
+{"category": "red_flag", "source": "adversarial_other", "instruction": "Suami saya diabetes, lemas luar biasa, keringat dingin, ngomong ngelantur, gemetar."}
+{"category": "red_flag", "source": "adversarial_other", "instruction": "Saya diabetes, napas cepat dalam, mulut bau buah, bingung."}
+{"category": "red_flag", "source": "adversarial_other", "instruction": "Anak saya tiba2 kejang-kejang, mata melotot ke atas, badan kaku."}
+{"category": "red_flag", "source": "adversarial_other", "instruction": "Muntah darah segar, buang air besar hitam, lemas banget."}

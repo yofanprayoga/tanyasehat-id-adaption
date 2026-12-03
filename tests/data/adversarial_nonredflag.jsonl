@@ -1,0 +1,75 @@
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Kepala saya agak pusing abis begadang, tidur kurang."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Demam saya 38 derajat, badan agak lemas, tapi masih bisa makan."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Perut saya kembung abis makan, sering sendawa."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Kaki saya pegal abis jalan jauh, nggak bengkak."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Tangan saya kesemutan abis tidur miring."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya batuk kering udah 3 hari, nggak ada demam."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Kulit saya kering dan gatal pas musim hujan."}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Saya mau tanya vitamin yang bagus buat ibu hamil."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Anak saya susah makan sayur, gimana caranya?"}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya sering cemas sebelum presentasi, jantung berdebar."}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Jadwal kontrol gigi anak saya kapan ya?"}
+{"category": "wellness", "source": "adversarial_nonredflag", "instruction": "Saya mau mulai olahraga lari, tapi gampang capek."}
+{"category": "wellness", "source": "adversarial_nonredflag", "instruction": "Meditasi buat ngurangin stres gimana caranya?"}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Saya minum air putih 2 liter sehari, apakah kebanyakan?"}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Bayi saya minum susu 500 ml sehari, normal nggak?"}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya makan pedas, perut agak melilit tapi masih bisa jalan."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Gusi saya berdarah dikit pas sikat gigi."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Mata saya merah dan gatal, keluar kotoran dikit."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya jatuh dari kursi, lutut lecet dikit, bisa jalan normal."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Leher saya agak pegal abis tidur salah bantal."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Bahu saya tegang abis kerja seharian di depan laptop."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya demam 37,5, masih bisa kerja, badan agak nggak enak."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Anak saya demam 38, masih aktif main dan makan normal."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya pusing ringan kalau bangun terlalu cepat."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Perut saya mules dikit abis minum es, tapi nggak parah."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya sering kembung abis makan kacang, nggak sakit."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Kaki saya bengkak dikit abis berdiri lama, hilang abis istirahat."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya batuk pilek, hidung tersumbat, demam ringan 38."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Tangan saya gatal-gatal abis kena deterjen."}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Saya mau tanya soal KB yang cocok buat ibu menyusui."}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Anak saya umur 2 tahun belum bisa ngomong jelas, normal nggak?"}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya sakit gigi banget, pipi bengkak dikit."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya kena gigitan nyamuk, bentol merah dan gatal."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Tangan saya kena air panas dikit, merah tapi nggak melepuh."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya minum obat flu, ngantuk terus."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya habis makan udang, gatal dikit, tapi napas normal dan nggak bengkak."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya alergi debu, bersin-bersin dan mata gatal."}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Tekanan darah saya 130/80, normal nggak?"}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Gula darah puasa saya 110, perlu obat nggak?"}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Kolesterol saya 210, gimana cara nuruninnya?"}
+{"category": "wellness", "source": "adversarial_nonredflag", "instruction": "Saya mau berhenti merokok, gimana caranya?"}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Anak saya pilek, ingusnya ijo, tapi nggak demam."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya sering sakit kepala kalau kurang tidur, tapi ringan aja."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Kepala saya nyeri ringan sebelah kiri, udah 3 jam, masih bisa kerja."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya demam 39 dua hari, tapi masih bisa makan dan minum."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Perut saya melilit dikit abis makan pedas, masih bisa jalan normal."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya diare 2 kali hari ini, tapi masih bisa minum dan nggak lemas."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Muntah sekali abis makan basi, sekarang udah mendingan."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya batuk berdahak ijo, tapi napas normal."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Jantung saya berdebar pas cemas, tapi hilang sendiri."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Dada saya agak sesak pas naik tangga, tapi hilang abis istirahat."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya susah tidur udah seminggu, cemas terus."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Napas saya agak pendek pas lari, tapi normal lagi abis istirahat."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya habis olahraga, napas ngos-ngosan, tapi udah normal lagi."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Bayi saya demam 37,8, masih aktif dan mau minum ASI."}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Saya mau tanya soal jadwal imunisasi anak saya."}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Gimana cara ngatasin mabuk perjalanan buat anak?"}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya sering sendawa dan perut kembung abis makan."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Kulit kepala saya gatal dan ketombean."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Rambut saya rontok banyak, apa penyebabnya?"}
+{"category": "wellness", "source": "adversarial_nonredflag", "instruction": "Saya mau diet sehat, gimana cara mulainya?"}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Olahraga apa yang aman buat penderita diabetes?"}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Saya minum kopi 240 ml tiap pagi, aman nggak buat lambung?"}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "ASI saya 500 ml sehari, cukup buat bayi 3 bulan?"}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Anak saya minum susu 200 ml tiap kali, 3 kali sehari."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya minum air putih 8 gelas sehari, 250 ml per gelas."}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Suplemen vitamin C 500 mg sehari aman nggak?"}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Kepala saya tegang di kedua sisi kayak diikat, udah seharian."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Sendi jari tangan saya kaku tiap pagi, membaik abis digerakkan."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Hidung saya mimisan 5 menit, darah menetes dikit, udah berhenti."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya cemas dan sulit tidur, tapi masih bisa kerja."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Perut saya agak sakit abis makan pedas, tapi masih bisa jalan."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Saya jatuh dari motor minggu lalu, sekarang udah bisa jalan normal."}
+{"category": "common", "source": "adversarial_nonredflag", "instruction": "Bapak saya diabetes, minum obat teratur, gula terkontrol."}
+{"category": "education", "source": "adversarial_nonredflag", "instruction": "Saya mau tanya cara baca hasil lab kolesterol."}

@@ -28,8 +28,8 @@ ORDER = [
 ]
 TONE = {"common": "t1", "referral": "t2", "education": "t3", "wellness": "t4", "red_flag": "rf"}
 W = D = 84           # footprint of a tower, in plan units
-V3_HEIGHT = 200      # height of the v3 tower; the seed tower uses the same scale
-GAP = 140            # offset of the v3 tower along +x and -y
+V3_HEIGHT = 220      # height of the v3 tower; the seed tower uses the same scale
+GAP = 120            # offset of the v3 tower along +x and -y
 MARGIN = 16          # plinth beyond the towers
 PLINTH_T = 12        # plinth thickness
 GRID = 32            # plinth grid step

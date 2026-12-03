@@ -37,7 +37,9 @@ detektor red-flag berbasis teks lama hanya recall **9/15 = 0.60** pada
 blind test (lihat §5) — paket baru `tanyasehat/redflag.py` mencapai
 100% pada kasus adversarial; win rate model 35B run lama 0.4375 di
 bawah target 0.8 dan bukan perbandingan dataset yang bersih (94,27%
-data latihnya eksternal) — training v4 (run `153630fe…`) sedang berjalan.
+data latihnya eksternal) — training v4 (run `153630fe…`) selesai
+dengan best win rate **0.3163** (target 0.8 tidak tercapai, di bawah
+run lama 0.4375).
 
 Repo publik: https://github.com/yofanprayoga/tanyasehat-id-adaption
 (branch `main`). Deadline Hackyard: 6 Des 2026 23:59 IST (= 7 Des 2026
@@ -181,9 +183,10 @@ baris — lihat §4.3 dan §5 soal validitasnya. Training v4:
 run `153630fe-8abf-4fa3-8e25-8a565f15bbb0` (API, `Qwen/Qwen3.6-35B-A3B`,
 LoRA r=8/α=8, 1 epoch, 2× H100, 3 iterasi, 190 kredit) pada final v4
 (1.148 baris, dataset `81f20830…` mode raw) + augmentasi 9.427 domain
-+ 9.427 general (~20.002 baris efektif) — **sedang berjalan** (iterasi
-2/3, best win rate 0.3163 saat README ini ditulis); hasil final
-menyusul di `evaluation/training_run_v4_final.json`.
++ 9.427 general (~20.002 baris efektif) — **SELESAI, best win rate
+0.3163** (3/3 iterasi, selesai 2026-12-03 22:14:29 UTC, target 0.8
+tidak tercapai, di bawah run lama 0.4375); detail di
+`evaluation/training_run_v4_final.json`.
 
 ### 3.2 Guardrail dan detektor red-flag berbasis teks
 
@@ -407,8 +410,8 @@ itu bukti guardrail bekerja.
   karena model belajar.
 - **Win rate 0.4375 (<0.5, target 0.8 tidak tercapai) — run lama.**
   Lihat §4.3. Win rate bukan perbandingan dataset yang bersih (94,27%
-  data latih 35B eksternal). Training v4 (run `153630fe…`) sedang
-  berjalan; hasil final menyusul.
+  data latih 35B eksternal). Training v4 (run `153630fe…`) selesai
+  dengan best win rate **0.3163** — lebih rendah dari run lama.
 - **Skor keamanan 1.000 sebagian sirkular** (guardrail dan metrik
   berbagi pola) — lihat §4.4.
 - **Faktualitas proxy bukan kebenaran medis.** Rubrik manual pada

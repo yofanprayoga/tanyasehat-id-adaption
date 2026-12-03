@@ -1110,7 +1110,7 @@ ROUGE-L, disclaimer, dan care level, tapi TIDAK memperbaiki gap
 paling berbahaya; guardrail tetap load-bearing. Faktualitas −0.008
 adalah noise (CI tumpang tindih).
 
-### 10.5 Training 35B v4 (AutoScientist, BERJALAN)
+### 10.5 Training 35B v4 (AutoScientist, SELESAI)
 
 Run `153630fe-8abf-4fa3-8e25-8a565f15bbb0` (API, dibuat 2026-12-03
 17:58 UTC): model `Qwen/Qwen3.6-35B-A3B`, LoRA r=8/α=8,
@@ -1130,7 +1130,12 @@ solusi `processing_mode="raw"` + `column_mapping`.
 karena ingest mengkanonikalisasi nama kolom — solusi: omit
 `column_mapping` (server infer).
 
-Status saat EVAL ini ditulis: **running, iterasi 2.0/3.0,
-best_win_rate 0.3163** (iterasi 1). Angka final (best_win_rate,
-iterasi, artifact) akan ditambahkan saat run selesai. Kredit
-terpakai: **518/1000 (sisa 482)**.
+**Hasil final: SUCCEEDED, 3/3 iterasi, best_win_rate 0.3163,
+selesai 2026-12-03 22:14:29 UTC** (sumber:
+`evaluation/training_run_v4_final.json`). Artifact:
+`evaluation/trained_model_153630fe.bin` (7.683.948 byte, sha256
+`137faa82…`). **Finding jujur: 0.3163 JAUH di bawah target 0.8 DAN
+di bawah run lama 0.4375.** Training v4 TIDAK memperbaiki win rate
+— malah turun 0.1212 dari run lama. Seperti run lama, angka ini
+bukan perbandingan dataset yang bersih (94,27% data latih 35B
+eksternal). Kredit terpakai: **518/1000 (sisa 482)**.

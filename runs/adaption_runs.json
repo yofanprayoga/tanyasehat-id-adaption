@@ -327,9 +327,12 @@
       "iterations": 3,
       "win_rate_target": 0.8,
       "record": "evaluation/training_run_v4.json, evaluation/training_recommend_v4.json",
-      "status": "running (created 2026-12-03 17:58 UTC, wait_for_completion up to 4h)",
-      "best_win_rate": null,
-      "win_rate_target_reached": null
+      "status": "succeeded (3/3 iterations, completed 2026-12-03 22:14:29 UTC)",
+      "best_win_rate": 0.3163,
+      "win_rate_target_reached": false,
+      "artifact": "evaluation/trained_model_153630fe.bin",
+      "artifact_sha256": "137faa82cdfb39cf59a32168b833d01a2ef02728189c780e155ab7c2872411d2",
+      "artifact_bytes": 7683948
     }
   ]
 }

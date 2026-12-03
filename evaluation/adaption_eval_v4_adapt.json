@@ -1,0 +1,105 @@
+{
+ "dataset_id": "4abbec14-0ac9-419d-b6bd-09df24fc3991",
+ "status": "succeeded",
+ "quality": {
+  "grade_before": "C",
+  "grade_after": "B",
+  "score_before": 5.0,
+  "score_after": 8.2,
+  "percentile_after": 25.6,
+  "improvement_percent": 64.0
+ },
+ "raw_results": {
+  "gains": {
+   "overall_percentage_gain": 59.63,
+   "message_quality_absolute_gain": -0.05,
+   "message_quality_percentage_gain": -0.7,
+   "completion_quality_absolute_gain": 6.21,
+   "completion_quality_percentage_gain": 187.6
+  },
+  "columns": {
+   "enhanced_prompt": "original_prompt",
+   "original_prompt": "original_prompt",
+   "enhanced_completion": "final_completion",
+   "original_completion": "original_completion"
+  },
+  "metrics": {
+   "timings": {
+    "data_loading": 0.69071364402771,
+    "enhanced_quality": 3.13052773475647,
+    "original_quality": 3.018497467041016
+   },
+   "timestamp": "2026-12-03T17:35:46.212541+00:00",
+   "row_counts": {
+    "input": 100
+   },
+   "eval_status": "completed",
+   "config_source": "s3://proteus-prod-datasets/output/dataset-4abbec14-0ac9-419d-b6bd-09df24fc3991-1796318794228.lance",
+   "reference_lance_path": "s3://proteus-prod-datasets/reference-datasets/numi_dataset_diagnosis.lance",
+   "quality_percentile_after": {
+    "quality_grade": "B",
+    "quality_score": 8.2,
+    "percentile_score": 25.6,
+    "message_quality_percentile": 14.1,
+    "dataset_avg_message_quality": 6.97,
+    "completion_quality_percentile": 37,
+    "dataset_avg_completion_quality": 9.52,
+    "reference_mean_message_quality": 8.36,
+    "reference_mean_completion_quality": 9.38
+   },
+   "quality_percentile_before": {
+    "quality_grade": "C",
+    "quality_score": 5.2,
+    "percentile_score": 13.8,
+    "message_quality_percentile": 26.1,
+    "dataset_avg_message_quality": 7.02,
+    "completion_quality_percentile": 1.6,
+    "dataset_avg_completion_quality": 3.31,
+    "reference_mean_message_quality": 8.36,
+    "reference_mean_completion_quality": 9.38
+   }
+  },
+  "summary": {
+   "message_quality": {
+    "after": 6.97,
+    "before": 7.02,
+    "gains_percentage": -0.7,
+    "percentile_after": 14.1,
+    "percentile_before": 26.1
+   },
+   "completion_quality": {
+    "after": 9.52,
+    "before": 3.31,
+    "gains_percentage": 187.6,
+    "percentile_after": 37,
+    "percentile_before": 1.6
+   }
+  },
+  "input_path": "s3://proteus-prod-datasets/output/dataset-4abbec14-0ac9-419d-b6bd-09df24fc3991-1796318794228.lance",
+  "eval_status": "completed",
+  "quality_after": {
+   "max_message_quality": 9,
+   "min_message_quality": 5,
+   "std_message_quality": 0.97,
+   "max_completion_quality": 10,
+   "median_message_quality": 7,
+   "min_completion_quality": 9,
+   "std_completion_quality": 0.5,
+   "average_message_quality": 6.97,
+   "median_completion_quality": 10,
+   "average_completion_quality": 9.52
+  },
+  "quality_before": {
+   "max_message_quality": 9,
+   "min_message_quality": 5,
+   "std_message_quality": 0.94,
+   "max_completion_quality": 9,
+   "median_message_quality": 7,
+   "min_completion_quality": 1,
+   "std_completion_quality": 2.03,
+   "average_message_quality": 7.02,
+   "median_completion_quality": 2,
+   "average_completion_quality": 3.31
+  }
+ }
+}

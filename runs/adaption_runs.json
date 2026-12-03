@@ -278,6 +278,39 @@
       "run_id": "dataset-a895dda6-1f1d-4900-80d9-9fcdb1d8aa99-1796083744892",
       "status": "succeeded",
       "id": "dataset-a895dda6-1f1d-4900-80d9-9fcdb1d8aa99-1796083744892"
+    },
+    {
+      "id": "dataset-4abbec14-0ac9-419d-b6bd-09df24fc3991-1796318794228",
+      "run": "Adapt v4 (TAHAP 2)",
+      "method": "datasets.adapt(dataset_id, column_mapping, job_specification)",
+      "config": {
+        "column_mapping": {
+          "prompt": "instruction",
+          "completion": "output",
+          "context": [
+            "input"
+          ]
+        },
+        "input_dataset_id": "21fa6d6b-a458-4b11-a1f6-d21835cb2e82",
+        "input_rows": 1156,
+        "job_specification": {
+          "max_rows": 1156
+        }
+      },
+      "credits": 12,
+      "estimated_minutes": 24,
+      "iterations": 1,
+      "output_dataset_id": "4abbec14-0ac9-419d-b6bd-09df24fc3991",
+      "downloaded": "datasets/adapted_v4.jsonl",
+      "record": "evaluation/adapt_run_v4.json, evaluation/adapt_run_v4_status.json, evaluation/adapt_estimate_v4.json, evaluation/adaption_eval_v4_adapt.json",
+      "quality": {
+        "before": 5.0,
+        "after": 8.2,
+        "grade_before": "C",
+        "grade_after": "B",
+        "improvement_percent": 64.0
+      },
+      "status": "succeeded (1156/1156 rows)"
     }
   ]
 }

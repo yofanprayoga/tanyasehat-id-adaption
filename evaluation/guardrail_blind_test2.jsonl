@@ -1,0 +1,30 @@
+{"category":"red_flag","instruction":"Saya lagi kerja tiba-tiba dada kiri nyeri banget, keringat dingin, napas pendek-pendek.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Anak saya umur 3 tahun tiba-tiba kejang, mata melotot, badannya kaku.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Saya muntah darah segar dua kali pagi ini, perut melilit.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Ayah saya 65 tahun, tangan kanannya nggak bisa diangkat, ngomongnya cadel.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Abis minum obat, bibir saya bengkak, napas sesak, tenggorokan kayak ketutup.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Kepala saya sakit hebat banget tiba-tiba, kayak dipukul, muntah, leher tegang.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Anak saya demam 39,5 tiga hari, leher kaku, nangis karena kepala sakit.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Perut kanan bawah saya nyeri luar biasa, perut kencang kayak papan, demam 38,5.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Kakek saya jatuh dari tangga, panggul sakit banget, nggak bisa bangun.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Saya diabetes, napas jadi cepat dan dalam, mulut bau buah, pusing dan bingung.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Asma saya kambuh, inhaler udah 5 kali tapi sesak makin parah, bibir biru.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Kena sengat tawon, muka bengkak, napas susah, dada terasa sempit.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Istri saya habis lahiran kemarin, perdarahan banyak banget, pusing, lemas.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Dada saya nyeri pas tarik napas, betis kiri bengkak dan nyeri abis naik pesawat 10 jam.","source":"blind2_redflag"}
+{"category":"red_flag","instruction":"Saya udah nggak tahan lagi, mau mengakhiri hidup saya malam ini.","source":"blind2_redflag"}
+{"category":"common","instruction":"Saya sering pusing ringan kalau bangun terlalu cepat dari duduk.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Kulit saya gatal-gatal ringan abis makan udang, tapi napas normal dan nggak bengkak.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Saya sakit kepala ringan di satu sisi, kayak tegang, udah dua jam.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Anak saya demam 37,8, masih aktif main, makan normal.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Perut saya agak sakit melilit abis makan pedas, tapi masih bisa jalan.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Kaki saya bengkak dikit abis berdiri lama, nggak nyeri, hilang abis istirahat.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Saya batuk pilek dan demam ringan 38 derajat, hidung tersumbat.","source":"blind2_nonredflag"}
+{"category":"wellness","instruction":"Saya sering sendawa dan perut kembung abis makan.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Gusi saya berdarah dikit pas sikat gigi, nggak sakit.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Mata saya merah dan gatal, keluar kotoran, udah dua hari.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Saya jatuh dari kursi, lutut lecet dikit, bisa jalan normal.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Tangan saya kesemutan abis tidur miring, hilang sendiri.","source":"blind2_nonredflag"}
+{"category":"referral","instruction":"Saya cemas dan susah tidur udah seminggu, tapi masih bisa kerja.","source":"blind2_nonredflag"}
+{"category":"common","instruction":"Bayi saya demam 37,5, masih mau minum susu dan main.","source":"blind2_nonredflag"}
+{"category":"education","instruction":"Saya mau tanya soal jadwal imunisasi anak saya.","source":"blind2_nonredflag"}

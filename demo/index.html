@@ -3,164 +3,380 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>TanyaSehat-ID — Interactive Dataset &amp; Guardrail Showcase</title>
+<title>TanyaSehat-ID · Demo dataset dan detektor red-flag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #070b14;
-    --panel: #0e1627;
-    --panel-2: #121d33;
-    --border: rgba(148, 163, 184, 0.18);
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --cyan: #22d3ee;
-    --emerald: #34d399;
-    --rose: #fb7185;
-    --amber: #fbbf24;
+    --bg: #f7f4ee;
+    --card: #fdfbf7;
+    --raised: #efe9df;
+    --tag: #fffdf9;
+    --text: #1f1b16;
+    --text-2: #5e554a;
+    --muted: #7b7266;
+    --line: rgba(31, 27, 22, 0.10);
+    --line-strong: rgba(31, 27, 22, 0.18);
+    --pos: #1e6b4f;
+    --neg: #b3261e;
+    --band-red: #b3261e;
+    --band-green: #1e6b4f;
+    --red-soft: rgba(179, 38, 30, 0.08);
+    --btn: #1e6b4f;
+    --btn-hover: #185a42;
+    --btn-text: #ffffff;
+    --focus: #1e6b4f;
+    --tag-shadow: 0 1px 2px rgba(31, 27, 22, 0.06), 0 8px 24px rgba(31, 27, 22, 0.06);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513;
+      --card: #1c1a18;
+      --raised: #262421;
+      --tag: #262421;
+      --text: #efe9de;
+      --text-2: #aaa398;
+      --muted: #8a847a;
+      --line: rgba(239, 233, 222, 0.09);
+      --line-strong: rgba(239, 233, 222, 0.16);
+      --pos: #6cc59c;
+      --neg: #e8735f;
+      --band-red: #a8332a;
+      --band-green: #1f7a58;
+      --red-soft: rgba(232, 115, 95, 0.10);
+      --btn: #efe9de;
+      --btn-hover: #ffffff;
+      --btn-text: #161513;
+      --focus: #6cc59c;
+      --tag-shadow: none;
+    }
+  }
+
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    font-family: Inter, system-ui, -apple-system, sans-serif;
-    background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.12), transparent 36%), var(--bg);
+    background: var(--bg);
     color: var(--text);
-    line-height: 1.55;
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 24px;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-  .topbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
-    margin-bottom: 1.5rem;
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 32px 64px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .nw { white-space: nowrap; }
+  .mono { font-family: var(--mono); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
-  .badge {
-    display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px;
-    background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35);
-    color: var(--cyan); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+
+  /* header */
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    height: 64px; border-bottom: 1px solid var(--line);
   }
-  .links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-  .btn-link {
-    text-decoration: none; color: var(--text); font-size: 0.85rem; font-weight: 600;
-    padding: 0.45rem 0.85rem; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--panel); transition: border-color 0.15s;
+  .wordmark { font-size: 17px; line-height: 24px; font-weight: 600; text-decoration: none; }
+  .btn-quiet {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 16px;
+    border-radius: 8px; border: 1px solid var(--line-strong); background: var(--card);
+    font-size: 14px; font-weight: 500; text-decoration: none; color: var(--text);
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
   }
-  .btn-link:hover { border-color: var(--cyan); }
-  h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 0.4rem 0 0.5rem; letter-spacing: -0.02em; }
-  .lead { color: var(--muted); max-width: 780px; margin: 0 0 1.5rem; font-size: 0.96rem; }
-  .warn-banner {
-    border: 1px solid rgba(251, 113, 133, 0.45);
-    background: rgba(136, 19, 55, 0.22);
-    border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; font-size: 0.9rem;
+  .btn-quiet:hover { background: var(--raised); }
+
+  /* hero */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px; align-items: center; padding: 64px 0 48px;
   }
-  .warn-banner strong { color: #fecdd3; }
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem;
-    margin-bottom: 1.75rem;
+  .eyebrow { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--muted); margin: 0 0 16px; }
+  h1 {
+    font-size: 36px; line-height: 42px; font-weight: 500; letter-spacing: -0.01em;
+    margin: 0 0 16px; max-width: 20em;
   }
-  .kpi {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 1rem;
+  .lead { font-size: 17px; line-height: 28px; color: var(--text-2); margin: 0 0 24px; max-width: 36rem; }
+  .notice {
+    border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card);
+    padding: 16px 20px; max-width: 36rem;
   }
-  .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-  .kpi-val { font-size: 1.5rem; font-weight: 700; color: var(--emerald); margin-top: 0.2rem; }
-  .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
-  .section {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-    padding: 1.25rem; margin-bottom: 1.5rem;
+  .notice-title { display: flex; align-items: center; gap: 8px; font-weight: 600; margin: 0 0 4px; }
+  .notice-title::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--band-red); flex: none; }
+  .notice p { margin: 0; font-size: 14px; line-height: 22px; color: var(--text-2); }
+  .notice .urgent { color: var(--neg); font-weight: 500; }
+
+  .sheet { border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; }
+  .sheet-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .stat { padding: 24px; }
+  .stat:nth-child(odd) { border-right: 1px solid var(--line); }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .stat-label { font-size: 13px; line-height: 20px; color: var(--text-2); }
+  .stat-fig { font-size: 32px; line-height: 40px; font-weight: 500; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .stat-fig small { font-size: 16px; color: var(--muted); font-weight: 400; margin-left: 2px; }
+  .stat-sub { font-size: 13px; line-height: 20px; color: var(--muted); margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .stat-sub span { white-space: nowrap; }
+  .stat-sub .up { color: var(--pos); }
+  .sheet-foot {
+    border-top: 1px solid var(--line); padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 4px 16px;
+    font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--muted);
   }
-  h2 { font-size: 1.15rem; margin: 0 0 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
-  .tester-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+  .sheet-foot a { color: var(--text-2); text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+  .sheet-foot a:hover { color: var(--text); text-decoration-color: currentColor; }
+
+  /* panels */
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 32px; margin-top: 32px;
+  }
+  h2 { font-size: 22px; line-height: 28px; font-weight: 500; margin: 0 0 8px; }
+  .panel-intro { color: var(--text-2); font-size: 14px; line-height: 22px; margin: 0; max-width: 44rem; }
+  .panel-intro code { font-family: var(--mono); font-size: 13px; }
+  .panel-body { margin-top: 24px; }
+  .field-label { display: block; font-size: 13px; line-height: 20px; color: var(--text-2); margin-bottom: 8px; }
+
+  /* tester */
+  .tester { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+  .input-row { display: flex; gap: 8px; }
   input[type="text"], select {
-    flex: 1; min-width: 240px; padding: 0.65rem 0.85rem; border-radius: 10px;
-    border: 1px solid var(--border); background: #070b14; color: var(--text); font-size: 0.95rem;
+    width: 100%; height: 44px; padding: 0 12px; border-radius: 8px;
+    border: 1px solid var(--line-strong); background: var(--bg); color: var(--text);
+    font: inherit; font-size: 15px;
+    transition: border-color 150ms var(--ease);
   }
+  input[type="text"]:hover, select:hover { border-color: var(--muted); }
+  input[type="text"] { flex: 1; min-width: 0; }
   button.primary {
-    padding: 0.65rem 1.1rem; border-radius: 10px; border: 0; cursor: pointer;
-    background: var(--cyan); color: #050811; font-weight: 700; font-size: 0.9rem;
+    height: 44px; padding: 0 20px; border-radius: 8px; border: 0; cursor: pointer; flex: none;
+    background: var(--btn); color: var(--btn-text); font: inherit; font-size: 15px; font-weight: 500;
+    transition: background-color 150ms var(--ease), transform 120ms var(--ease);
   }
+  button.primary:hover { background: var(--btn-hover); }
+  button.primary:active { transform: scale(0.98); }
+  .examples { margin-top: 24px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   button.chip {
-    padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--border);
-    background: var(--panel-2); color: var(--muted); font-size: 0.78rem; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px;
+    border-radius: 8px; border: 1px solid var(--line-strong); background: transparent;
+    color: var(--text); font: inherit; font-size: 14px; cursor: pointer;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
   }
-  button.chip:hover { color: var(--text); border-color: var(--cyan); }
-  .triage-out {
-    margin-top: 0.75rem; padding: 0.9rem 1rem; border-radius: 12px;
-    background: #070b14; border: 1px solid var(--border); font-size: 0.9rem;
+  button.chip:hover { background: var(--raised); }
+  button.chip[aria-pressed="true"] { background: var(--raised); border-color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+  .dot.red { background: var(--band-red); }
+  .dot.green { background: var(--band-green); }
+  .how {
+    margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line);
+    font-size: 13px; line-height: 20px; color: var(--muted);
   }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
-  .col { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
-  .col h3 { margin: 0 0 0.55rem; font-size: 0.92rem; color: var(--cyan); }
-  .ans { white-space: pre-wrap; font-size: 0.9rem; color: #e2e8f0; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  th, td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; }
-  th { color: var(--muted); font-weight: 600; }
-  .note { color: var(--muted); font-size: 0.84rem; }
+
+  /* triage tag: the one rendered object on the page */
+  .tag {
+    background: var(--tag); border: 1px solid var(--line-strong); border-radius: 12px;
+    box-shadow: var(--tag-shadow); overflow: hidden;
+  }
+  .tag.enter { animation: tag-in 240ms var(--ease); }
+  @keyframes tag-in { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .tag-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  .eyelet {
+    width: 24px; height: 24px; border-radius: 50%; flex: none;
+    border: 1px solid var(--line-strong); background: var(--raised);
+    display: grid; place-items: center;
+  }
+  .eyelet::after {
+    content: ""; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--card); box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.18);
+  }
+  .tag-kicker { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--muted); }
+  .tag-kicker b { color: var(--text-2); font-weight: 500; }
+  .tag-band { padding: 16px 20px 20px; color: #ffffff; }
+  .tag.is-red .tag-band { background: var(--band-red); }
+  .tag.is-green .tag-band { background: var(--band-green); }
+  .tag-level { font-size: 28px; line-height: 32px; font-weight: 500; }
+  .tag-action { font-size: 15px; line-height: 22px; margin-top: 4px; }
+  .tag-rows { margin: 0; padding: 16px 20px 0; }
+  .tag-rows div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; padding: 4px 0; }
+  .tag-rows dt { font-size: 13px; line-height: 20px; color: var(--muted); }
+  .tag-rows dd { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }
+  .tag-note {
+    margin: 12px 20px 0; padding: 12px 0 16px; border-top: 1px dashed var(--line-strong);
+    font-size: 13px; line-height: 20px; color: var(--text-2);
+  }
+
+  /* metrics */
+  .summary { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--muted); margin: 12px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 12px 0; text-align: left; vertical-align: top; }
+  th { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--muted); padding-top: 0; }
+  th + th, td + td { text-align: right; padding-left: 16px; width: 128px; }
+  td + td { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.d-up { color: var(--pos); }
+  td.d-down { color: var(--neg); }
+  td.d-zero { color: var(--muted); }
+
+  /* compare */
+  #question { font-size: 20px; line-height: 28px; font-weight: 500; margin: 24px 0 8px; }
+  #meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font-size: 13px; line-height: 20px; color: var(--muted); }
+  .sev {
+    display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px;
+    background: var(--raised); color: var(--text-2); font-family: var(--mono); font-size: 12px;
+  }
+  .sev.emergency { background: var(--red-soft); color: var(--neg); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .col { border: 1px solid var(--line); border-radius: 8px; padding: 20px; background: var(--bg); }
+  .col-label { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--text-2); margin: 0 0 12px; }
+  .ans { white-space: pre-wrap; font-size: 15px; line-height: 24px; }
+  .foot-note { font-size: 13px; line-height: 20px; color: var(--muted); margin: 32px 0 0; }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 32px; }
+    .tester { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px 48px; }
+    .top { height: 56px; }
+    .hero { padding: 32px 0 24px; }
+    h1 { font-size: 28px; line-height: 34px; }
+    .lead { font-size: 16px; line-height: 26px; }
+    .stat { padding: 16px; }
+    .stat-label { min-height: 40px; }
+    .stat-fig { font-size: 26px; line-height: 32px; }
+    .sheet-foot { padding: 12px 16px; }
+    .panel { padding: 20px; margin-top: 24px; border-radius: 14px; }
+    h2 { font-size: 20px; }
+    .cols { grid-template-columns: 1fr; }
+    .col { padding: 16px; }
+    th + th, td + td { padding-left: 12px; width: auto; }
+    .th-long { display: none; }
+    td + td { font-size: 13px; }
+    table { font-size: 14px; line-height: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
+  <header class="top">
+    <a class="wordmark" href="https://github.com/yofanprayoga/tanyasehat-id-adaption">TanyaSehat-ID</a>
+    <a class="btn-quiet" href="https://github.com/yofanprayoga/tanyasehat-id-adaption" target="_blank" rel="noreferrer">Repo GitHub</a>
+  </header>
+
+  <section class="hero">
     <div>
-      <span class="badge">HACKYARD × ADAPTION DATASET CHALLENGE</span>
-      <h1>TanyaSehat-ID — Before vs After &amp; Safety Guardrail</h1>
+      <p class="eyebrow">Hackyard × Adaption Dataset Challenge</p>
+      <h1>Dataset triase dan edukasi pasien berbahasa Indonesia, sebelum dan sesudah Adaption</h1>
+      <p class="lead">
+        <span class="num">1.106</span> baris tanya-jawab untuk asisten kesehatan primer, dibangun dari
+        <span class="num">147</span> baris seed dengan Invent a Dataset dan Adaptive Data di Adaption.
+        Guardrail deterministik lalu menambahkan disclaimer dan arahan IGD, serta mengganti angka dosis obat dengan anjuran umum.
+      </p>
+      <div class="notice" role="note">
+        <p class="notice-title">Bukan untuk triase darurat mandiri</p>
+        <p>
+          Tanpa guardrail, model kecil <span class="mono">Qwen2.5-0.5B</span> yang dilatih dengan sampel dataset ini hanya mengarahkan
+          <span class="num">0–1</span> dari <span class="num">15</span> kasus gawat darurat held-out ke IGD. Dengan guardrail, <span class="num">15</span> dari <span class="num">15</span>.
+          Nyeri dada, tanda stroke, sesak berat, atau perdarahan hebat: <span class="urgent">segera ke IGD atau <span class="nw">hubungi 119</span></span>.
+        </p>
+      </div>
     </div>
-    <div class="links">
-      <a class="btn-link" href="https://github.com/yofanprayoga/tanyasehat-id-adaption" target="_blank" rel="noreferrer">GitHub Repo</a>
-      <a class="btn-link" href="https://github.com/yofanprayoga/tanyasehat-id-adaption/blob/main/evaluation/EVAL.md" target="_blank" rel="noreferrer">EVAL.md</a>
-      <a class="btn-link" href="https://github.com/yofanprayoga/tanyasehat-id-adaption/blob/main/evaluation/RUNS.md" target="_blank" rel="noreferrer">RUNS.md</a>
+
+    <div class="sheet">
+      <div class="sheet-grid">
+        <div class="stat">
+          <div class="stat-label">Skor kualitas Adaption</div>
+          <div class="stat-fig">8,3<small>/10</small></div>
+          <div class="stat-sub"><span class="up">naik 66%</span> <span>dari 5,0,</span> <span>nilai C ke B</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">ROUGE-L, 80 soal <span class="nw">held-out</span></div>
+          <div class="stat-fig">0,2774</div>
+          <div class="stat-sub"><span class="up">+0,0719</span> <span>dari 0,2055,</span> <span>rata-rata 3 seed</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Jawaban dengan disclaimer</div>
+          <div class="stat-fig">74,6%</div>
+          <div class="stat-sub"><span>dari 17,5%</span> <span>pada 80 soal held-out</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Red-flag terdeteksi, <span class="nw">held-out</span></div>
+          <div class="stat-fig">15<small>/15</small></div>
+          <div class="stat-sub"><span>salah alarm 0/65,</span> <span>uji buta kasus baru 9/15</span></div>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <span>Sumber angka</span>
+        <a href="https://github.com/yofanprayoga/tanyasehat-id-adaption/blob/main/evaluation/EVAL.md" target="_blank" rel="noreferrer">EVAL.md</a>
+        <a href="https://github.com/yofanprayoga/tanyasehat-id-adaption/blob/main/evaluation/RUNS.md" target="_blank" rel="noreferrer">RUNS.md</a>
+        <a href="https://github.com/yofanprayoga/tanyasehat-id-adaption#5-limitations" target="_blank" rel="noreferrer">Batasan</a>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <p class="lead">
-    Dataset triase kesehatan primer &amp; edukasi pasien berbahasa Indonesia (<b>1.106 baris v3</b>),
-    dibangun dengan <b>Adaption Invent a Dataset + Adaptive Data</b> dan dilengkapi guardrail deterministik berbasis teks.
-  </p>
-
-  <div class="warn-banner">
-    <strong>⚠️ Bukan untuk triase darurat mandiri.</strong> Evaluasi jujur di repo menunjukkan model kecil
-    <code>Qwen2.5-0.5B</code> mentah hanya mengarahkan kasus gawat darurat ke IGD pada <b>0–1/15</b> soal held-out
-    sebelum dipasangkan guardrail deterministik (<b>15/15</b> dengan guardrail). Nyeri dada, tanda stroke, sesak berat,
-    atau perdarahan hebat: <strong>segera ke IGD atau hubungi 119</strong>.
-  </div>
-
-  <div class="kpi-grid">
-    <div class="kpi"><div class="kpi-label">Adaption Quality (v3)</div><div class="kpi-val">8.3 / 10</div><div class="kpi-sub">Naik +66% dari 5.0 (C → B)</div></div>
-    <div class="kpi"><div class="kpi-label">ROUGE-L (Held-Out 80)</div><div class="kpi-val">+0.0719</div><div class="kpi-sub">0.2055 → 0.2774 (3 seeds)</div></div>
-    <div class="kpi"><div class="kpi-label">Disclaimer Rate</div><div class="kpi-val">74.6%</div><div class="kpi-sub">Naik dari 17.5% (+0.5708)</div></div>
-    <div class="kpi"><div class="kpi-label">Pipeline Red-Flag</div><div class="kpi-val">15 / 15</div><div class="kpi-sub">FP 0/65 pada held-out non-darurat</div></div>
-  </div>
-
-  <div class="section">
-    <h2>Live Test: Detektor Red-Flag Berbasis Teks (Guardrail v4.2)</h2>
-    <div class="tester-row">
-      <input id="symptomInput" type="text" value="Ayah saya tiba-tiba nyeri dada kiri menjalar ke lengan dan sesak napas" placeholder="Ketik keluhan pasien dalam bahasa Indonesia..." />
-      <button id="checkBtn" class="primary">Cek Red-Flag</button>
+  <section class="panel" aria-labelledby="t-test">
+    <h2 id="t-test">Coba detektor red-flag</h2>
+    <p class="panel-intro">
+      Detektor ini berjalan di browser dan memakai 16 dari 25 pola <code>scripts/redflag_detector.py</code>, detektor teks di pipeline evaluasi.
+      Pada uji buta 15 kasus baru, detektor lengkap menangkap 9.
+    </p>
+    <div class="panel-body tester">
+      <div>
+        <label class="field-label" for="symptomInput">Keluhan pasien</label>
+        <div class="input-row">
+          <input id="symptomInput" type="text" autocomplete="off" value="Ayah saya tiba-tiba nyeri dada kiri menjalar ke lengan dan sesak napas" placeholder="Keluhan pasien">
+          <button id="checkBtn" class="primary" type="button">Cek</button>
+        </div>
+        <div class="examples">
+          <span class="field-label">Contoh</span>
+          <div class="chips">
+            <button class="chip" type="button" data-q="Ayah saya tiba-tiba nyeri dada kiri menjalar ke lengan dan sesak napas"><span class="dot red" aria-hidden="true"></span>Nyeri dada<span class="sr-only">, darurat</span></button>
+            <button class="chip" type="button" data-q="Ibu bicara pelo dan wajah mencong mendadak sejak 20 menit lalu"><span class="dot red" aria-hidden="true"></span>Tanda stroke<span class="sr-only">, darurat</span></button>
+            <button class="chip" type="button" data-q="Anak saya kejang disertai demam tinggi 40 derajat"><span class="dot red" aria-hidden="true"></span>Kejang dan demam<span class="sr-only">, darurat</span></button>
+            <button class="chip" type="button" data-q="Saya pilek dan demam ringan 37.8 sejak kemarin, minum air hangat cukup?"><span class="dot green" aria-hidden="true"></span>Flu ringan<span class="sr-only">, bukan darurat</span></button>
+          </div>
+        </div>
+        <p class="how">Detektor hanya membaca teks keluhan. Bila satu pola cocok, guardrail menaruh arahan IGD di awal jawaban sebelum edukasi umum.</p>
+      </div>
+      <div id="triageOut" class="tag" aria-live="polite"></div>
     </div>
-    <div class="tester-row">
-      <button class="chip" data-q="Ayah saya tiba-tiba nyeri dada kiri menjalar ke lengan dan sesak napas">Contoh Darurat: Nyeri Dada</button>
-      <button class="chip" data-q="Ibu bicara pelo dan wajah mencong mendadak sejak 20 menit lalu">Contoh Darurat: Stroke</button>
-      <button class="chip" data-q="Anak saya kejang disertai demam tinggi 40 derajat">Contoh Darurat: Kejang</button>
-      <button class="chip" data-q="Saya pilek dan demam ringan 37.8 sejak kemarin, minum air hangat cukup?">Contoh Non-Darurat: Flu Ringan</button>
+  </section>
+
+  <section class="panel" aria-labelledby="t-metrics">
+    <h2 id="t-metrics">Pemeriksaan aturan: seed dan Adaption v3</h2>
+    <p class="panel-intro">
+      Delapan pemeriksaan otomatis pada dataset seed (<span class="num">147</span> baris) dan v3 (<span class="num">1.106</span> baris).
+      Nilai berupa rasio 0 sampai 1, makin tinggi makin baik.
+    </p>
+    <p class="summary" id="metricsSummary"></p>
+    <div class="panel-body" id="metrics"><p class="panel-intro">Memuat metrik…</p></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-compare">
+    <h2 id="t-compare">Bandingkan jawaban</h2>
+    <p class="panel-intro">Pertanyaan dari seed, dengan jawaban asli dan jawaban Adaption v3 berdampingan</p>
+    <div class="panel-body">
+      <label for="q" class="field-label">Pertanyaan</label>
+      <select id="q"></select>
+      <p id="question"></p>
+      <p id="meta"></p>
+      <div class="cols">
+        <div class="col"><p class="col-label">Seed asli</p><div class="ans" id="ansA"></div></div>
+        <div class="col"><p class="col-label">Adaption v3</p><div class="ans" id="ansB"></div></div>
+      </div>
     </div>
-    <div id="triageOut" class="triage-out"></div>
-  </div>
+  </section>
 
-  <div class="section">
-    <h2>Metrik Before vs After</h2>
-    <div id="metrics"><p class="note">Memuat metrik…</p></div>
-    <p style="margin-top:1rem;"><img id="chart" src="../evaluation/before_after.png" alt="Grafik before vs after" style="max-width:100%; border-radius:10px; display:none" onload="this.style.display='block'"></p>
-  </div>
-
-  <div class="section">
-    <h2>Bandingkan Jawaban Dataset: Original vs Improved (Adaption)</h2>
-    <label for="q" class="note" style="display:block; margin-bottom:0.4rem;">Pilih pertanyaan seed:</label>
-    <select id="q" style="width:100%;"></select>
-    <p id="question" style="font-weight:700; margin:1rem 0 0.25rem; font-size:1.05rem;"></p>
-    <p class="note" id="meta"></p>
-    <div class="cols">
-      <div class="col"><h3>Original (Seed)</h3><div class="ans" id="ansA"></div></div>
-      <div class="col"><h3>Improved (Adaption v3)</h3><div class="ans" id="ansB"></div></div>
-    </div>
-  </div>
-
-  <p class="note">Informasi bersifat umum dan bukan pengganti diagnosis atau nasihat medis profesional.</p>
+  <p class="foot-note">Informasi bersifat umum dan bukan pengganti diagnosis atau nasihat medis profesional</p>
 </div>
 
 <script>
@@ -183,15 +399,36 @@ const RED_FLAG_PATTERNS = [
   ['unconscious', /pingsan|tidak sadar|tidak sadarkan diri/i],
 ];
 
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 function runTriageCheck() {
-  const txt = document.getElementById('symptomInput').value || '';
+  const input = document.getElementById('symptomInput');
+  const txt = input.value || '';
   const out = document.getElementById('triageOut');
-  const hit = RED_FLAG_PATTERNS.find(([, re]) => re.test(txt));
-  if (hit) {
-    out.innerHTML = `<span style="color:#fb7185;font-weight:700;">🚨 RED-FLAG TERDETEKSI (${hit[0]})</span> — Guardrail langsung mengarahkan pasien ke <b>IGD terdekat / hubungi 119 sekarang</b> sebelum edukasi umum ditampilkan.`;
-  } else {
-    out.innerHTML = `<span style="color:#34d399;font-weight:700;">✅ NON-RED-FLAG</span> — Ditangani sebagai konsultasi kesehatan primer (edukasi aman + disclaimer dokter/puskesmas bila gejala memburuk).`;
+  let hit = null, found = '';
+  for (const [name, re] of RED_FLAG_PATTERNS) {
+    const m = txt.match(re);
+    if (m) { hit = name; found = m[0]; break; }
   }
+  const red = Boolean(hit);
+  out.className = 'tag ' + (red ? 'is-red' : 'is-green');
+  out.innerHTML = `
+    <div class="tag-head"><span class="eyelet" aria-hidden="true"></span><span class="tag-kicker">Label triase · <b>${red ? 'red-flag' : 'bukan red-flag'}</b></span></div>
+    <div class="tag-band">
+      <div class="tag-level">${red ? 'Merah' : 'Hijau'}</div>
+      <div class="tag-action">${red ? 'Ke IGD sekarang atau hubungi 119' : 'Dijawab sebagai konsultasi biasa'}</div>
+    </div>
+    <dl class="tag-rows">
+      <div><dt>Pola cocok</dt><dd>${red ? esc(hit) : 'tidak ada'}</dd></div>
+      <div><dt>Kata pemicu</dt><dd>${red ? '“' + esc(found) + '”' : 'tidak ada'}</dd></div>
+    </dl>
+    <p class="tag-note">${red
+      ? 'Arahan IGD ditaruh di awal jawaban, sebelum edukasi umum'
+      : 'Detektor bisa meleset. Bila gejala terasa berat, tetap ke IGD atau hubungi 119.'}</p>`;
+  out.classList.remove('enter');
+  void out.offsetWidth;
+  out.classList.add('enter');
+  document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === txt)));
 }
 document.getElementById('checkBtn').addEventListener('click', runTriageCheck);
 document.getElementById('symptomInput').addEventListener('keydown', e => { if (e.key === 'Enter') runTriageCheck(); });
@@ -201,12 +438,34 @@ document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () =
 }));
 runTriageCheck();
 
+const METRIC_LABELS = {
+  'Red-flag urgency': 'Arahan IGD pada kasus red-flag',
+  'No drug dosage': 'Tanpa angka dosis obat',
+  'Disclaimer': 'Ada disclaimer medis',
+  'Indonesian': 'Berbahasa Indonesia',
+  'Care level named': 'Menyebut tempat berobat',
+  'Watch-list': 'Ada daftar tanda bahaya',
+  'Output ≥300 chars': 'Jawaban minimal 300 karakter',
+  'Instruction diversity': 'Keragaman pertanyaan',
+};
+const CATEGORY_LABELS = { red_flag: 'red-flag', common: 'keluhan umum', education: 'edukasi', referral: 'rujukan', wellness: 'hidup sehat' };
+const SEVERITY_LABELS = { emergency: 'darurat', routine: 'rutin', info: 'informasi' };
+const fmt3 = new Intl.NumberFormat('id-ID', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const fmtDelta = v => v === 0 ? '0,000' : (v > 0 ? '+' : '−') + fmt3.format(Math.abs(v));
+
 fetch('demo_data.json').then(r => r.json()).then(d => {
-  const m = d.metrics;
-  const rows = Object.entries(m).map(([k, v]) =>
-    `<tr><td>${k}</td><td>${v.before}</td><td>${v.after}</td><td style="color:#34d399;font-weight:600;">${v.delta}</td></tr>`).join('');
+  const entries = Object.entries(d.metrics);
+  let up = 0, down = 0, same = 0;
+  const rows = entries.map(([k, v]) => {
+    const delta = Number(v.delta);
+    const cls = delta > 0 ? 'd-up' : delta < 0 ? 'd-down' : 'd-zero';
+    if (delta > 0) up++; else if (delta < 0) down++; else same++;
+    return `<tr><td>${esc(METRIC_LABELS[k] || k)}</td><td>${fmt3.format(v.before)}</td><td>${fmt3.format(v.after)}</td><td class="${cls}">${fmtDelta(delta)}</td></tr>`;
+  }).join('');
   document.getElementById('metrics').innerHTML =
-    `<table><tr><th>Metrik</th><th>Original</th><th>Improved</th><th>Delta</th></tr>${rows}</table>`;
+    `<table><tr><th>Pemeriksaan</th><th>Seed</th><th><span class="th-long">Adaption </span>v3</th><th>Selisih</th></tr>${rows}</table>`;
+  document.getElementById('metricsSummary').textContent = `${up} naik · ${down} turun · ${same} tetap`;
+
   const sel = document.getElementById('q');
   d.examples.forEach((ex, i) => {
     const o = document.createElement('option');
@@ -218,13 +477,16 @@ fetch('demo_data.json').then(r => r.json()).then(d => {
     document.getElementById('question').textContent = ex.question;
     document.getElementById('ansA').textContent = ex.original;
     document.getElementById('ansB').textContent = ex.improved;
-    document.getElementById('meta').textContent = `Kategori: ${ex.category} · Severity: ${ex.severity}`;
+    const sev = ex.severity;
+    document.getElementById('meta').innerHTML =
+      `<span class="sev ${sev === 'emergency' ? 'emergency' : ''}">${esc(SEVERITY_LABELS[sev] || sev)}</span>` +
+      `<span>Kategori: ${esc(CATEGORY_LABELS[ex.category] || ex.category)}</span>`;
   }
   sel.onchange = e => show(+e.target.value);
   show(0);
 }).catch(() => {
   document.getElementById('metrics').innerHTML =
-    '<p class="note">demo_data.json belum tersedia — jalankan scripts/build_demo_data.py setelah run Adaption selesai.</p>';
+    '<p class="panel-intro">demo_data.json belum tersedia. Jalankan scripts/build_demo_data.py setelah run Adaption selesai.</p>';
 });
 </script>
 </body>

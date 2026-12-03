@@ -1,0 +1,52 @@
+{
+  "seed": 42,
+  "near_dup_threshold": 0.85,
+  "checks": [
+    {
+      "label": "seed-vs-held",
+      "train": 147,
+      "held": 80,
+      "exact_overlap": 0,
+      "near_dup": 1,
+      "near_pairs": [
+        [
+          "di mana saya bisa mendapatkan layanan kesehatan jiwa yang te",
+          "di mana saya bisa mendapatkan layanan fisioterapi yang terja"
+        ]
+      ]
+    },
+    {
+      "label": "v4-vs-held",
+      "train": 1148,
+      "held": 80,
+      "exact_overlap": 0,
+      "near_dup": 1,
+      "near_pairs": [
+        [
+          "di mana saya bisa mendapatkan layanan kesehatan jiwa yang te",
+          "di mana saya bisa mendapatkan layanan fisioterapi yang terja"
+        ]
+      ]
+    },
+    {
+      "label": "sample147-vs-held",
+      "train": 147,
+      "held": 80,
+      "exact_overlap": 0,
+      "near_dup": 0,
+      "near_pairs": []
+    }
+  ],
+  "sample_file": "/home/hatch/workspace/tanyasehat-adaption/datasets/cpu_eval_train_after_v4_sample147.jsonl",
+  "sample_sha256_of_hashes": "e323727c874cff949466ec468e68456c6533036360b342a66b6b55c998600191",
+  "sample_categories": {
+    "common": 52,
+    "education": 35,
+    "red_flag": 30,
+    "referral": 20,
+    "wellness": 10
+  },
+  "held_sha256": "4830175655e6dbd252d2c1fca6386fd42eaec9b8ab231b0d8382495973c63ab7",
+  "seed_sha256": "858ff81cc2a95e7f949a2afa001810a114462b9b2a92d264e6f76d095367399e",
+  "v4_sha256": "4b4034d53f48048ecb6c68bd5b6e9a400f08138cc0de2bb14e9d22e6eb9c3871"
+}

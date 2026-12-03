@@ -1,5 +1,7 @@
 # Push ke GitHub — instruksi untuk Yofan
 
+**Status 2026-12-03 18:22 WIB: SUDAH PUSH.** Repo live di https://github.com/yofanprayoga/tanyasehat-id-adaption (publik, branch main), HEAD `a2202d7` terverifikasi di GitHub. Dokumen ini disimpan sebagai arsip cara push.
+
 Repo lokal sudah siap di `~/workspace/tanyasehat-adaption/` (28 commit,
 HEAD `c4a08c3`, history bersih — gitleaks 8.30.1 0 temuan di fresh clone,
 `.env` tidak pernah ter-commit). Yang tersisa: buat repo di GitHub dan

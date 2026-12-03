@@ -54,9 +54,7 @@
       gitleaks reports now git-ignored. **Key rotation recommended**
       (owner's hands, Adaption dashboard) — do NOT use the old key for
       new runs after push.
-- [ ] **Repo pushed to GitHub** (blocked: needs the account holder's
-      GitHub auth — `gh` is not logged in on this VM, repo not yet created).
-      See `PUSH_INSTRUCTIONS.md`. Current local HEAD: `c4a08c3` (28 commits).
+- [x] **Repo pushed to GitHub** (2026-12-03 18:22 WIB): https://github.com/yofanprayoga/tanyasehat-id-adaption (public, branch main), HEAD `a2202d7` verified live on GitHub (commit hash matches local; no `.env` in remote tree; README served). See `PUSH_INSTRUCTIONS.md`.
 - [ ] **QC Claude/Jon declares the pushed repo passes.** Do NOT submit
       before this.
 

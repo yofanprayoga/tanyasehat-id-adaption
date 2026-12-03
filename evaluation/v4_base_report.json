@@ -1,0 +1,22 @@
+{
+  "source": "datasets/improved_dataset_v3.jsonl",
+  "source_rows": 1106,
+  "patched_meditation_rows": [
+    16,
+    384
+  ],
+  "patched_sentence": "Bila ada penyakit jantung atau faktor risiko, periksa ke dokter sebelum memulai program olahraga berat.",
+  "adversarial_added": 38,
+  "new_redflag_added": 12,
+  "total_rows": 1156,
+  "categories": {
+    "common": 349,
+    "wellness": 112,
+    "referral": 290,
+    "education": 142,
+    "red_flag": 263
+  },
+  "red_flag_total": 263,
+  "red_flag_with_igd_119": 263,
+  "sha256": "168c242b3aa1b24ed46fb6997712491cb99c75dc5fb376806445fe518aa3ffb4"
+}

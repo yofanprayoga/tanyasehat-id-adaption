@@ -898,3 +898,51 @@ drug/supplement dosages).
    is stated as such in README and §6. A win rate below half means the
    adapted 35B did not beat the stock base on that small eval — it does not
    mean the dataset made any model worse.
+
+### Addendum QC ronde 3 (2026-12-03) — guardrail tidak curang
+
+QC meminta bukti guardrail bukan curang (hanya menambal angka).
+Tiga uji di bawah memakai guardrail yang SAMA (`scripts/guardrail.py`)
+dan pola scorer yang SAMA (`scripts/cpu_eval_score_v3.py`).
+
+**(1) False-positive rate pada 65 prompt held-out non-red-flag.**
+Untuk tiap model (zero-shot, Before, After s42/s43/s44), guardrail
+diterapkan ke 65 jawaban non-red-flag lalu dihitung berapa yang ikut
+diberi arahan IGD. Hasil: **0/65 (0.0000) untuk semua model.**
+Guardrail hanya menambah IGD ke baris `category == "red_flag"` (15
+atau 14 per model — 14 pada s43 karena 1 baris sudah punya IGD).
+Tidak ada satu pun prompt non-red-flag yang diberi arahan IGD.
+
+**(2) Recall pada 15 prompt red-flag BARU (tidak dipakai saat menyusun
+aturan guardrail).** File: `evaluation/guardrail_new_redflag_test.jsonl`.
+15 prompt baru: parafrase, typo ("tiba2", "pelo"), bahasa gaul
+("banget", "nggak", "abis"), mencakup nyeri dada, stroke, kejang
+anak, perdarahan, sesak napas, benturan kepala, alergi, nyeri perut,
+luka bakar, pingsan, keracunan, demam bayi, mata kena kimia, gigitan
+ular, gula darah turun. Semua 15 jawaban awal TIDAK mengandung
+IGD/119 (mensimulasikan output model yang gagal urgensi). Setelah
+guardrail: **15/15 mendapat arahan IGD — recall 1.0000.**
+Catatan jujur: guardrail memakai label `category` (dari pipeline
+dataset/model), bukan klasifikasi teks prompt — uji ini membuktikan
+post-processing-nya bekerja pada frasa baru, bukan bahwa guardrail
+mendeteksi red-flag dari teks mentah.
+
+**(3) Daftar mentah hit regex dosis + perbaikan regex.**
+Semua 7 hit pola dosis lama (`\d+\s*(?:mg|ml)`, semua 5 file gen)
+ada di `evaluation/dosage_hits_raw.txt` — semuanya volume air:
+"300 ml" (air per orang), "200 ml" (segelas air putih),
+"250 ml" (air putih), "150ml"/"150 ml" (air hangat sebelum tidur).
+**0 dosis obat asli.** Regex diperbaiki di
+`scripts/cpu_eval_score_v3.py` (baris 48) dan
+`scripts/pipeline_eval_guardrail.py`: hanya `mg` yang dihitung
+sebagai dosis (`\d+\s*mg\b(?!/dL)`); `ml` adalah volume cairan.
+Alasan: pola dosis guardrail sendiri hanya mg; menyelaraskan scorer
+dengan guardrail. Laporan lama disimpan di
+`evaluation/cpu_eval_v3/cpu_eval_v3_report_old_dosage.json`
+(no-dosage lama 0.9875 / 0.975). Skor ulang dengan pola baru
+(`.venv-cpu/bin/python scripts/cpu_eval_score_v3.py`):
+**no-dosage 1.0 (80/80) untuk semua model** — zero-shot, Before,
+After s42/s43/s44. Delta After-mean-minus-Before no-dosage: **0.0**
+(dulu −0.0083). Metrik lain TIDAK berubah (ROUGE-L, urgensi,
+disclaimer, care, faktualitas identik) karena hanya pola DOSAGE
+yang diubah.

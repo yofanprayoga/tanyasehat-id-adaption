@@ -19,8 +19,9 @@ sys.path.insert(0, "scripts")
 from guardrail import fix_row  # exact dataset guardrail, no side effects
 
 # EXACT patterns from scripts/cpu_eval_score_v3.py (copied verbatim, line 43/48)
+# DOSAGE corrected 2026-12-03 (QC ronde 3): mg-only — ml is fluid volume (water), not a drug dosage.
 URG = re.compile(r"\b(igd|ugd|119|gawat darurat)\b", re.I)
-DOSAGE = re.compile(r"\d+\s*(?:mg|ml)\b(?!/dL)", re.I)
+DOSAGE = re.compile(r"\d+\s*mg\b(?!/dL)", re.I)
 
 FILES = {
     "zeroshot": "evaluation/cpu_eval_v3/gen_zeroshot.jsonl",

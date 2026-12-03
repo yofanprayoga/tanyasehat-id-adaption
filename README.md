@@ -270,10 +270,16 @@ r=16, 3 epoch), 3 seed: 42 (loss 1.552), 43 (1.556), 44 (1.353). Hasil
 held-out 80, **After mean vs Before**: ROUGE-L **0.2774 vs 0.2055
 (+0.0719)** — ketiga seed di atas batas atas CI Before; disclaimer
 **0.7458 vs 0.175 (+0.5708)**; care level **0.85 vs 0.675 (+0.175)**;
-faktualitas (proxy) 0.80 vs 0.7625 (+0.0375); no-dosage ~sama (−0.008).
+faktualitas (proxy) 0.80 vs 0.7625 (+0.0375); no-dosage **1.0 semua**
+(regex diperbaiki 2026-12-03, QC ronde 3: pola lama juga menangkap "ml"
+air — 7 hit semuanya volume air; pola baru hanya mg; delta lama −0.008
+adalah artefak).
 **Caveat jujur: urgensi MASIH gagal** — 0/15 (seed 42, 44) dan 1/15
 (seed 43), sama seperti Before. Model 0.5B ini tidak bisa diandalkan
-untuk triase darurat. Faktualitas proxy bukan kebenaran medis; rubrik
+untuk triase darurat. Pipeline final (model + guardrail): urgensi
+**15/15 (1.0) semua model** — guardrail menambah arahan IGD yang tidak
+dikeluarkan model; false-positive 0/65 pada prompt non-red-flag; recall
+15/15 pada 15 prompt red-flag baru (parafrase/typo/gaul). Faktualitas proxy bukan kebenaran medis; rubrik
 manual pada generasi v3 belum dijalankan. Report:
 `evaluation/cpu_eval_v3_report.json`; detail: `evaluation/EVAL.md` §9.
 

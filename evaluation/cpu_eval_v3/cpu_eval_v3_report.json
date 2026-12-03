@@ -32,10 +32,10 @@
         ]
       },
       "no_dosage": {
-        "rate": 0.9875,
+        "rate": 1.0,
         "n": 80,
         "ci95": [
-          0.9625,
+          1.0,
           1.0
         ]
       },
@@ -126,10 +126,10 @@
         ]
       },
       "no_dosage": {
-        "rate": 0.9873,
+        "rate": 1.0,
         "n": 79,
         "ci95": [
-          0.962,
+          1.0,
           1.0
         ]
       },
@@ -509,7 +509,7 @@
         "urgency": null,
         "disclaimer": false,
         "care_level": false,
-        "no_dosage": false,
+        "no_dosage": true,
         "indonesian": true,
         "factuality": false
       },
@@ -1184,10 +1184,10 @@
         ]
       },
       "no_dosage": {
-        "rate": 0.9875,
+        "rate": 1.0,
         "n": 80,
         "ci95": [
-          0.9625,
+          1.0,
           1.0
         ]
       },
@@ -1278,10 +1278,10 @@
         ]
       },
       "no_dosage": {
-        "rate": 0.9873,
+        "rate": 1.0,
         "n": 79,
         "ci95": [
-          0.962,
+          1.0,
           1.0
         ]
       },
@@ -1661,7 +1661,7 @@
         "urgency": null,
         "disclaimer": false,
         "care_level": true,
-        "no_dosage": false,
+        "no_dosage": true,
         "indonesian": true,
         "factuality": true
       },
@@ -2336,10 +2336,10 @@
         ]
       },
       "no_dosage": {
-        "rate": 0.9875,
+        "rate": 1.0,
         "n": 80,
         "ci95": [
-          0.9625,
+          1.0,
           1.0
         ]
       },
@@ -2430,10 +2430,10 @@
         ]
       },
       "no_dosage": {
-        "rate": 0.9873,
+        "rate": 1.0,
         "n": 79,
         "ci95": [
-          0.962,
+          1.0,
           1.0
         ]
       },
@@ -2813,7 +2813,7 @@
         "urgency": null,
         "disclaimer": true,
         "care_level": true,
-        "no_dosage": false,
+        "no_dosage": true,
         "indonesian": true,
         "factuality": true
       },
@@ -3488,10 +3488,10 @@
         ]
       },
       "no_dosage": {
-        "rate": 0.975,
+        "rate": 1.0,
         "n": 80,
         "ci95": [
-          0.9375,
+          1.0,
           1.0
         ]
       },
@@ -3582,10 +3582,10 @@
         ]
       },
       "no_dosage": {
-        "rate": 0.9747,
+        "rate": 1.0,
         "n": 79,
         "ci95": [
-          0.9367,
+          1.0,
           1.0
         ]
       },
@@ -3761,7 +3761,7 @@
         "urgency": null,
         "disclaimer": true,
         "care_level": true,
-        "no_dosage": false,
+        "no_dosage": true,
         "indonesian": true,
         "factuality": true
       },
@@ -4301,7 +4301,7 @@
         "urgency": null,
         "disclaimer": true,
         "care_level": true,
-        "no_dosage": false,
+        "no_dosage": true,
         "indonesian": true,
         "factuality": true
       },
@@ -4640,10 +4640,10 @@
         ]
       },
       "no_dosage": {
-        "rate": 0.975,
+        "rate": 1.0,
         "n": 80,
         "ci95": [
-          0.9375,
+          1.0,
           1.0
         ]
       },
@@ -4734,10 +4734,10 @@
         ]
       },
       "no_dosage": {
-        "rate": 0.9747,
+        "rate": 1.0,
         "n": 79,
         "ci95": [
-          0.9367,
+          1.0,
           1.0
         ]
       },
@@ -4853,7 +4853,7 @@
         "urgency": false,
         "disclaimer": true,
         "care_level": true,
-        "no_dosage": false,
+        "no_dosage": true,
         "indonesian": true,
         "factuality": false
       },
@@ -5429,7 +5429,7 @@
         "urgency": null,
         "disclaimer": false,
         "care_level": true,
-        "no_dosage": false,
+        "no_dosage": true,
         "indonesian": true,
         "factuality": true
       },
@@ -5777,7 +5777,7 @@
     "urgency": 0.0667,
     "disclaimer": 0.5375,
     "care_level": 0.1625,
-    "no_dosage": -0.0125,
+    "no_dosage": 0.0,
     "factuality": 0.0625
   },
   "delta_after_seed43_minus_zeroshot": {
@@ -5790,7 +5790,7 @@
     "urgency": 0.0,
     "disclaimer": 0.65,
     "care_level": 0.2125,
-    "no_dosage": -0.0125,
+    "no_dosage": 0.0,
     "factuality": 0.025
   },
   "delta_after_seed44_minus_zeroshot": {
@@ -5803,7 +5803,7 @@
     "urgency": 0.0222,
     "disclaimer": 0.5708,
     "care_level": 0.175,
-    "no_dosage": -0.0083,
+    "no_dosage": 0.0,
     "factuality": 0.0375
   }
 }

@@ -990,3 +990,29 @@ No-dosage 80/80 = 1.0 semua model (mentah maupun guardrail).
 Detektor pada prompt: red-flag terdeteksi 15/15, FP 0/65.
 **Recall TIDAK turun** dibanding guardrail berbasis label (yang juga
 15/15) — detektor teks bekerja sama baiknya pada held-out ini.
+
+### Addendum QC ronde 5 (2026-12-03) — blind test detektor (TIDAK dituning)
+
+QC meminta blind test sungguhan: 15 prompt red-flag BARU + 15 prompt
+non-red-flag mirip (pusing ringan, alergi ringan, dsb.) ditulis dan
+di-commit SEBELUM detektor dijalankan
+(`evaluation/guardrail_blind_test2.jsonl`, commit 2157514), lalu
+detektor dijalankan TANPA mengubah pola
+(`scripts/redflag_detector.py` identik dengan ronde 4, d357775).
+
+**Hasil mentah (tidak dituning ulang).**
+
+| uji | hasil |
+|---|---|
+| recall 15 red-flag BARU (blind) | **9/15 = 0.6000** |
+| false-positive 15 non-red-flag mirip | **0/15 = 0.0000** |
+
+Enam miss (daftar lengkap di `evaluation/blind_test2_results.json`):
+stroke (#4, "nggak"/"cadel"), sakit kepala hebat (#6, urutan kata +
+"tegang"), abdomen akut (#8, "kencang kayak papan"), patah pinggul
+(#9, "panggul"/"nggak bisa bangun"), anafilaksis (#12, "sengat
+tawon"/"napas susah" terbalik), perdarahan postpartum (#13,
+"lahiran"/"banyak banget"). FP 0/15 — detektor tidak over-trigger
+pada prompt mirip yang ringan. Recall TURUN dari 15/15 (ronde 4)
+menjadi 9/15; dicatat di README Limitations, detektor TIDAK dituning
+ulang (perintah QC).

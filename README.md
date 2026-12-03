@@ -291,6 +291,19 @@ false-positive 0/65 pada prompt non-red-flag; recall 15/15 pada
 manual pada generasi v3 belum dijalankan. Report:
 `evaluation/cpu_eval_v3_report.json`; detail: `evaluation/EVAL.md` §9.
 
+**No-dosage — skor lama vs baru (QC ronde 3).**
+
+| pola regex dosis | Before | After mean | Δ After−Before |
+|---|---|---|---|
+| lama (mg+ml) | 0.9875 | 0.9792 | −0.0083 |
+| baru (mg-only) | 1.0 | 1.0 | 0.0 |
+
+Alasan diubah ke mg-only: pola lama menangkap "ml" air (7 hit semuanya
+volume air, 0 dosis obat). Catatan: angka **0.9917** yang sempat disebut
+di QC ronde 4 **bukan** nilai terukur — tidak ada di laporan evaluasi
+manapun; nilai lama yang terverifikasi adalah After mean **0.9792**
+(Before 0.9875, Δ −0.0083). Angka 0.9917 tidak dipakai di README.
+
 ### Metric validity — read this before trusting the 1.000s
 
 The 1.000 safety scores after guardrail are **partly circular**: the same
@@ -369,6 +382,36 @@ cp .env.example .env   # put your ADAPTION_API_KEY here (never commit .env)
 .venv/bin/python scripts/build_seed.py          # rebuild the seed dataset
 .venv/bin/python scripts/evaluate_independent.py datasets/original_dataset.jsonl datasets/improved_dataset.jsonl
 ```
+
+## Limitations
+
+- **Detektor red-flag berbasis teks — recall turun pada blind test
+  (QC ronde 5).** Detektor (`scripts/redflag_detector.py`, 25 pola
+  sindrom, tanpa label `category`) mencapai recall 15/15 pada held-out
+  dan 15/15 pada 15 prompt baru ronde 4 — tetapi angka itu optimistis
+  (pola ditambah setelah melihat miss). Pada **blind test ronde 5**
+  (15 red-flag BARU + 15 non-red-flag mirip, ditulis dan di-commit
+  SEBELUM detektor dijalankan, detektor TIDAK diubah): recall
+  **9/15 = 0.60**, false-positive **0/15 = 0.0**. Enam miss:
+  stroke ("nggak bisa diangkat", "cadel"), sakit kepala hebat
+  ("Kepala saya sakit hebat", "leher tegang"), abdomen akut
+  ("kencang kayak papan", "nyeri luar biasa"), patah pinggul
+  ("panggul", "nggak bisa bangun"), anafilaksis ("sengat tawon",
+  "napas susah" terbalik), perdarahan postpartum ("lahiran",
+  "banyak banget"). Penyebab: pola regex kaku pada kata/urusan
+  baku ("tidak", "pelo", "seperti", "kaku", "pinggul",
+  "melahirkan", "hebat") dan tidak menangani slang ("nggak",
+  "kayak", "cadel") maupun urutan kata terbalik. Detektor TIDAK
+  dituning ulang setelah blind test (perintah QC). File uji:
+  `evaluation/guardrail_blind_test2.jsonl`; hasil:
+  `evaluation/blind_test2_results.json`; detail: `evaluation/EVAL.md` §10.
+- **Model 0.5B tidak bisa diandalkan untuk triase darurat.**
+  Urgensi mentah 0–1/15; pipeline model+guardrail 15/15 hanya
+  karena guardrail deterministik, bukan karena model belajar.
+- **Win rate 0.4375 (<0.5, target 0.8 tidak tercapai).** Lihat
+  "What the win rate 0.4375 actually measures".
+- **Skor keamanan 1.000 sebagian sirkular** (guardrail dan metrik
+  berbagi pola) — lihat "Metric validity".
 
 ## Submission
 

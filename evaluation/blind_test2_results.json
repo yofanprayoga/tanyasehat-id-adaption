@@ -1,0 +1,24 @@
+{
+  "test_set": "evaluation/guardrail_blind_test2.jsonl (committed 2157514 BEFORE detector run)",
+  "detector": "scripts/redflag_detector.py (UNCHANGED since ronde 4 commit d357775; no tuning after blind test)",
+  "date": "2026-12-03",
+  "false_positive_nonredflag": {
+    "count": 0,
+    "n": 15,
+    "rate": 0.0
+  },
+  "misses": [
+    {"n": 4, "instruction": "Ayah saya 65 tahun, tangan kanannya nggak bisa diangkat, ngomongnya cadel.", "reason": "slang 'nggak' (pola pakai 'tidak'), 'cadel' (pola pakai 'pelo')"},
+    {"n": 6, "instruction": "Kepala saya sakit hebat banget tiba-tiba, kayak dipukul, muntah, leher tegang.", "reason": "urutan kata beda ('Kepala saya sakit hebat' vs pola 'sakit kepala hebat mendadak'); 'tegang' (pola pakai 'kaku')"},
+    {"n": 8, "instruction": "Perut kanan bawah saya nyeri luar biasa, perut kencang kayak papan, demam 38,5.", "reason": "'kencang kayak papan' (pola pakai 'kaku seperti papan'); 'nyeri luar biasa' (pola pakai 'nyeri hebat')"},
+    {"n": 9, "instruction": "Kakek saya jatuh dari tangga, panggul sakit banget, nggak bisa bangun.", "reason": "'panggul' (pola pakai 'pinggul'); 'nggak bisa bangun' (pola pakai 'tidak bisa berdiri/berjalan')"},
+    {"n": 12, "instruction": "Kena sengat tawon, muka bengkak, napas susah, dada terasa sempit.", "reason": "'sengat tawon' (pola pakai 'disengat'); 'napas susah' urutan terbalik (pola pakai 'susah napas')"},
+    {"n": 13, "instruction": "Istri saya habis lahiran kemarin, perdarahan banyak banget, pusing, lemas.", "reason": "'lahiran' (pola pakai 'melahirkan'); 'banyak banget' (pola pakai 'hebat')"}
+  ],
+  "note": "Recall TURUN dari 15/15 (ronde 4, setelah tuning) menjadi 9/15 pada blind test ini. Detektor TIDAK dituning ulang (perintah QC). Hasil dicatat di README Limitations.",
+  "recall_redflag": {
+    "count": 9,
+    "n": 15,
+    "rate": 0.6
+  }
+}

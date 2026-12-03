@@ -58,6 +58,54 @@ Sources & licence: see `datasets/DATA_SOURCES.md`. Clinical content follows the
 general principles of official guidance (Kemenkes RI, WHO); no real patient data,
 no copyrighted text, no specific dosages.
 
+### Dataset lineage — v2 → v3 (ke mana 38 baris itu?)
+
+**File resmi final improved_dataset = `datasets/improved_dataset_v3.jsonl`
+(1.106 baris).** File bernama `improved_dataset.jsonl` (347 baris) adalah
+v1 dan sudah digantikan; jangan pakai v1 sebagai submission.
+
+| tahap | file | baris | perubahan |
+|---|---|---|---|
+| v2 | `datasets/improved_dataset_v2.jsonl` | 1.147 | — |
+| v3 base | `datasets/improved_dataset_v3_base.jsonl` | 1.109 | **38 dibuang** (lihat bawah) |
+| Adapt v3 input | dataset `abf8870b-…` | 1.109 | = v3 base, tanpa perubahan |
+| Adapt v3 output | `datasets/adapted_v3.jsonl` | 1.109 | SUCCEEDED 1109/1109 |
+| final v3 | `datasets/improved_dataset_v3.jsonl` | **1.106** | **3 dibuang** (dedup) |
+
+**38 baris yang hilang (v2 1.147 → v3 base 1.109):** dihapus oleh
+`scripts/build_improved_v3_base.py` karena **age/diagnosis mismatch**
+— instruksi tentang satu orang/kelompok usia (mis. ibu hamil 4 bulan,
+ibu baru menyusui, bayi 2 minggu) tetapi output tentang orang/kelompok
+yang berbeda. Baris seperti ini adalah halusinasi dan tidak bisa
+diperbaiki dengan rewrite, jadi dibuang. Bukti:
+`evaluation/v3_normalize_report.json` (total 1147, kept 1109, dropped
+38; semua 38 ber-flag `age_diagnosis_mismatch_dropped`). Pada langkah
+yang sama, 85 nomor darurat diperbaiki (109/192/118 → 119), 27 kalimat
+aspirin untuk anak dihapus (barisnya tetap), 206 baris dipotong
+panjangnya (barisnya tetap). **3 baris yang hilang (Adapt output 1.109
+→ final v3 1.106):** dedup oleh `scripts/build_improved_v3.py`
+(duplikat pasangan instruction+output).
+
+### Apakah Before vs After masih valid? (data latih 35B)
+
+Model 35B (AutoScientist, run `018bc465`) dilatih pada dataset
+expanded **~20.001 baris**: improved v2 1.147 (5,73%) + domain 9.427
++ general 9.427 = **18.854 baris eksternal (94,27%)**. Jadi:
+
+- **Evaluasi CPU (Qwen2.5-0.5B, held-out 80) — VALID dan terkontrol.**
+  Before dilatih pada seed 147 baris, After pada sampel v3 147 baris,
+  config sama, hanya datanya yang berbeda. Data eksternal TIDAK
+  terlibat di sini. Perbandingan Before vs After pada evaluasi ini
+  murni mengukur efek dataset (seed vs v3).
+- **Win rate 35B (0.4375) — BUKAN perbandingan dataset yang bersih.**
+  Win rate membandingkan 35B yang dilatih pada dataset expanded
+  (94,27% data eksternal) vs 35B base (tanpa latih). Karena 94,27%
+  data latihnya eksternal, win rate ini mengukur efek dataset
+  expanded (mayoritas eksternal), BUKAN efek improved dataset saja.
+  Win rate tidak bisa dipakai untuk mengklaim improved dataset
+  memperbaiki model 35B. Lihat "What the win rate 0.4375 actually
+  measures".
+
 ## How it was built (Adaption)
 
 | step | method | dataset id | cost |

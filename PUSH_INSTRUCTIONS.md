@@ -1,7 +1,7 @@
 # Push ke GitHub — instruksi untuk Yofan
 
-Repo lokal sudah siap di `~/workspace/tanyasehat-adaption/` (27 commit,
-HEAD `d18f89e`, history bersih — gitleaks 0 temuan di fresh clone,
+Repo lokal sudah siap di `~/workspace/tanyasehat-adaption/` (28 commit,
+HEAD `c4a08c3`, history bersih — gitleaks 8.30.1 0 temuan di fresh clone,
 `.env` tidak pernah ter-commit). Yang tersisa: buat repo di GitHub dan
 push. Ini harus dari tangan Yofan (auth GitHub).
 
@@ -32,8 +32,7 @@ password, atau login lewat `gh auth login` dulu. Jangan pernah paste token ke ch
 - Buka https://github.com/yofanprayoga/tanyasehat-id-adaption
 - Pastikan file `README.md`, `datasets/`, `evaluation/`, `demo/`, `scripts/` ada.
 - Pastikan **tidak ada** file `.env` di repo (cek tab Files — harusnya tidak ada).
-- Commit HEAD yang terlihat di GitHub harus `d18f89e` (atau lebih baru
-  kalau ada commit tambahan sesudahnya).
+- Commit HEAD yang terlihat di GitHub harus `c4a08c3`.
 
 ## 4. Setelah push
 

@@ -40,10 +40,13 @@
       (`evaluation/trained_model_018bc465.bin`).
 - [x] Secret scan clean (after the incident + purge — see below):
       `.gitignore` blocks `.env`, `*.env`, and ALL `evaluation/gitleaks_*`
-      files; `.env` never committed; gitleaks 8.28.0 on a **fresh clone**
-      (24 commits) = **0 findings** (git history) + **0 findings**
-      (worktree). `git check-ignore -v .env` → `.gitignore:2:*.env`.
-      Evidence: `evaluation/SECRET_SCAN.md`.
+      files; `.env` never committed; gitleaks 8.30.1 on a **fresh clone**
+      (28 commits) = **0 findings** (git history) + **0 findings**
+      (worktree + fresh-clone detect, re-verified 2026-12-03). `git check-ignore -v .env` → `.gitignore:2:*.env`.
+      Exact-string check of the current key across the full history diff
+      (48 MB): NOT FOUND. The one gitleaks file ever in history
+      (`evaluation/gitleaks_staged_v3.json` at d85f4af) is a 3-byte empty
+      report (0 findings). Evidence: `evaluation/SECRET_SCAN.md`.
       **Incident (2026-12-01, disclosed + fixed):** the round-2 gitleaks
       worktree report embedded the real Adaption API key and was committed
       (5 commits). The repo was never pushed, so exposure was local-only.
@@ -53,7 +56,7 @@
       new runs after push.
 - [ ] **Repo pushed to GitHub** (blocked: needs the account holder's
       GitHub auth — `gh` is not logged in on this VM, repo not yet created).
-      See `PUSH_INSTRUCTIONS.md`. Current local HEAD: `d18f89e`.
+      See `PUSH_INSTRUCTIONS.md`. Current local HEAD: `c4a08c3` (28 commits).
 - [ ] **QC Claude/Jon declares the pushed repo passes.** Do NOT submit
       before this.
 

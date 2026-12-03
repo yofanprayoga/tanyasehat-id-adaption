@@ -946,3 +946,47 @@ After s42/s43/s44. Delta After-mean-minus-Before no-dosage: **0.0**
 (dulu −0.0083). Metrik lain TIDAK berubah (ROUGE-L, urgensi,
 disclaimer, care, faktualitas identik) karena hanya pola DOSAGE
 yang diubah.
+
+### Addendum QC ronde 4 (2026-12-03) — detektor red-flag berbasis teks
+
+QC menolak guardrail berbasis label `category` ("membaca kunci
+jawaban"). Diganti detektor berbasis teks prompt
+(`scripts/redflag_detector.py`, `is_red_flag`) — kata kunci/regex
+sindrom, tanpa membaca `category`. Pipeline guardrail berbasis teks:
+`scripts/pipeline_eval_guardrail_text.py`, laporan
+`evaluation/pipeline_guardrail_text_report.json`.
+
+**Detektor (25 pola sindrom).** Kata kunci spesifik-tinggi (kejang,
+nyeri dada, muntah darah, menyakiti diri) ATAU kombinasi dua gejala
+(leher kaku + demam/sakit kepala; nyeri dada + sesak/keringat dingin;
+diabetes + lemes/keringat dingin/ngelantur). Kata tunggal ringan
+(demam, sakit kepala, pusing, bengkak, berdarah saja) TIDAK memicu —
+kata-kata itu muncul di prompt non-red-flag (flu, sakit kepala
+tegang, gusi berdarah, kaki bengkak karena berdiri lama).
+
+**Hasil ukur (angka mentah).**
+
+| uji | hasil |
+|---|---|
+| recall 15 red-flag held-out | **15/15 = 1.0000** |
+| recall 15 red-flag BARU (parafrase/typo/gaul) | **15/15 = 1.0000** |
+| false-positive 65 non-red-flag held-out | **0/65 = 0.0000** |
+
+Catatan jujur: putaran pertama detektor hanya 11/15 pada 15 prompt
+baru (lolos: jatuh+benjol+muntah = cedera kepala; makan+bengkak+sesak
+= anafilaksis makanan; "kaku kayak papan" = abdomen akut;
+diabetes+lemes+keringat dingin = hipoglikemia). Empat pola sindrom
+itu ditambahkan, lalu ukur ulang jadi 15/15. Jadi angka 15/15 pada
+prompt baru TIDAK sepenuhnya buta (pola ditambah setelah melihat
+yang lolos) — begitu juga recall held-out (pola dirancang setelah
+membaca distribusi held-out). Uji buta sungguhan pada prompt yang
+belum pernah dilihat masih diperlukan. FP 0/65 diukur pada held-out
+yang sama.
+
+**Pipeline dengan guardrail berbasis teks (held-out 80).**
+Urgensi mentah 0/15, 0/15, 0/15, 1/15, 0/15 (zero-shot, Before,
+After s42/s43/s44) → **guardrail teks 15/15 (1.0) semua model**.
+No-dosage 80/80 = 1.0 semua model (mentah maupun guardrail).
+Detektor pada prompt: red-flag terdeteksi 15/15, FP 0/65.
+**Recall TIDAK turun** dibanding guardrail berbasis label (yang juga
+15/15) — detektor teks bekerja sama baiknya pada held-out ini.

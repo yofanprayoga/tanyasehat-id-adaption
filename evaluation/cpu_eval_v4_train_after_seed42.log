@@ -1,0 +1,10 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+train rows: 147 from datasets/cpu_eval_train_after_v4_sample147.jsonl (base models/Qwen2.5-0.5B-Instruct)
+total tokens (truncated to 512): 50757; answer tokens trained on: 36661
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/290 [00:00<00:04, 67.48it/s]Loading weights:  15%|█▌        | 44/290 [00:00<00:01, 242.15it/s]Loading weights:  24%|██▍       | 69/290 [00:00<00:01, 150.97it/s]Loading weights:  30%|███       | 88/290 [00:00<00:01, 103.93it/s]Loading weights:  35%|███▌      | 102/290 [00:00<00:01, 101.37it/s]Loading weights:  41%|████      | 118/290 [00:01<00:01, 100.49it/s]Loading weights:  45%|████▍     | 130/290 [00:01<00:01, 97.25it/s] Loading weights:  50%|█████     | 146/290 [00:01<00:01, 78.06it/s]Loading weights:  56%|█████▌    | 163/290 [00:01<00:01, 92.57it/s]Loading weights:  65%|██████▌   | 189/290 [00:01<00:00, 118.91it/s]Loading weights:  70%|███████   | 203/290 [00:01<00:00, 111.58it/s]Loading weights:  74%|███████▍  | 216/290 [00:01<00:00, 111.92it/s]Loading weights:  79%|███████▉  | 229/290 [00:02<00:00, 114.84it/s]Loading weights:  83%|████████▎ | 242/290 [00:02<00:00, 113.50it/s]Loading weights:  88%|████████▊ | 254/290 [00:02<00:00, 111.66it/s]Loading weights:  92%|█████████▏| 266/290 [00:02<00:00, 106.28it/s]Loading weights: 100%|██████████| 290/290 [00:02<00:00, 115.24it/s]
+trainable params: 1,081,344 || all params: 495,114,112 || trainable%: 0.2184
+resuming from checkpoint: evaluation/cpu_eval_v4/model_after_seed42/checkpoint-222
+  0%|          | 0/222 [00:00<?, ?it/s]                                         0%|          | 0/222 [00:00<?, ?it/s]  0%|          | 0/222 [00:00<?, ?it/s]
+{'train_runtime': '0.0021', 'train_samples_per_second': '0', 'train_steps_per_second': '0', 'train_loss': '0', 'epoch': '3'}
+final train loss: 0.0
+saved adapter + train_log.json to evaluation/cpu_eval_v4/model_after_seed42

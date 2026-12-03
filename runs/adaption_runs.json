@@ -311,6 +311,25 @@
         "improvement_percent": 64.0
       },
       "status": "succeeded (1156/1156 rows)"
+    },
+    {
+      "id": "153630fe-8abf-4fa3-8e25-8a565f15bbb0",
+      "run": "AutoScientist training v4 (TAHAP 2, API)",
+      "method": "autoscientist (LoRA r=8, alpha=8, target q_proj+v_proj, 1 epoch, cosine lr 1e-4, 2x NVIDIA H100 80GB)",
+      "config": {
+        "base_model": "Qwen/Qwen3.6-35B-A3B",
+        "training_data": "final v4 dataset 81f20830-5927-408f-ab1e-04849e5947b1 (1,148 rows, raw mode) + augmentation 9,427 domain + 9,427 general (~20,002 effective)",
+        "warm_start": null,
+        "column_mapping": "inferred by server (explicit mapping rejected 400; raw ingest canonicalizes columns)"
+      },
+      "credits": 190,
+      "estimated_minutes": null,
+      "iterations": 3,
+      "win_rate_target": 0.8,
+      "record": "evaluation/training_run_v4.json, evaluation/training_recommend_v4.json",
+      "status": "running (created 2026-12-03 17:58 UTC, wait_for_completion up to 4h)",
+      "best_win_rate": null,
+      "win_rate_target_reached": null
     }
   ]
 }

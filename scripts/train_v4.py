@@ -15,14 +15,23 @@ from dotenv import load_dotenv
 load_dotenv()
 from adaption import Adaption
 
-MODEL = "togethercomputer/Qwen3.6-35B-A3B_bnb_4bit_t"
+MODEL = "Qwen/Qwen3.6-35B-A3B"  # API id (list_models). The web-app run used
+# togethercomputer/Qwen3.6-35B-A3B_bnb_4bit_t, which the API rejects (422
+# "Unknown model" / TRAINING_NOT_ELIGIBLE) — that Together 4-bit variant is
+# web-app-only. Qwen/Qwen3.6-35B-A3B is the same 35B base, LoRA-only.
 TRAIN_ESTIMATE = 190  # actual cost of run 018bc465 (same config)
 REMAINING_BEFORE = 684  # 1000 - 316 spent (runs/adaption_runs.json)
 ADAPT_V4_ACTUAL = 12  # from evaluation/adapt_run_v4.json
 
 client = Adaption(timeout=120.0)
-ds_id = open("datasets/adaption_v4_output_id.txt").read().strip()
-print("training dataset_id (Adapt v4 output):", ds_id)
+# Training input = the FINAL v4 file (improved text), uploaded as a fresh
+# dataset with processing_mode="raw" + column_mapping (trainable directly).
+# The raw Adapt output (4abbec14) is NOT used: its 'output' column is the
+# ORIGINAL pre-Adapt text, and autoscientist.create rejects its column
+# mapping (400). A default-mode ("adapt") upload (76770e60) gets stuck at
+# "awaiting_column_selection". See scripts/upload_v4_final.py.
+ds_id = open("datasets/adaption_v4_final_raw_id.txt").read().strip()
+print("training dataset_id (final v4, raw mode):", ds_id)
 
 # 1. recommend_hyperparams (derived values + cost if returned)
 rec = client.autoscientist.recommend_hyperparams(
@@ -46,13 +55,18 @@ assert total <= 250, f"GATE FAIL: total {total} > 250"
 assert remaining >= 400, f"GATE FAIL: remaining {remaining} < 400"
 print("GATE PASS")
 
-# 3. Create the run.
+# 3. Create the run. NOTE: column_mapping is OMITTED on purpose — the server
+# infers it from the dataset's canonical columns. Passing it explicitly
+# fails with 400 ("Selected columns 'instruction'/'output' are not in this
+# dataset") because the raw-mode ingest canonicalizes instruction/output to
+# internal names (original_prompt/original_completion); the explicit names
+# do not match. The dataset's own configured mapping is None, so inference
+# is the only working path (verified: recommend_hyperparams succeeds).
 run = client.autoscientist.create(
     dataset_id=ds_id,
     model=MODEL,
     training_method="instruction",
     data_format="instruction",
-    column_mapping={"prompt": "instruction", "completion": "output"},
     hyperparams={
         "training_type": "lora",
         "n_epochs": 1,

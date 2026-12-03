@@ -1,0 +1,19 @@
+{
+ "id": "153630fe-8abf-4fa3-8e25-8a565f15bbb0",
+ "dataset_id": "81f20830-5927-408f-ab1e-04849e5947b1",
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "status": "running",
+ "created_at": "2026-12-03 17:58:03.658000+00:00",
+ "completed_at": null,
+ "iterations_completed": 0.0,
+ "max_iterations": 3.0,
+ "target_win_rate": 0.8,
+ "best_win_rate": null,
+ "training_method": "instruction",
+ "best_hyperparams": null,
+ "column_mapping": null,
+ "warm_start": null,
+ "download_available": false,
+ "error": null,
+ "alignment_dpo_fraction": null
+}

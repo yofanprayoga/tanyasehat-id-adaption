@@ -132,9 +132,9 @@ sisa**.
 
 | run | id | rows | subdomains | config |
 |---|---|---|---|---|
-| Invent 200 | `d4f186fe-550f-48bd-a3d3-684cede27f4f` | 200 | 8 | domains `["medical"]`, name `tanyasehat-invent-200`, training_type `instruction_dataset` |
-| Invent pilot 50 | `d29f6ac7-53a3-4138-9575-1b92d066992d` | 50 | 15 | domains `["medical"]`, name `tanyasehat-invent-pilot-50`, training_type `instruction_dataset` |
-| Invent 750 | `7bceeb45-61a8-4b16-90fc-d53481ca082b` | 750 | 15 | domains `["medical"]`, name `tanyasehat-invent-750`, training_type `instruction_dataset` |
+| Invent 200 | `d4f186fe-550f-48bd-a3d3-684cede27f4f` | 200 | 8 | config: domains `["medical"]`, name `tanyasehat-invent-200`, training_type `instruction_dataset` |
+| Invent pilot 50 | `d29f6ac7-53a3-4138-9575-1b92d066992d` | 50 | 15 | config: domains `["medical"]`, name `tanyasehat-invent-pilot-50`, training_type `instruction_dataset` |
+| Invent 750 | `7bceeb45-61a8-4b16-90fc-d53481ca082b` | 750 | 15 | config: domains `["medical"]`, name `tanyasehat-invent-750`, training_type `instruction_dataset` |
 
 **Adaptive Data** — method
 `datasets.adapt(dataset_id, column_mapping, job_specification)`,

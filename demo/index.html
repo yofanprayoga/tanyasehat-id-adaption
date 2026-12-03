@@ -23,8 +23,10 @@
     --subject: #E0705C; --band-red: #A8332A; --band-green: #1F7A58;
     --g-top: rgba(255, 255, 255, .10); --g-left: rgba(255, 255, 255, .07); --g-right: rgba(255, 255, 255, .03);
     --g-rim: rgba(255, 255, 255, .42); --g-low: rgba(255, 255, 255, .13);
-    --rf-top: rgba(224, 112, 92, .62); --rf-left: rgba(224, 112, 92, .44); --rf-right: rgba(224, 112, 92, .26);
+    --rf-top: rgba(224, 112, 92, .86); --rf-left: rgba(224, 112, 92, .66); --rf-right: rgba(224, 112, 92, .44);
     --plan: rgba(255, 255, 255, .06); --plan-fill: rgba(255, 255, 255, .012);
+    --face-l: #AEB7C1; --face-r: #646D78; --k1: .42; --k2: .31; --k3: .22; --k4: .15;
+    --plinth: rgba(255, 255, 255, .035); --grid: rgba(255, 255, 255, .07); --shadow: rgba(0, 0, 0, .55); --sheen: rgba(255, 255, 255, .42);
     --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
     --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -41,8 +43,10 @@
       --subject: #B5432B; --band-red: #B5432B; --band-green: #0B7451;
       --g-top: rgba(255, 255, 255, .72); --g-left: rgba(255, 255, 255, .5); --g-right: rgba(20, 28, 38, .07);
       --g-rim: rgba(20, 28, 38, .3); --g-low: rgba(20, 28, 38, .12);
-      --rf-top: rgba(181, 67, 43, .6); --rf-left: rgba(181, 67, 43, .46); --rf-right: rgba(181, 67, 43, .32);
+      --rf-top: rgba(181, 67, 43, .8); --rf-left: rgba(181, 67, 43, .64); --rf-right: rgba(181, 67, 43, .46);
       --plan: rgba(20, 28, 38, .07); --plan-fill: rgba(255, 255, 255, .2);
+      --face-l: #8693A1; --face-r: #4A5663; --k1: .5; --k2: .37; --k3: .26; --k4: .16;
+      --plinth: rgba(255, 255, 255, .62); --grid: rgba(20, 28, 38, .075); --shadow: rgba(26, 36, 48, .26); --sheen: rgba(255, 255, 255, .75);
     }
   }
   :root[data-theme=light] {
@@ -55,8 +59,10 @@
     --subject: #B5432B; --band-red: #B5432B; --band-green: #0B7451;
     --g-top: rgba(255, 255, 255, .72); --g-left: rgba(255, 255, 255, .5); --g-right: rgba(20, 28, 38, .07);
     --g-rim: rgba(20, 28, 38, .3); --g-low: rgba(20, 28, 38, .12);
-    --rf-top: rgba(181, 67, 43, .6); --rf-left: rgba(181, 67, 43, .46); --rf-right: rgba(181, 67, 43, .32);
+    --rf-top: rgba(181, 67, 43, .8); --rf-left: rgba(181, 67, 43, .64); --rf-right: rgba(181, 67, 43, .46);
     --plan: rgba(20, 28, 38, .07); --plan-fill: rgba(255, 255, 255, .2);
+    --face-l: #8693A1; --face-r: #4A5663; --k1: .5; --k2: .37; --k3: .26; --k4: .16;
+    --plinth: rgba(255, 255, 255, .62); --grid: rgba(20, 28, 38, .075); --shadow: rgba(26, 36, 48, .26); --sheen: rgba(255, 255, 255, .75);
   }
 
   * { box-sizing: border-box; }
@@ -135,31 +141,52 @@
   .notice p:last-child { margin: 0; font-size: 14px; line-height: 22px; color: var(--text-2); }
   .notice .urgent { color: var(--subject); font-weight: 500; }
 
-  /* the glass table: two dataset blocks, sliced by category */
-  .scene { position: relative; margin: 4px 0 8px; }
-  .tilt { position: relative; padding-bottom: 32px; transform-style: preserve-3d; will-change: transform; }
+  /* the glass towers: one per dataset, one floor per category */
+  .t1 { --k: var(--k1); } .t2 { --k: var(--k2); } .t3 { --k: var(--k3); } .t4 { --k: var(--k4); }
+  .scene { position: relative; margin: 4px 0 8px; container-type: inline-size; }
+  .tilt { position: relative; padding-bottom: 40px; transform-style: preserve-3d; will-change: transform; }
+  .draw { position: relative; margin-right: 148px; }
   .scene svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .scene .fl { fill: var(--g-left); }
-  .scene .fr { fill: var(--g-right); }
-  .scene .ft { fill: var(--g-top); }
+  .scene .pt { fill: var(--plinth); }
+  .scene .pl { fill: var(--g-left); }
+  .scene .pr { fill: var(--g-right); }
+  .scene .mesh { fill: none; stroke: var(--grid); stroke-width: 1; }
+  .scene .shade { fill: var(--shadow); }
+  .scene .sl .fl { fill: var(--face-l); fill-opacity: var(--k); }
+  .scene .sl .fr { fill: var(--face-r); fill-opacity: var(--k); }
+  .scene .rf .fl { fill: var(--rf-left); fill-opacity: 1; }
+  .scene .rf .fr { fill: var(--rf-right); fill-opacity: 1; }
+  .scene .rf .ft { fill: var(--rf-top); }
+  .scene .sheen { fill: url(#sheen); }
+  .scene .s0 { stop-color: var(--sheen); }
+  .scene .s1 { stop-color: var(--sheen); stop-opacity: 0; }
   .scene .ln { fill: none; stroke: var(--g-rim); stroke-width: 1; stroke-linejoin: round; }
   .scene .lo { fill: none; stroke: var(--g-low); stroke-width: 1; }
   .scene .lam { fill: none; stroke: var(--lam); stroke-width: 1; }
-  .scene .rf .fl { fill: var(--rf-left); }
-  .scene .rf .fr { fill: var(--rf-right); }
-  .scene .rf .ft { fill: var(--rf-top); }
-  .scene .sl { transition: transform .2s var(--ease), opacity .2s var(--ease); }
+  .scene .sl { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .2s var(--ease), opacity .2s var(--ease); }
   .scene.pointing .sl { opacity: .3; }
   .scene.pointing .sl.hot { opacity: 1; transform: translateY(-6px); }
-  .cap { position: absolute; bottom: 0; transform: translate(-50%, 0); font: 400 14px/20px var(--mono); color: var(--text-2); white-space: nowrap; }
+  .lead { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 1; transition: opacity .2s var(--ease); }
+  .lead.rf { stroke: var(--subject); }
+  .lbl { position: absolute; left: 100%; transform: translateY(-50%); display: flex; align-items: baseline; gap: 8px; padding: 2px 8px; font-size: 14px; line-height: 20px;
+    color: var(--text-2); white-space: nowrap; cursor: default; transition: background-color .2s var(--ease), color .2s var(--ease), opacity .2s var(--ease); }
+  .lbl b { font: 500 14px/20px var(--mono); font-variant-numeric: tabular-nums; color: var(--text); }
+  .lbl.rf b { color: var(--subject); }
+  .lbl.hot { background: var(--glass-strong); color: var(--text); }
+  .scene.pointing .lbl:not(.hot), .scene.pointing .lead:not(.hot) { opacity: .35; }
+  .cap { position: absolute; top: calc(100% + 12px); transform: translateX(-50%); font: 400 14px/20px var(--mono); color: var(--text-2); white-space: nowrap; }
   .cap b { font-weight: 500; color: var(--text); }
+  @container (max-width: 499px) {
+    .draw { margin-right: 0; }
+    .lbl, .scene .leads { display: none; }
+  }
   .legend .n b { font-weight: 500; color: var(--subject); }
   .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin: 16px 0 0; padding: 0; list-style: none; }
   .legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 40px; padding: 8px 4px; border-top: 1px solid var(--line);
     font-size: 14px; line-height: 20px; color: var(--text-2); cursor: default; transition: background-color .2s var(--ease), color .2s var(--ease); }
   .legend li:hover, .legend li:focus-visible, .legend li.hot { background: var(--glass-strong); color: var(--text); }
-  .legend .sw { width: 10px; height: 10px; background: var(--g-top); box-shadow: inset 0 0 0 1px var(--g-rim); }
-  .legend .sw.rf { background: var(--subject); box-shadow: none; }
+  .legend .sw { width: 10px; height: 10px; background: color-mix(in srgb, var(--face-l) calc(var(--k, 0) * 100%), transparent); box-shadow: inset 0 0 0 1px var(--g-rim); }
+  .legend .rf .sw { background: var(--subject); box-shadow: none; }
   .legend .n { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--text); }
   .legend .n i { font-style: normal; color: var(--muted); }
   .legend li.total { color: var(--text); font-weight: 500; }
@@ -291,7 +318,7 @@
 </style>
 </head>
 <body>
-<!-- bg:start --><div class="bg" aria-hidden="true"><svg viewBox="-136.2 -178.0 532.2 397.0" preserveAspectRatio="xMidYMid meet"><path d="M129.9,-99.0 L388.0,50.0 L129.9,199.0 L-128.2,50.0Z M-86.6,50.0 L0.0,100.0 L86.6,50.0 L86.6,27.4 L0.0,-22.6 L-86.6,27.4Z M-86.6,27.4 L0.0,77.4 L86.6,27.4 M173.2,50.0 L259.8,100.0 L346.4,50.0 L346.4,-120.0 L259.8,-170.0 L173.2,-120.0Z M173.2,-120.0 L259.8,-70.0 L346.4,-120.0"/></svg></div><!-- bg:end -->
+<!-- bg:start --><div class="bg" aria-hidden="true"><svg viewBox="-108.5 -208.0 459.4 398.0" preserveAspectRatio="xMidYMid meet"><path d="M121.2,-86.0 L342.9,42.0 L121.2,170.0 L-100.5,42.0Z M-72.7,42.0 L0.0,84.0 L72.7,42.0 L72.7,15.4 L0.0,-26.6 L-72.7,15.4Z M-72.7,15.4 L0.0,57.4 L72.7,15.4 M169.7,42.0 L242.5,84.0 L315.2,42.0 L315.2,-158.0 L242.5,-200.0 L169.7,-158.0Z M169.7,-158.0 L242.5,-116.0 L315.2,-158.0"/></svg></div><!-- bg:end -->
 
 <header class="top">
   <div class="top-in">
@@ -339,7 +366,7 @@
       <div class="sh"></div><div class="ed"></div><div class="rim"></div>
       <div class="face">
         <h2 class="ptitle" id="t-scene">Lapisan dataset <small>baris per kategori</small></h2>
-        <!-- scene:start --><div class="scene"><div class="tilt"><svg viewBox="-136.2 -178.0 532.2 397.0" role="img" aria-label="Dua balok kaca. Seed 147 baris dan v3 1.106 baris, diiris per kategori: Red-flag 30 jadi 213, Hidup sehat 10 jadi 112, Edukasi 35 jadi 142, Rujukan 20 jadi 290, Keluhan umum 52 jadi 349."><g class="floor"><polygon class="fl" points="-128.2,50.0 129.9,199.0 129.9,211.0 -128.2,62.0"/><polygon class="fr" points="388.0,50.0 129.9,199.0 129.9,211.0 388.0,62.0"/><polygon class="ft" points="129.9,-99.0 388.0,50.0 129.9,199.0 -128.2,50.0"/><polyline class="lam" points="-128.2,53.0 129.9,202.0 388.0,53.0"/><polyline class="lam" points="-128.2,56.0 129.9,205.0 388.0,56.0"/><polyline class="lam" points="-128.2,59.0 129.9,208.0 388.0,59.0"/><polygon class="ln" points="129.9,-99.0 388.0,50.0 129.9,199.0 -128.2,50.0"/><polyline class="ln" points="-128.2,50.0 -128.2,62.0 129.9,211.0 388.0,62.0 388.0,50.0"/><line class="ln" x1="129.9" y1="199.0" x2="129.9" y2="211.0"/></g><g class="back seed"><polyline class="lo" points="-86.6,50.0 0.0,0.0 86.6,50.0"/><line class="lo" x1="0.0" y1="0.0" x2="0.0" y2="-22.6"/></g><g class="sl" data-cat="common"><polygon class="fl" points="-86.6,50.0 0.0,100.0 0.0,92.0 -86.6,42.0"/><polygon class="fr" points="86.6,50.0 0.0,100.0 0.0,92.0 86.6,42.0"/><polyline class="ln" points="-86.6,42.0 0.0,92.0 86.6,42.0"/><polyline class="ln" points="-86.6,42.0 -86.6,50.0"/><polyline class="ln" points="0.0,92.0 0.0,100.0"/><polyline class="ln" points="86.6,42.0 86.6,50.0"/></g><g class="sl" data-cat="referral"><polygon class="fl" points="-86.6,42.0 0.0,92.0 0.0,88.9 -86.6,38.9"/><polygon class="fr" points="86.6,42.0 0.0,92.0 0.0,88.9 86.6,38.9"/><polyline class="ln" points="-86.6,38.9 0.0,88.9 86.6,38.9"/><polyline class="ln" points="-86.6,38.9 -86.6,42.0"/><polyline class="ln" points="0.0,88.9 0.0,92.0"/><polyline class="ln" points="86.6,38.9 86.6,42.0"/></g><g class="sl" data-cat="education"><polygon class="fl" points="-86.6,38.9 0.0,88.9 0.0,83.6 -86.6,33.6"/><polygon class="fr" points="86.6,38.9 0.0,88.9 0.0,83.6 86.6,33.6"/><polyline class="ln" points="-86.6,33.6 0.0,83.6 86.6,33.6"/><polyline class="ln" points="-86.6,33.6 -86.6,38.9"/><polyline class="ln" points="0.0,83.6 0.0,88.9"/><polyline class="ln" points="86.6,33.6 86.6,38.9"/></g><g class="sl" data-cat="wellness"><polygon class="fl" points="-86.6,33.6 0.0,83.6 0.0,82.0 -86.6,32.0"/><polygon class="fr" points="86.6,33.6 0.0,83.6 0.0,82.0 86.6,32.0"/><polyline class="ln" points="-86.6,32.0 0.0,82.0 86.6,32.0"/><polyline class="ln" points="-86.6,32.0 -86.6,33.6"/><polyline class="ln" points="0.0,82.0 0.0,83.6"/><polyline class="ln" points="86.6,32.0 86.6,33.6"/></g><g class="sl rf" data-cat="red_flag"><polygon class="fl" points="-86.6,32.0 0.0,82.0 0.0,77.4 -86.6,27.4"/><polygon class="fr" points="86.6,32.0 0.0,82.0 0.0,77.4 86.6,27.4"/><polygon class="ft" points="0.0,-22.6 86.6,27.4 0.0,77.4 -86.6,27.4"/><polygon class="ln" points="0.0,-22.6 86.6,27.4 0.0,77.4 -86.6,27.4"/><polyline class="ln" points="-86.6,27.4 0.0,77.4 86.6,27.4"/><polyline class="ln" points="-86.6,27.4 -86.6,32.0"/><polyline class="ln" points="0.0,77.4 0.0,82.0"/><polyline class="ln" points="86.6,27.4 86.6,32.0"/></g><g class="back v3"><polyline class="lo" points="173.2,50.0 259.8,0.0 346.4,50.0"/><line class="lo" x1="259.8" y1="0.0" x2="259.8" y2="-170.0"/></g><g class="sl" data-cat="common"><polygon class="fl" points="173.2,50.0 259.8,100.0 259.8,46.4 173.2,-3.6"/><polygon class="fr" points="346.4,50.0 259.8,100.0 259.8,46.4 346.4,-3.6"/><polyline class="ln" points="173.2,-3.6 259.8,46.4 346.4,-3.6"/><polyline class="ln" points="173.2,-3.6 173.2,50.0"/><polyline class="ln" points="259.8,46.4 259.8,100.0"/><polyline class="ln" points="346.4,-3.6 346.4,50.0"/></g><g class="sl" data-cat="referral"><polygon class="fl" points="173.2,-3.6 259.8,46.4 259.8,1.8 173.2,-48.2"/><polygon class="fr" points="346.4,-3.6 259.8,46.4 259.8,1.8 346.4,-48.2"/><polyline class="ln" points="173.2,-48.2 259.8,1.8 346.4,-48.2"/><polyline class="ln" points="173.2,-48.2 173.2,-3.6"/><polyline class="ln" points="259.8,1.8 259.8,46.4"/><polyline class="ln" points="346.4,-48.2 346.4,-3.6"/></g><g class="sl" data-cat="education"><polygon class="fl" points="173.2,-48.2 259.8,1.8 259.8,-20.0 173.2,-70.0"/><polygon class="fr" points="346.4,-48.2 259.8,1.8 259.8,-20.0 346.4,-70.0"/><polyline class="ln" points="173.2,-70.0 259.8,-20.0 346.4,-70.0"/><polyline class="ln" points="173.2,-70.0 173.2,-48.2"/><polyline class="ln" points="259.8,-20.0 259.8,1.8"/><polyline class="ln" points="346.4,-70.0 346.4,-48.2"/></g><g class="sl" data-cat="wellness"><polygon class="fl" points="173.2,-70.0 259.8,-20.0 259.8,-37.3 173.2,-87.3"/><polygon class="fr" points="346.4,-70.0 259.8,-20.0 259.8,-37.3 346.4,-87.3"/><polyline class="ln" points="173.2,-87.3 259.8,-37.3 346.4,-87.3"/><polyline class="ln" points="173.2,-87.3 173.2,-70.0"/><polyline class="ln" points="259.8,-37.3 259.8,-20.0"/><polyline class="ln" points="346.4,-87.3 346.4,-70.0"/></g><g class="sl rf" data-cat="red_flag"><polygon class="fl" points="173.2,-87.3 259.8,-37.3 259.8,-70.0 173.2,-120.0"/><polygon class="fr" points="346.4,-87.3 259.8,-37.3 259.8,-70.0 346.4,-120.0"/><polygon class="ft" points="259.8,-170.0 346.4,-120.0 259.8,-70.0 173.2,-120.0"/><polygon class="ln" points="259.8,-170.0 346.4,-120.0 259.8,-70.0 173.2,-120.0"/><polyline class="ln" points="173.2,-120.0 259.8,-70.0 346.4,-120.0"/><polyline class="ln" points="173.2,-120.0 173.2,-87.3"/><polyline class="ln" points="259.8,-70.0 259.8,-37.3"/><polyline class="ln" points="346.4,-120.0 346.4,-87.3"/></g></svg><span class="cap" style="left:25.59%">Seed · <b data-count="147">147</b> baris</span><span class="cap" style="left:74.41%">v3 · <b data-count="1106">1.106</b> baris</span></div></div><ul class="legend"><li data-cat="red_flag" tabindex="0"><span class="sw rf"></span><span>Red-flag</span><span class="n">30 <i>→</i> <b>213</b></span></li><li data-cat="wellness" tabindex="0"><span class="sw"></span><span>Hidup sehat</span><span class="n">10 <i>→</i> 112</span></li><li data-cat="education" tabindex="0"><span class="sw"></span><span>Edukasi</span><span class="n">35 <i>→</i> 142</span></li><li data-cat="referral" tabindex="0"><span class="sw"></span><span>Rujukan</span><span class="n">20 <i>→</i> 290</span></li><li data-cat="common" tabindex="0"><span class="sw"></span><span>Keluhan umum</span><span class="n">52 <i>→</i> 349</span></li><li class="total"><span></span><span>Total</span><span class="n">147 <i>→</i> 1.106</span></li></ul><!-- scene:end -->
+        <!-- scene:start --><div class="scene"><div class="tilt"><div class="draw"><svg viewBox="-108.5 -208.0 459.4 398.0" role="img" aria-label="Dua menara kaca. Seed 147 baris dan v3 1.106 baris, satu lantai per kategori: Red-flag 30 jadi 213, Hidup sehat 10 jadi 112, Edukasi 35 jadi 142, Rujukan 20 jadi 290, Keluhan umum 52 jadi 349."><defs><filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop class="s0" offset="0"/><stop class="s1" offset=".55"/></linearGradient></defs><g class="floor"><polygon class="pl" points="-100.5,42.0 121.2,170.0 121.2,182.0 -100.5,54.0"/><polygon class="pr" points="342.9,42.0 121.2,170.0 121.2,182.0 342.9,54.0"/><polygon class="pt" points="121.2,-86.0 342.9,42.0 121.2,170.0 -100.5,42.0"/><path class="mesh" d="M149.0,-70.0L-72.7,58.0M176.7,-54.0L-45.0,74.0M204.4,-38.0L-17.3,90.0M232.1,-22.0L10.4,106.0M259.8,-6.0L38.1,122.0M287.5,10.0L65.8,138.0M315.2,26.0L93.5,154.0M93.5,-70.0L315.2,58.0M65.8,-54.0L287.5,74.0M38.1,-38.0L259.8,90.0M10.4,-22.0L232.1,106.0M-17.3,-6.0L204.4,122.0M-45.0,10.0L176.7,138.0M-72.7,26.0L149.0,154.0"/><polyline class="lam" points="-100.5,45.0 121.2,173.0 342.9,45.0"/><polyline class="lam" points="-100.5,48.0 121.2,176.0 342.9,48.0"/><polyline class="lam" points="-100.5,51.0 121.2,179.0 342.9,51.0"/><polygon class="ln" points="121.2,-86.0 342.9,42.0 121.2,170.0 -100.5,42.0"/><polyline class="ln" points="-100.5,42.0 -100.5,54.0 121.2,182.0 342.9,54.0 342.9,42.0"/><polyline class="ln" points="121.2,170.0 121.2,182.0"/></g><g class="shade" filter="url(#soft)"><polygon points="5.2,-8.0 86.6,39.0 5.2,86.0 -76.2,39.0"/><polygon points="247.7,-8.0 329.1,39.0 247.7,86.0 166.3,39.0"/></g><g class="tower seed"><g class="back"><polyline class="lo" points="-72.7,42.0 0.0,0.0 72.7,42.0"/><polyline class="lo" points="0.0,0.0 0.0,-26.6"/></g><g class="sl t1" data-cat="common"><polygon class="fl" points="-72.7,42.0 0.0,84.0 0.0,74.6 -72.7,32.6"/><polygon class="fr" points="72.7,42.0 0.0,84.0 0.0,74.6 72.7,32.6"/><polyline class="ln" points="-72.7,32.6 0.0,74.6 72.7,32.6"/><polyline class="ln" points="-72.7,42.0 -72.7,32.6"/><polyline class="ln" points="0.0,84.0 0.0,74.6"/><polyline class="ln" points="72.7,42.0 72.7,32.6"/></g><g class="sl t2" data-cat="referral"><polygon class="fl" points="-72.7,32.6 0.0,74.6 0.0,71.0 -72.7,29.0"/><polygon class="fr" points="72.7,32.6 0.0,74.6 0.0,71.0 72.7,29.0"/><polyline class="ln" points="-72.7,29.0 0.0,71.0 72.7,29.0"/><polyline class="ln" points="-72.7,32.6 -72.7,29.0"/><polyline class="ln" points="0.0,74.6 0.0,71.0"/><polyline class="ln" points="72.7,32.6 72.7,29.0"/></g><g class="sl t3" data-cat="education"><polygon class="fl" points="-72.7,29.0 0.0,71.0 0.0,64.7 -72.7,22.7"/><polygon class="fr" points="72.7,29.0 0.0,71.0 0.0,64.7 72.7,22.7"/><polyline class="ln" points="-72.7,22.7 0.0,64.7 72.7,22.7"/><polyline class="ln" points="-72.7,29.0 -72.7,22.7"/><polyline class="ln" points="0.0,71.0 0.0,64.7"/><polyline class="ln" points="72.7,29.0 72.7,22.7"/></g><g class="sl t4" data-cat="wellness"><polygon class="fl" points="-72.7,22.7 0.0,64.7 0.0,62.8 -72.7,20.8"/><polygon class="fr" points="72.7,22.7 0.0,64.7 0.0,62.8 72.7,20.8"/><polyline class="ln" points="-72.7,20.8 0.0,62.8 72.7,20.8"/><polyline class="ln" points="-72.7,22.7 -72.7,20.8"/><polyline class="ln" points="0.0,64.7 0.0,62.8"/><polyline class="ln" points="72.7,22.7 72.7,20.8"/></g><g class="sl rf" data-cat="red_flag"><polygon class="fl" points="-72.7,20.8 0.0,62.8 0.0,57.4 -72.7,15.4"/><polygon class="fr" points="72.7,20.8 0.0,62.8 0.0,57.4 72.7,15.4"/><polygon class="ft" points="0.0,-26.6 72.7,15.4 0.0,57.4 -72.7,15.4"/><polygon class="sheen" points="0.0,-26.6 72.7,15.4 0.0,57.4 -72.7,15.4"/><polygon class="ln" points="0.0,-26.6 72.7,15.4 0.0,57.4 -72.7,15.4"/><polyline class="ln" points="-72.7,15.4 0.0,57.4 72.7,15.4"/><polyline class="ln" points="-72.7,20.8 -72.7,15.4"/><polyline class="ln" points="0.0,62.8 0.0,57.4"/><polyline class="ln" points="72.7,20.8 72.7,15.4"/></g></g><g class="tower v3"><g class="back"><polyline class="lo" points="169.7,42.0 242.5,0.0 315.2,42.0"/><polyline class="lo" points="242.5,0.0 242.5,-200.0"/></g><g class="sl t1" data-cat="common"><polygon class="fl" points="169.7,42.0 242.5,84.0 242.5,20.9 169.7,-21.1"/><polygon class="fr" points="315.2,42.0 242.5,84.0 242.5,20.9 315.2,-21.1"/><polyline class="ln" points="169.7,-21.1 242.5,20.9 315.2,-21.1"/><polyline class="ln" points="169.7,42.0 169.7,-21.1"/><polyline class="ln" points="242.5,84.0 242.5,20.9"/><polyline class="ln" points="315.2,42.0 315.2,-21.1"/></g><g class="sl t2" data-cat="referral"><polygon class="fl" points="169.7,-21.1 242.5,20.9 242.5,-31.6 169.7,-73.6"/><polygon class="fr" points="315.2,-21.1 242.5,20.9 242.5,-31.6 315.2,-73.6"/><polyline class="ln" points="169.7,-73.6 242.5,-31.6 315.2,-73.6"/><polyline class="ln" points="169.7,-21.1 169.7,-73.6"/><polyline class="ln" points="242.5,20.9 242.5,-31.6"/><polyline class="ln" points="315.2,-21.1 315.2,-73.6"/></g><g class="sl t3" data-cat="education"><polygon class="fl" points="169.7,-73.6 242.5,-31.6 242.5,-57.2 169.7,-99.2"/><polygon class="fr" points="315.2,-73.6 242.5,-31.6 242.5,-57.2 315.2,-99.2"/><polyline class="ln" points="169.7,-99.2 242.5,-57.2 315.2,-99.2"/><polyline class="ln" points="169.7,-73.6 169.7,-99.2"/><polyline class="ln" points="242.5,-31.6 242.5,-57.2"/><polyline class="ln" points="315.2,-73.6 315.2,-99.2"/></g><g class="sl t4" data-cat="wellness"><polygon class="fl" points="169.7,-99.2 242.5,-57.2 242.5,-77.5 169.7,-119.5"/><polygon class="fr" points="315.2,-99.2 242.5,-57.2 242.5,-77.5 315.2,-119.5"/><polyline class="ln" points="169.7,-119.5 242.5,-77.5 315.2,-119.5"/><polyline class="ln" points="169.7,-99.2 169.7,-119.5"/><polyline class="ln" points="242.5,-57.2 242.5,-77.5"/><polyline class="ln" points="315.2,-99.2 315.2,-119.5"/></g><g class="sl rf" data-cat="red_flag"><polygon class="fl" points="169.7,-119.5 242.5,-77.5 242.5,-116.0 169.7,-158.0"/><polygon class="fr" points="315.2,-119.5 242.5,-77.5 242.5,-116.0 315.2,-158.0"/><polygon class="ft" points="242.5,-200.0 315.2,-158.0 242.5,-116.0 169.7,-158.0"/><polygon class="sheen" points="242.5,-200.0 315.2,-158.0 242.5,-116.0 169.7,-158.0"/><polygon class="ln" points="242.5,-200.0 315.2,-158.0 242.5,-116.0 169.7,-158.0"/><polyline class="ln" points="169.7,-158.0 242.5,-116.0 315.2,-158.0"/><polyline class="ln" points="169.7,-119.5 169.7,-158.0"/><polyline class="ln" points="242.5,-77.5 242.5,-116.0"/><polyline class="ln" points="315.2,-119.5 315.2,-158.0"/></g></g><g class="leads"><polyline class="lead rf" data-cat="red_flag" pathLength="1" points="318.2,-138.7 325.2,-138.7 338.9,-143.5 348.9,-143.5"/><polyline class="lead t4" data-cat="wellness" pathLength="1" points="318.2,-109.4 325.2,-109.4 338.9,-111.5 348.9,-111.5"/><polyline class="lead t3" data-cat="education" pathLength="1" points="318.2,-86.4 325.2,-86.4 338.9,-79.5 348.9,-79.5"/><polyline class="lead t2" data-cat="referral" pathLength="1" points="318.2,-47.3 325.2,-47.3 338.9,-47.3 348.9,-47.3"/><polyline class="lead t1" data-cat="common" pathLength="1" points="318.2,10.4 325.2,10.4 338.9,10.4 348.9,10.4"/></g></svg><span class="lbl rf" data-cat="red_flag" style="top:16.21%"><span>Red-flag</span><b data-count="213">213</b></span><span class="lbl t4" data-cat="wellness" style="top:24.25%"><span>Hidup sehat</span><b data-count="112">112</b></span><span class="lbl t3" data-cat="education" style="top:32.29%"><span>Edukasi</span><b data-count="142">142</b></span><span class="lbl t2" data-cat="referral" style="top:40.37%"><span>Rujukan</span><b data-count="290">290</b></span><span class="lbl t1" data-cat="common" style="top:54.89%"><span>Keluhan umum</span><b data-count="349">349</b></span><span class="cap" style="left:23.61%">Seed · <b data-count="147">147</b> baris</span><span class="cap" style="left:76.39%">v3 · <b data-count="1106">1.106</b> baris</span></div></div></div><ul class="legend"><li class="rf" data-cat="red_flag" tabindex="0"><span class="sw"></span><span>Red-flag</span><span class="n">30 <i>→</i> <b>213</b></span></li><li class="t4" data-cat="wellness" tabindex="0"><span class="sw"></span><span>Hidup sehat</span><span class="n">10 <i>→</i> 112</span></li><li class="t3" data-cat="education" tabindex="0"><span class="sw"></span><span>Edukasi</span><span class="n">35 <i>→</i> 142</span></li><li class="t2" data-cat="referral" tabindex="0"><span class="sw"></span><span>Rujukan</span><span class="n">20 <i>→</i> 290</span></li><li class="t1" data-cat="common" tabindex="0"><span class="sw"></span><span>Keluhan umum</span><span class="n">52 <i>→</i> 349</span></li><li class="total"><span></span><span>Total</span><span class="n">147 <i>→</i> 1.106</span></li></ul><!-- scene:end -->
         <p class="src">Dihitung dari original_dataset.jsonl dan improved_dataset_v3.jsonl</p>
       </div>
     </section>
@@ -530,24 +557,23 @@ document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () =
 }));
 renderTag(false);
 
-/* glass table: pointing, depth follow, entrance */
+/* glass towers: pointing, depth follow, build-up */
 const scene = document.querySelector('.scene');
 if (scene) {
   const legend = scene.parentElement.querySelectorAll('.legend li[data-cat]');
+  const marked = scene.querySelectorAll('.sl, .lbl, .lead');
   const point = cat => {
     scene.classList.toggle('pointing', Boolean(cat));
-    scene.querySelectorAll('.sl').forEach(g => g.classList.toggle('hot', g.dataset.cat === cat));
+    marked.forEach(el => el.classList.toggle('hot', el.dataset.cat === cat));
     legend.forEach(li => li.classList.toggle('hot', li.dataset.cat === cat));
   };
   legend.forEach(li => {
-    li.addEventListener('mouseenter', () => point(li.dataset.cat));
-    li.addEventListener('mouseleave', () => point(null));
     li.addEventListener('focus', () => point(li.dataset.cat));
     li.addEventListener('blur', () => point(null));
   });
-  scene.querySelectorAll('.sl').forEach(g => {
-    g.addEventListener('mouseenter', () => point(g.dataset.cat));
-    g.addEventListener('mouseleave', () => point(null));
+  [...legend, ...scene.querySelectorAll('.sl, .lbl')].forEach(el => {
+    el.addEventListener('mouseenter', () => point(el.dataset.cat));
+    el.addEventListener('mouseleave', () => point(null));
   });
 
   const tilt = scene.querySelector('.tilt');
@@ -555,7 +581,7 @@ if (scene) {
     let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
     const step = () => {
       cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
-      tilt.style.transform = `perspective(1000px) rotateX(${(-cy * 3).toFixed(3)}deg) rotateY(${(cx * 3).toFixed(3)}deg)`;
+      tilt.style.transform = `perspective(1000px) rotateX(${(-cy * 4).toFixed(3)}deg) rotateY(${(cx * 4).toFixed(3)}deg)`;
       raf = (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) ? requestAnimationFrame(step) : 0;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
@@ -566,26 +592,57 @@ if (scene) {
     scene.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
   }
 
-  if (!RM && scene.animate) {
-    const floor = scene.querySelector('.floor');
-    floor && floor.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: EASE_OUT, fill: 'backwards' });
-    scene.querySelectorAll('.sl').forEach((g, i) => {
-      g.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 560, delay: 200 + i * 70, easing: EASE_OUT, fill: 'backwards' });
+  /* the towers rise floor by floor once, when the scene is first seen */
+  const fmt = new Intl.NumberFormat('id-ID');
+  const countUp = (el, delay, dur) => {
+    const to = +el.dataset.count, t0 = performance.now() + delay;
+    const tick = now => {
+      const p = Math.min(1, Math.max(0, (now - t0) / dur));
+      el.textContent = fmt.format(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const once = (el, frames, opts) => el && el.animate(frames, Object.assign({ easing: EASE_OUT, fill: 'backwards' }, opts));
+  const build = () => {
+    once(scene.querySelector('.floor'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+    once(scene.querySelector('.shade'), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 300 });
+    scene.querySelectorAll('.back').forEach(b => once(b, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 240 }));
+    let t = 240;
+    scene.querySelectorAll('.tower').forEach((tw, ti) => {
+      const gap = ti ? 150 : 70, dur = ti ? 560 : 380;
+      tw.querySelectorAll('.sl').forEach((g, i) => {
+        const at = t + i * gap, cat = g.dataset.cat;
+        once(g, [{ transform: 'scaleY(.001)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'scaleY(1)', opacity: 1 }], { duration: dur, delay: at });
+        if (!ti) return;
+        once(scene.querySelector(`.lead[data-cat="${cat}"]`), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 320, delay: at + dur * .5 });
+        const lbl = scene.querySelector(`.lbl[data-cat="${cat}"]`);
+        if (lbl) {
+          once(lbl, [{ opacity: 0, transform: 'translate(-6px, -50%)' }, { opacity: 1, transform: 'translate(0, -50%)' }], { duration: 360, delay: at + dur * .6 });
+          const b = lbl.querySelector('[data-count]');
+          if (b) countUp(b, at, dur);
+        }
+      });
+      t += 5 * gap + 160;
     });
     scene.querySelectorAll('.cap').forEach((c, i) => {
-      c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 700 + i * 80, easing: EASE_OUT, fill: 'backwards' });
+      once(c, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 300 + i * 520 });
+      const b = c.querySelector('[data-count]');
+      if (b) countUp(b, 300 + i * 520, 900);
     });
-    const fmt = new Intl.NumberFormat('id-ID');
-    scene.querySelectorAll('[data-count]').forEach(el => {
-      const to = +el.dataset.count, t0 = performance.now() + 200, dur = 1100;
-      const tick = now => {
-        const p = Math.min(1, Math.max(0, (now - t0) / dur));
-        el.textContent = fmt.format(Math.round(to * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
+  };
+  if (!RM && scene.animate) {
+    const r = scene.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) build();
+    else if ('IntersectionObserver' in window) {
+      /* below the fold: stay drawn, and replay only after the reader scrolls to it */
+      let scrolled = false;
+      addEventListener('scroll', () => { scrolled = true; }, { once: true, passive: true });
+      const io = new IntersectionObserver(es => {
+        if (scrolled && es.some(e => e.isIntersecting)) { io.disconnect(); build(); }
+      }, { rootMargin: '0px 0px 48px 0px' });
+      io.observe(scene);
+    }
   }
 }
 

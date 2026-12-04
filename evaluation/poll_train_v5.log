@@ -1,0 +1,5 @@
+[09:19:35] status=running iter=0.0/3.0 best_win_rate=None error=None
+[10:07:57] status=running iter=0.0/3.0 best_win_rate=None error=None
+[10:28:02] status=succeeded iter=1.0/3.0 best_win_rate=0.3351 error=None
+[10:28:06] artifact downloaded: evaluation/trained_model_f202d114.bin bytes=7681022 sha256=cbefc94f4f1f46f754b8c0b1df456688f9c9fc8bdc687422314ceac149a3d414
+FINAL: status=succeeded best_win_rate=0.3351

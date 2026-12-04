@@ -63,7 +63,11 @@ FRAMING_RE = re.compile(
 
 INFORMAL_OPENERS = re.compile(
     r"^(halo|hai|selamat\s+(pagi|siang|sore|malam)|pak|bu|sus|dok|suster|"
-    r"aduh|tolong|permisi|maaf)[,\s]+", re.I)
+    r"aduh|tolong|permisi|maaf)[,\s.]+", re.I)
+# a titled addressee ('Bu Kader, ...', 'Pak Dokter, ...') — the role word
+# survives the opener strip above, so drop the whole addressee
+ADDRESSEE_RE = re.compile(
+    r"^(bu|pak)\s+(kader|dokter|bidan|perawat|suster)\b[,\s.]*", re.I)
 INFORMAL_WORDS = [
     (re.compile(r"\bbanget\b", re.I), "sangat"),
     (re.compile(r"\bnggak\b", re.I), "tidak"),
@@ -103,17 +107,10 @@ def formalize(text):
     """Remove informal openers + colloquial vocabulary (keep the person)."""
     t = text
     for _ in range(3):
-        t2 = INFORMAL_OPENERS.sub("", t).strip()
-        if t2 == t:
-            break
-        t = t2
-    for pat, rep in INFORMAL_WORDS:
-        t = pat.sub(rep, t)
-    return re.sub(r"\s+", " ", t).strip()
-    """Remove informal openers + colloquial vocabulary (keep the person)."""
-    t = text
-    for _ in range(3):
-        t2 = INFORMAL_OPENERS.sub("", t).strip()
+        # addressee ('Bu Kader,') FIRST — the opener strip would otherwise
+        # eat 'Bu ' and leave the bare role word 'Kader,' behind
+        t2 = ADDRESSEE_RE.sub("", t).strip()
+        t2 = INFORMAL_OPENERS.sub("", t2).strip()
         if t2 == t:
             break
         t = t2
@@ -169,8 +166,11 @@ def patient_descriptor(row):
             return "Seorang ibu hamil %d tahun" % age
         return "Seorang ibu hamil"
     if age is not None:
-        # insert the age after 'Seorang <noun>'
-        return re.sub(r"^Seorang (\w+)", r"Seorang \1 %d tahun" % age, desc, count=1)
+        # insert the age after 'Seorang <noun>' — the noun may be
+        # hyphenated ('laki-laki'); \w+ alone would split it and produce
+        # the garbled 'Seorang laki 52 tahun-laki' (pilot #2 bug).
+        return re.sub(r"^Seorang ([\w-]+)",
+                      r"Seorang \1 %d tahun" % age, desc, count=1)
     return desc
 
 
@@ -209,7 +209,7 @@ def strip_leading_subject(sentence, is_self):
 # possessive 'saya' after a body-part noun -> drop it (vignette is 3rd person)
 POSSESSIVE_BODY = re.compile(
     r"\b(muka|wajah|badan|tangan|kaki|kepala|perut|dada|mata|telinga|hidung|"
-    r"mulut|lidah|gigi|kulit|punggung|leher|lutut|jari)\s+saya\b", re.I)
+    r"mulut|lidah|gigi|kulit|punggung|pinggang|leher|lutut|jari)\s+saya\b", re.I)
 # family possessive in the body: 'ayah saya' -> 'ayah' (the descriptor
 # already identifies the patient; 'saya' has no place in a vignette)
 POSSESSIVE_FAMILY = re.compile(
@@ -226,6 +226,59 @@ def capfirst(s):
     if not s:
         return s
     return s[0].upper() + s[1:]
+
+
+# Question words that mark the start of the ASK (not the clinical facts).
+# A question sentence often carries its clinical substance BEFORE the
+# question word: 'Kakek saya perokok berat ..., apakah ini ...?' — the
+# part before 'apakah' IS the case. Pilot #2 dropped these entirely
+# (questions went to 'Pertanyaan:' which the new recipe strips), leaving
+# question-heavy rows with an empty case body ('Seorang lansia.').
+Q_WORDS_RE = re.compile(
+    r"\b(apakah|bagaimana|apa|kapan|di mana|dimana|mengapa|kenapa|berapa|"
+    r"siapa|yang mana|adakah|bisakah|bolehkah|haruskah)\b", re.I)
+# leading subject/family noun to drop from an extracted fact
+FACT_SUBJ_RE = re.compile(
+    r"^(kakek|nenek|ayah|ibu|anak|istri|suami|adik|kakak|pasien|saya)"
+    r"(\s+saya)?\s+", re.I)
+
+
+def question_to_case(q):
+    """Extract the declarative clinical facts from a question sentence.
+    Returns the fact string (or None if the question has no usable fact
+    before its question word)."""
+    m = Q_WORDS_RE.search(q)
+    if not m or m.start() < 20:
+        return None
+    fact = q[:m.start()].strip(" ,;")
+    if len(fact) < 20:
+        return None
+    fact = strip_leading_subject(fact, True)
+    fact = clean_possessives(formalize(fact))
+    # drop a leading family/subject noun ('Kakek perokok berat...' ->
+    # 'perokok berat...'; the descriptor already says who the patient is)
+    fact = FACT_SUBJ_RE.sub("", fact).strip()
+    if len(fact) < 20:
+        return None
+    return capfirst(fact)
+
+
+# A content sentence that OPENS with a profile/age phrase duplicating the
+# descriptor ('Seorang ibu hamil 32 minggu datang dengan keluhan wanita
+# hamil 32 minggu, ...') — strip the redundant lead so the body starts
+# at the actual complaint.
+PROFILE_LEAD_RE = re.compile(
+    r"^((wanita|ibu)\s+hamil\s+\d+\s*minggu"
+    r"|(bapak-bapak|bapak|ayah|ibu|anak|nenek|kakek|suami|istri)\s+"
+    r"(yang\s+)?(ber)?(usia|umur)\s+\d+\s*tahun"
+    r"|(bapak-bapak|bapak|ayah|ibu|anak|nenek|kakek|suami|istri)\s+umur\s+\d+\s*tahun"
+    r"|memiliki\s+(anak|bayi)\s+(perempuan|laki-laki)?\s*"
+    r"(ber)?usia\s+\d+\s*tahun\s+yang"
+    r")\s*,?\s*", re.I)
+
+
+def strip_profile_lead(s):
+    return PROFILE_LEAD_RE.sub("", s).strip()
 
 
 # A row is NOT a patient case when it asks for a resource / general info
@@ -299,6 +352,21 @@ def to_vignette(row):
     content = [c for c in content if not re.match(
         r"^(ber)?usia\s+\d+\s*tahun\.?$", c, re.I)
         and not re.match(r"^\d+\s*tahun\.?$", c)]
+    # PILOT #3 FIX — content loss: if the statements yielded almost no
+    # case body (the instruction is one long question), recover the
+    # clinical facts from the question sentences (the part before the
+    # question word). Without this, question-heavy rows get a bare
+    # descriptor ('Seorang lansia.') and no case at all.
+    if len(" ".join(content)) < 80:
+        for q in questions:
+            fact = question_to_case(q)
+            if fact and fact.lower() not in " ".join(content).lower():
+                content.append(fact)
+    # strip a redundant profile/age lead from the FIRST content sentence
+    # (it duplicates the descriptor, e.g. 'wanita hamil 32 minggu').
+    if content:
+        content[0] = capfirst(strip_profile_lead(content[0]))
+        content = [c for c in content if c]
     desc = patient_descriptor(row)
     history = history_from_input(inp)
     parts = []

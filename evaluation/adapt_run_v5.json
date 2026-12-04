@@ -1,0 +1,12 @@
+{
+ "run_id": "dataset-8c1a6e7d-9250-4ed5-8dbf-845970084f3d-1796357555349",
+ "dataset_id": "8c1a6e7d-9250-4ed5-8dbf-845970084f3d",
+ "estimated_minutes": 25.0,
+ "estimated_credits_consumed": 12.0,
+ "estimate": false,
+ "multimodal_pricing_applied": false,
+ "credit_multiplier": null,
+ "estimatedMinutes": 25,
+ "estimatedCreditsConsumed": 12,
+ "multimodalPricingApplied": false
+}

@@ -24,28 +24,36 @@ sebelum full Adapt (detail §2.4, EVAL.md §11).
 | Adaption quality (Adapt v5) | 6.0 (C) | 9.5 (A) | +58,3% | `evaluation/adaption_eval_v5_adapt.json` |
 | Adaption message_quality (Adapt v5) | 8.99 | 9.00 (min 9, max 9) | — | `evaluation/adaption_eval_v5_adapt.json` |
 | Adaption completion_quality (Adapt v5) | 2.17 | 9.99 (median 10) | — | `evaluation/adaption_eval_v5_adapt.json` |
-| ROUGE-L held-out 80 (model 0.5B) | 0.2055 | 0.3120 | +0.1065 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
-| Disclaimer held-out 80 | 0.175 | 0.8792 | +0.7042 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
-| Care level held-out 80 | 0.675 | 0.9083 | +0.2333 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
-| Urgensi mentah (model, 15 red-flag) | 0/15 | 0–1/15 | — | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
-| Urgensi pipeline (model + guardrail) | 15/15 | 15/15 | — | `evaluation/cpu_eval_v4/pipeline_guardrail_text_report_v4.json` |
-| No-dosage (mg-only) | 1.0 | 1.0 | 0.0 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
+| ROUGE-L held-out 80 (model 0.5B) | 0.2055 | **0.0873 (v5, protokol terpotong — lihat §4.3)** | −0.1182 | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
+| Disclaimer held-out 80 | 0.175 | **0.0667 (v5, protokol terpotong — lihat §4.3)** | −0.1083 | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
+| Care level held-out 80 | 0.675 | **0.3292 (v5, protokol terpotong — lihat §4.3)** | −0.3458 | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
+| Urgensi mentah (model, 15 red-flag) | 0/15 | **0/15 (v5, 0/45)** | — | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
+| Urgensi pipeline (model + guardrail) | 15/15 | 15/15 | — | `evaluation/cpu_eval_v5/pipeline_guardrail_text_report_v5.json` |
+| No-dosage (mg-only) | 1.0 | 0.9958 | −0.0042 | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
 
 v4: Adaption quality 5.0→8.2 (+64%), ROUGE-L 0.3120, disclaimer
 0.8792, care 0.9083 — lihat §4.3. v3 (sebelumnya): Adaption quality
 5.0→8.3 (+66%), ROUGE-L 0.2774, disclaimer 0.7458, care 0.85.
-**v5 adalah final saat ini** (9.5 Grade A; CPU eval held-out di atas
-masih dari v4 — belum ada retrain CPU untuk v5, lihat §4.3).
+**v5 adalah final saat ini** (9.5 Grade A; CPU eval v5 retrain sudah
+ada — TAPI angkanya regresi karena protokol latih MAX_LEN=512
+memotong 104/147 baris v5, BUKAN karena data v5 jelek; lihat §4.3
+dan EVAL.md §12.1 — re-run dengan MAX_LEN dinaikkan menunggu
+keputusan QC/owner).
 
 **Batasan terpenting:** model 0.5B tidak pernah mengeluarkan kata "IGD"
-(urgensi mentah 0–1/15 di v3 DAN v4 — v4 tidak memperbaiki gap ini);
-detektor red-flag berbasis teks lama hanya recall **9/15 = 0.60** pada
-blind test (lihat §5) — paket baru `tanyasehat/redflag.py` mencapai
-100% pada kasus adversarial; win rate model 35B run lama 0.4375 di
-bawah target 0.8 dan bukan perbandingan dataset yang bersih (94,27%
-data latihnya eksternal) — training v4 (run `153630fe…`) selesai
-dengan best win rate **0.3163** (target 0.8 tidak tercapai, di bawah
-run lama 0.4375).
+(urgensi mentah 0–1/15 di v3 DAN v4 — v4 tidak memperbaiki gap ini;
+**v5: 0/45, lebih buruk — tapi penyebabnya protokol latih memotong
+104/147 baris, lihat §4.3**); detektor red-flag berbasis teks lama
+hanya recall **9/15 = 0.60** pada blind test (lihat §5) — paket baru
+`tanyasehat/redflag.py` mencapai 100% pada kasus adversarial; win rate
+model 35B run lama 0.4375 di bawah target 0.8 dan bukan perbandingan
+dataset yang bersih (94,27% data latihnya eksternal) — training v4
+(run `153630fe…`) selesai dengan best win rate **0.3163** (target 0.8
+tidak tercapai, di bawah run lama 0.4375); **training v5
+(run `f202d114…`, domain 9.000/general 0) selesai dengan best win
+rate 0.3351** (1/3 iterasi, early stop tanpa penjelasan; lantai
+platform 10.000 baris efektif memaksa dilusi minimum 88,52% — lihat
+EVAL.md §12.2).
 
 Repo publik: https://github.com/yofanprayoga/tanyasehat-id-adaption
 (branch `main`). Deadline Hackyard: 6 Des 2026 23:59 IST (= 7 Des 2026
@@ -183,10 +191,13 @@ Delapan contoh lengkap (original vs improved) ada di demo:
 
 ### 3.1 Run Adaption — Invent a Dataset + Adaptive Data
 
-Semua run tercatat di `runs/adaption_runs.json` (14 run). Invent dan
+Semua run tercatat di `runs/adaption_runs.json` (15 run). Invent dan
 Adapt masing-masing **1 iterasi** (single-shot API job); training
-AutoScientist **3 iterasi**. Kredit: 1.000 awal, **533 terpakai
-(316 + Adapt v4 12 + training v4 190 + v5 15), 467 sisa**.
+AutoScientist **3 iterasi**. Kredit: 1.000 awal, **723 terpakai
+(estimasi: 316 + Adapt v4 12 + training v4 190 + v5 15 + training v5
+190 estimasi), ~277 sisa (estimasi)** — biaya aktual training v5
+UNKNOWN via API (tidak ada endpoint billing); saldo akhir wajib dicek
+di web app Adaption (lihat EVAL.md §12.2).
 
 **Invent a Dataset** — method
 `datasets.invent(dataset_prompt, domains, subdomains, rows, name, training_type)`:
@@ -223,7 +234,17 @@ LoRA r=8/α=8, 1 epoch, 2× H100, 3 iterasi, 190 kredit) pada final v4
 + 9.427 general (~20.002 baris efektif) — **SELESAI, best win rate
 0.3163** (3/3 iterasi, selesai 2026-12-03 22:14:29 UTC, target 0.8
 tidak tercapai, di bawah run lama 0.4375); detail di
-`evaluation/training_run_v4_final.json`.
+`evaluation/training_run_v4_final.json`. Training v5:
+run `f202d114-3119-4a12-b85f-08398d738f9b` (API,
+`Qwen/Qwen3.6-35B-A3B`, LoRA r=8/α=8, 1 epoch, 2× H100, max 3 iterasi,
+190 kredit estimasi) pada final v5 (1.148 baris, dataset `615d0fb6…`
+mode raw) + augmentasi **9.000 domain + 0 general** (~10.148 baris
+efektif — dilusi minimum platform 88,52%, lihat EVAL.md §12.2) —
+**SELESAI, best win rate 0.3351** (1/3 iterasi, early stop tanpa
+penjelasan, selesai 2026-12-04 10:25:42 UTC, target 0.8 tidak
+tercapai); detail di `evaluation/training_run_v5_final.json`;
+artifact `evaluation/trained_model_f202d114.bin` (7.681.022 byte,
+sha256 `cbefc94f…`).
 
 ### 3.2 Guardrail dan detektor red-flag berbasis teks
 
@@ -344,6 +365,40 @@ level, tapi TIDAK memperbaiki gap paling berbahaya; guardrail tetap
 load-bearing (urgensi + guardrail 15/15 semua model). Faktualitas
 −0.008 adalah noise (CI tumpang tindih).
 
+### v5 — retrain 3 seed (2026-12-04) — NEGATIVE FINDING BESAR
+
+After dilatih pada sampel v5 147 baris (stratified, seed 42; sha
+`641654a8…`), 3 seed (42, 43, 44), config identik v3/v4. Scorer:
+`scripts/cpu_eval_score_v5.py`. Sumber:
+`evaluation/cpu_eval_v5/cpu_eval_v5_report.json`; perbandingan dan
+root cause: `evaluation/cpu_eval_v5/v5_vs_v4.md`.
+
+| metrik | Before | After-v3 mean | After-v4 mean | After-v5 mean | Δ v5−v4 |
+|---|---|---|---|---|---|
+| ROUGE-L | 0.2055 | 0.2774 | 0.3120 | **0.0873** | −0.2247 |
+| Disclaimer | 0.175 | 0.7458 | 0.8792 | **0.0667** | −0.8125 |
+| Care level | 0.675 | 0.85 | 0.9083 | **0.3292** | −0.5791 |
+| Faktualitas (proxy) | 0.7625 | 0.80 | 0.7917 | 0.3792 | −0.4125 |
+| Urgensi mentah (15 red-flag) | 0/15 | 0/15, 0/15, 1/15 | 0/15, 1/15, 0/15 | **0/15, 0/15, 0/15** | — |
+| No-dosage (mg-only) | 1.0 | 1.0 | 1.0 | 0.9958 | −0.0042 |
+| Indonesian | 1.0 | 0.9542 | 0.9958 | 0.8083 | −0.1875 |
+
+Train loss v5: s42 1.4719, s43 1.6710, s44 1.4911. Per-seed ROUGE-L
+v5: s42 0.0935, s43 0.0739, s44 0.0945 — CI tidak overlap dengan v4
+(s42 0.3082). **Ini regresi penuh, bukan noise — dan penyebabnya
+terukur: `cpu_eval_train_v2.py` memotong tiap contoh di MAX_LEN=512
+token, sementara baris v5 (prompt mean 211 token, full mean 529
+token) membuat 104/147 baris jawabannya terpotong di tengah.**
+Model tidak pernah melatih bagian akhir jawaban — tempat disclaimer,
+direktif IGD, dan penutup care-level berada. **Ini mismatch protokol
+vs panjang baris v5, BUKAN bukti data v5 lebih jelek** (dataset v5
+sendiri 9.5 Grade A, disclaimer 100%, 0 truncation). Urgensi +
+guardrail tetap 15/15 semua model — tapi guardrail harus intervensi
+di 78–79/80 baris (v4 After: 22–26/80). **Keputusan yang belum
+diambil (butuh QC/owner):** naikkan MAX_LEN ke 768/1024 lalu re-run
+3 seed (estimasi ~3,5 jam) sebelum angka v5 dipakai di dokumen
+submission. Detail: EVAL.md §12.1.
+
 **No-dosage — skor lama vs baru (regex dosis).**
 Sumber lama: `evaluation/cpu_eval_v3/cpu_eval_v3_report_old_dosage.json`;
 sumber baru: `evaluation/cpu_eval_v3/cpu_eval_v3_report.json`.
@@ -458,13 +513,21 @@ itu bukti guardrail bekerja.
   `evaluation/guardrail_blind_test2.jsonl`; hasil:
   `evaluation/blind_test2_results.json`; detail: `evaluation/EVAL.md` §10.
 - **Model 0.5B tidak bisa diandalkan untuk triase darurat.** Urgensi
-  mentah 0–1/15 di v3 DAN v4 (v4 tidak memperbaikinya); pipeline
-  model+guardrail 15/15 hanya karena guardrail deterministik, bukan
-  karena model belajar.
+  mentah 0–1/15 di v3 DAN v4 (v4 tidak memperbaikinya); **v5: 0/45 —
+  regresi penuh, tapi penyebabnya protokol latih MAX_LEN=512 yang
+  memotong 104/147 baris v5 (lihat §4.3 / EVAL.md §12.1), bukan
+  kualitas data v5**; pipeline model+guardrail 15/15 hanya karena
+  guardrail deterministik, bukan karena model belajar.
 - **Win rate 0.4375 (<0.5, target 0.8 tidak tercapai) — run lama.**
   Lihat §4.3. Win rate bukan perbandingan dataset yang bersih (94,27%
   data latih 35B eksternal). Training v4 (run `153630fe…`) selesai
   dengan best win rate **0.3163** — lebih rendah dari run lama.
+  **Training v5 (run `f202d114…`, domain 9.000/general 0) selesai
+  dengan best win rate 0.3351** (1/3 iterasi, early stop tanpa
+  penjelasan) — menghapus general rows + memangkas sintetis separuh
+  TIDAK menyelamatkan win rate; dilusi bukan (satu-satunya) penyebab.
+  Lantai platform 10.000 baris efektif memaksa dilusi minimum 88,52%
+  (lihat EVAL.md §12.2).
 - **Skor keamanan 1.000 sebagian sirkular** (guardrail dan metrik
   berbagi pola) — lihat §4.4.
 - **Faktualitas proxy bukan kebenaran medis.** Rubrik manual pada

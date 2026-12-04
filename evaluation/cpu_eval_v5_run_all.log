@@ -1,0 +1,24 @@
+=== v5 run started 2026-12-04T12:13:10Z ===
+=== 2026-12-04T12:13:10Z train After seed 42 ===
+train seed 42 exit: 0
+=== 2026-12-04T12:13:32Z train After seed 43 ===
+train seed 43 exit: 0
+=== 2026-12-04T12:13:45Z train After seed 44 ===
+train seed 44 exit: 0
+copied evaluation/cpu_eval_v4/gen_zeroshot.jsonl -> evaluation/cpu_eval_v5/gen_zeroshot.jsonl (identical model/decoding/held-out)
+copied evaluation/cpu_eval_v4/gen_before.jsonl -> evaluation/cpu_eval_v5/gen_before.jsonl (identical model/decoding/held-out)
+=== 2026-12-04T12:46:00Z gen After seed 42 ===
+gen seed 42 exit: 0
+=== 2026-12-04T12:53:39Z gen After seed 43 ===
+gen seed 43 exit: 0
+=== 2026-12-04T13:01:34Z gen After seed 44 ===
+gen seed 44 exit: 0
+=== 2026-12-04T13:09:41Z scoring v5 ===
+score exit: 0
+    80 evaluation/cpu_eval_v5/gen_zeroshot.jsonl
+    80 evaluation/cpu_eval_v5/gen_before.jsonl
+    80 evaluation/cpu_eval_v5/gen_after_seed42.jsonl
+    80 evaluation/cpu_eval_v5/gen_after_seed43.jsonl
+    80 evaluation/cpu_eval_v5/gen_after_seed44.jsonl
+   400 total
+=== v5 run done 2026-12-04T13:09:46Z ===

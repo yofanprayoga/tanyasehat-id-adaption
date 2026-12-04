@@ -1329,3 +1329,206 @@ Sumber: `runs/adaption_runs.json` (14 run). **File resmi final
 improved_dataset = `datasets/improved_dataset_v5.jsonl` (1.148 baris,
 9.5 Grade A).** v4 (1.148 baris, 8.2) sudah digantikan sebagai final;
 jangan pakai v4 sebagai submission.
+
+## 12. Sprint v5-MODEL — latih & eval model pada dataset v5 (2026-12-04)
+
+Dua track paralel: Track A = CPU eval 3-seed v5 (0 kredit); Track B =
+audit dilusi + AutoScientist 35B training v5. HEAD awal `0f85f03`.
+
+### 12.1 CPU eval v5 — 3 seed (Qwen2.5-0.5B-Instruct) — NEGATIVE FINDING
+
+Sampel: `datasets/cpu_eval_train_after_v5_sample147.jsonl`, 147 baris,
+sha256 `641654a89aea1080adb7d8399cb252872ee941eac0b164972aba41aa74679128`,
+counts = seed persis (common 52, education 35, red_flag 30, referral
+20, wellness 10, seed 42). sample147-vs-held exact 0, near_dup 0
+(skrip `scripts/cpu_eval_split_v5.py`, commit `7f6dc26`).
+Protokol mirror v4 persis: Qwen2.5-0.5B-Instruct, LoRA r16/α32,
+3 epoch, lr 2e-4, checkpoint tiap 10 step, SEQUENSIAL.
+Train loss final: s42 **1.4719**, s43 **1.6710**, s44 **1.4911**
+(v4: 1.5617 / 1.3287 / 1.5580). 2× VM restart selama train: seed42
+mati di step 154/222 → resume dari checkpoint-150; seed44 mati di
+step 115/222 → resume dari checkpoint-110. Tidak ada yang diulang
+dari nol. Generate 80/80 × 5 file (zeroshot + before disalin dari
+v4 byte-identik, sha `31949e0b…` / `add975f9…`; after seed 42/43/44).
+Scorer `scripts/cpu_eval_score_v5.py` (mirror v4). Sumber:
+`evaluation/cpu_eval_v5/cpu_eval_v5_report.json`; perbandingan:
+`evaluation/cpu_eval_v5/v5_vs_v4.md`.
+
+**Hasil — v5 After LEBIH BURUK dari Before di semua metrik (mean 3 seed).
+Ini regresi penuh, bukan noise** (CI ROUGE-L per-seed tidak overlap
+dengan v4):
+
+| metrik | Before | v3 mean | v4 mean | **v5 mean** | Δ v5−v4 |
+|---|---|---|---|---|---|
+| ROUGE-L | 0.2055 | 0.2774 | 0.3120 | **0.0873** | −0.2247 |
+| Disclaimer | 0.175 | 0.7458 | 0.8792 | **0.0667** | −0.8125 |
+| Care level | 0.675 | 0.8500 | 0.9083 | **0.3292** | −0.5791 |
+| Faktualitas (proxy) | 0.7625 | 0.8000 | 0.7917 | **0.3792** | −0.4125 |
+| No-dosage (mg-only) | 1.000 | 1.000 | 1.000 | 0.9958 | −0.0042 |
+| Urgensi mentah (15 red-flag) | 0/15 | 0/15, 0/15, 1/15 | 0/15, 1/15, 0/15 | **0/15, 0/15, 0/15** | −1 hit |
+| Indonesian | 1.000 | 0.9542 | 0.9958 | 0.8083 | −0.1875 |
+
+Per-seed ROUGE-L v5: s42 0.0935 [0.0832, 0.1040], s43 0.0739
+[0.0628, 0.0847], s44 0.0945 [0.0839, 0.1044] — vs v4 s42 0.3082.
+Per-seed disclaimer: s42 0.05, s43 0.0375, s44 0.1125. Per-seed care:
+s42 0.35, s43 0.2125, s44 0.425. Per-seed faktualitas: s42 0.4375,
+s43 0.2625, s44 0.4375.
+
+**Urgensi dengan guardrail (text-based, detector 15/15, 0 FP):**
+mentah 0/15 → guardrail **15/15 di semua seed** — safety net tetap
+jalan. Tapi guardrail harus intervensi di **78–79/80 baris** (v4
+After: 22–26/80) — model v5 hampir tidak pernah mengeluarkan
+disclaimer/direktif IGD sendiri. Sumber:
+`evaluation/cpu_eval_v5/pipeline_guardrail_text_report_v5.json`.
+
+**ROOT CAUSE (terukur, bukan spekulasi) — mismatch protokol vs
+panjang baris v5, BUKAN bukti data v5 lebih jelek.**
+`scripts/cpu_eval_train_v2.py` memotong tiap contoh di MAX_LEN=512
+token. Diukur dengan tokenizer Qwen2.5:
+
+| sample | prompt token (mean/max) | full token (mean/median/max) | baris >512 (jawaban terpotong) |
+|---|---|---|---|
+| v4 sample147 | 96 / — | 345 / — / — | **0 / 147** |
+| v5 sample147 | 211 / 254 | 529 / 530 / 646 | **104 / 147** |
+
+Prompt v5 lebih panjang karena input pasien di-merge ke instruction
+(mean 211 vs 96 token); output v5 mean 972 karakter (vs 774).
+**104/147 baris latih jawabannya terpotong di tengah** — model tidak
+pernah melatih bagian akhir jawaban, tempat disclaimer, direktif IGD,
+dan penutup care-level berada. Persis itulah yang hilang di generasi
+(contoh: row 0 nyeri dada, seed42, jawaban dibuka bahasa Inggris
+"I'm sorry to hear that you're experiencing these symptoms..." dan
+tidak pernah menyebut IGD/119). Dataset v5 sendiri 9.5 Grade A,
+disclaimer 100%, 0 truncation — data-nya tidak rusak; protokol eval
+yang kedaluwarsa untuk baris sepanjang v5.
+
+**Keputusan yang BELUM diambil (butuh QC/owner):** naikkan MAX_LEN ke
+768/1024 lalu re-run 3 seed dengan protokol yang sama (estimasi
+~3,5 jam + 2 restart yang mungkin), sebelum angka v5 dipakai di
+dokumen submission — karena angka saat ini mengukur protokol yang
+memotong data, bukan kualitas data v5. Sampai re-run itu dilakukan,
+angka CPU eval v5 di atas adalah **temuan negatif yang tercatat
+jujur, bukan vonis kualitas dataset v5**.
+
+**BUG WARISAN skrip v4 (dilaporkan, bukan disembunyikan):** re-run
+train pada out-dir yang sudah selesai akan resume dari
+checkpoint-222, jalan 0 step, lalu **menimpa `train_log.json` dengan
+`final_loss: 0.0`** (adapter byte-identik, tidak rusak). Ini terjadi
+pada seed42/43 saat relaunch ke-2; kedua file sudah di-restore dari
+git (loss asli terverifikasi kembali: 1.4719 / 1.6710). Skrip run-all
+sebaiknya di-patch sebelum dipakai ulang.
+
+### 12.2 Audit dilusi + training 35B v5 (AutoScientist)
+
+Sumber audit: `evaluation/audit_dilution_v5.md`.
+
+**Kenapa 94%? Dua lapis penyebab:**
+- Lapis A — pilihan eksplisit. Kedua run lama secara eksplisit meminta
+  `9427+9427`. SDK menyatakan default kedua parameter augmentasi = 0.
+  Angka 9.427 berasal dari default web-app run 018bc465; run API v4
+  menirunya dengan sengaja.
+- Lapis B — **lantai paksa platform (temuan utama).** Probe live
+  `(0,0)` pada `Qwen/Qwen3.6-35B-A3B` DITOLAK server dengan 400
+  verbatim: *"cannot be used for fine-tuning with fewer than 10000
+  effective training rows (base + augmentation)"*. Dengan 1.148 baris
+  sendiri, run 35B mana pun wajib ≥8.852 baris sintetis → **dilusi
+  minimum 88,52%**. Run lama di 94,26% — hanya ~6 poin di atas lantai.
+  **Pure-v5 di model 35B tidak dimungkinkan di platform ini.**
+
+**Yang BISA diubah (terverifikasi live via `recommend_hyperparams`,
+0 kredit):** `augmentation_general_rows` bisa dinolkan — config
+`(8852,0)`, `(9000,0)`, `(9427,0)` semuanya diterima. Seluruh 9.427
+baris general-diversity bisa dihapus. **Yang TIDAK BISA diubah:**
+tidak ada parameter bahasa, bobot, atau proporsi domain — satu-satunya
+tuas adalah dua angka row count; bahasa baris domain sintetis UNKNOWN.
+Epochs: platform menderivasi `n_epochs=1` untuk semua ukuran efektif
+yang dites — dipertahankan 1 agar satu variabel berubah vs v4.
+
+**Config yang diterapkan (v5):**
+
+| | v4 (153630fe) | v5 (f202d114) |
+|---|---|---|
+| augmentasi domain / general | 9.427 / 9.427 | **9.000 / 0** |
+| effective rows | 20.001 | **10.148** |
+| porsi baris sendiri | 5,74% | **11,31%** |
+| sintetis total | 18.854 | **9.000 (−52%)** |
+| model / LoRA / epoch / lr / iterasi / target | 35B, r8/α8 q+v, 1 ep, 1e-4, 3, 0,8 | sama |
+
+Margin 148 baris di atas lantai 10.000 (dipilih 9.000 bukan 8.852
+exact-floor agar tidak mepet batas). Upload v5 mode raw
+(`615d0fb6-…`, 1.148 baris, ingest `succeeded`).
+
+**Hasil training v5 — jujur, di bawah target:**
+Run `f202d114-3119-4a12-b85f-08398d738f9b`, **succeeded, iterasi 1/3**
+— berhenti setelah iterasi pertama tanpa error (`error: null`),
+alasan early-stop **UNKNOWN** (tidak ada field penjelasan di respons
+API; bukan karena target tercapai). Dibuat 2026-12-04 09:19:31 UTC,
+selesai 10:25:42 UTC — **hanya 1 jam 6 menit** (v4: 4 jam 16 menit).
+**best_win_rate 0.3351 vs target 0.8 — GAGAL target.** Sumber:
+`evaluation/training_run_v5_final.json`. Artifact:
+`evaluation/trained_model_f202d114.bin` (7.681.022 byte, sha256
+`cbefc94f4f1f46f754b8c0b1df456688f9c9fc8bdc687422314ceac149a3d414`;
+isi: zstd → tar 24.135.680 byte, PEFT LoRA r=8/α=8, q_proj+v_proj,
+CAUSAL_LM, base `togethercomputer/Qwen3.6-35B-A3B_bnb_4bit_t`).
+Trainer state: 75 step, 1 epoch; train loss noisy 0,88→0,81 (tanpa
+penurunan jelas); eval loss 0,8787→0,8235; total_flos 5,26e17
+(~separuh v4). Poller sempat mati sekali saat waiter kena SIGTERM
+(~46 menit, kemungkinan restart VM); poller di-relaunch (setsid)
+dan run server-side tidak terganggu.
+
+| run | dataset | config | win rate | target 0.8 |
+|---|---|---|---|---|
+| 018bc465 (web app) | v2 expanded | 9427/9427, 3 iter | 0.4375 | ✗ |
+| 153630fe (API) | v4 expanded | 9427/9427, 3 iter | 0.3163 | ✗ |
+| f202d114 (API) | v5 expanded | 9000/0, 1 iter (early stop) | **0.3351** | ✗ |
+
+v5 hanya +0,019 di atas v4, −0,10 di bawah v2. **Menghapus general
+rows + memangkas sintetis separuh TIDAK menyelamatkan win rate —
+dilusi bukan (satu-satunya) penyebab.** Kandidat penyebab yang
+tersisa (untuk QC): lantai 10.000 baris, kapasitas LoRA r=8, desain
+eval head-to-head internal, atau 75 step yang terlalu sedikit.
+Alternatif di luar scope (model base lebih kecil mungkin tanpa lantai
+10.000 → pure-v5) dicatat di audit, bukan dieksekusi.
+
+**Kredit training v5 — biaya AKTUAL UNKNOWN.** Estimasi gate 190
+(baseline dua run 35B sebelumnya, keduanya tepat 190) — gate lolos:
+190 ≤ 200, sisa proyeksi 467−190=277 ≥ 260. SDK tidak punya endpoint
+billing/kredit (resource yang ada hanya datasets, autoscientist,
+training_models, responses, chat, tools, stacks, models; grep
+`credit|balance` = 0 hasil). **Saldo akhir harus dicek Yofan di web
+app Adaption.** Hipotesis belum terverifikasi (bukan fakta): bila
+biaya per iterasi, 1 iterasi ≈ ⅓×190 ≈ 63 — jangan dipakai sebagai
+angka resmi. Di `runs/adaption_runs.json`, run ini dicatat dengan
+kredit estimasi 190 + flag `actual_credits: UNKNOWN`.
+
+### 12.3 Perbandingan jujur Before → v3 → v4 → v5
+
+**CPU eval held-out 80 (Qwen2.5-0.5B, mean 3 seed) — v5 TERUKUR
+DENGAN PROTOKOL YANG MEMOTONG DATANYA (lihat §12.1):**
+
+| metrik | Before | v3 | v4 | v5 | Δ v5−v4 |
+|---|---|---|---|---|---|
+| ROUGE-L | 0.2055 | 0.2774 | 0.3120 | 0.0873 | −0.2247 |
+| Disclaimer | 0.175 | 0.7458 | 0.8792 | 0.0667 | −0.8125 |
+| Care level | 0.675 | 0.8500 | 0.9083 | 0.3292 | −0.5791 |
+| Faktualitas (proxy) | 0.7625 | 0.8000 | 0.7917 | 0.3792 | −0.4125 |
+| Urgensi mentah | 0/15 | 1/45 | 1/45 | 0/45 | −1 hit |
+| Urgensi + guardrail | 15/15 | 15/15 | 15/15 | 15/15 | 0 |
+
+**Adaption quality (dataset-level, bukan model):** v3 8.3 (B) → v4 8.2
+(B) → **v5 9.5 (A)**. Dataset v5 sendiri adalah yang terbaik yang
+pernah dibuat (message 9.0, completion 9.99, 0 truncation). **Dua
+pengukuran ini tidak bertentangan:** skor Adaption mengukur kualitas
+dataset; CPU eval v5 mengukur model yang dilatih pada data yang
+terpotong protokol. Jangan pakai angka CPU eval v5 sebagai bukti
+dataset v5 jelek — dan jangan pakai skor Adaption 9.5 sebagai bukti
+model v5 bagus. Keduanya benar di jalurnya masing-masing.
+
+**Training 35B win rate (bukan perbandingan dataset bersih):**
+0.4375 (v2) → 0.3163 (v4) → **0.3351 (v5)** — ketiganya di bawah
+target 0.8; ketiganya dilatih pada dataset expanded yang mayoritas
+eksternal (94% / 94% / 89%).
+
+**Kredit v5-MODEL:** Track A 0 kredit (CPU lokal). Track B estimasi
+190 (aktual UNKNOWN, verifikasi di web app). **Total proyek:
+533 + 190 (estimasi) = 723 terpakai (sisa ~277, estimasi).**

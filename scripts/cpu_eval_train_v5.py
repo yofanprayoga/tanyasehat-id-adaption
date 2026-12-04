@@ -9,6 +9,10 @@ Identical to scripts/cpu_eval_train_v2.py EXCEPT:
     train_log.json, exit 0 instead of re-training (re-running train on a
     finished out-dir overwrote train_log.json with final_loss 0.0 — legacy
     bug, see EVAL.md §12).
+  - --gradient-checkpointing: OOM mitigation ladder for MAX_LEN=1024
+    (seed 42 was SIGKILLed, exit 137, at step 82/222 on 2026-12-04 ~14:08
+    UTC). Trades ~30% slower steps for much lower activation memory; batch
+    size and step count are unchanged, so the protocol stays comparable.
 
 Trains Qwen2.5-0.5B-Instruct with LoRA on CPU:
   After v5: datasets/cpu_eval_train_after_v5_sample147.jsonl (147 rows)
@@ -75,6 +79,9 @@ def main():
     ap.add_argument("--max-len", type=int, default=1024,
                     help="truncate each example to this many tokens "
                          "(pre-flight: 1024 -> 0/147 truncated on v5)")
+    ap.add_argument("--gradient-checkpointing", action="store_true",
+                    help="OOM mitigation: recompute activations in backward "
+                         "(slower steps, much less activation memory)")
     ap.add_argument("--max-steps", type=int, default=-1,
                     help="smoke-test only: cap training steps")
     ap.add_argument("--limit-rows", type=int, default=0,
@@ -120,6 +127,13 @@ def main():
                       task_type="CAUSAL_LM")
     model = get_peft_model(model, lora)
     model.print_trainable_parameters()
+    if args.gradient_checkpointing:
+        # PEFT + gradient checkpointing needs input grads enabled, else
+        # backward fails (no grad flows to the embeddings).
+        model.gradient_checkpointing_enable(
+            gradient_checkpointing_kwargs={"use_reentrant": False})
+        model.enable_input_require_grads()
+        print("gradient checkpointing ENABLED (OOM mitigation)")
 
     targs = TrainingArguments(
         output_dir=args.out_dir,
@@ -137,6 +151,9 @@ def main():
         data_seed=args.seed,
         bf16=False,
         fp16=False,
+        gradient_checkpointing=args.gradient_checkpointing,
+        gradient_checkpointing_kwargs=(
+            {"use_reentrant": False} if args.gradient_checkpointing else None),
         max_steps=args.max_steps,
         dataloader_num_workers=0,
     )
@@ -180,6 +197,7 @@ def main():
     log = {"base": args.base, "train_file": args.train_file,
            "rows": len(rows), "tokens": n_tok, "answer_tokens": n_label,
            "max_len": MAX_LEN,
+           "gradient_checkpointing": args.gradient_checkpointing,
            "epochs": args.epochs, "lr": args.lr, "batch": args.batch,
            "lora_r": args.lora_r, "seed": args.seed,
            "system_prompt": SYSTEM,

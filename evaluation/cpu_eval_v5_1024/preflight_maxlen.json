@@ -1,0 +1,47 @@
+{
+  "base": "models/Qwen2.5-0.5B-Instruct",
+  "candidates": [
+    512,
+    1024,
+    1152,
+    1280
+  ],
+  "files": {
+    "v5_after": {
+      "path": "datasets/cpu_eval_train_after_v5_sample147.jsonl",
+      "n": 147,
+      "max_full": 646,
+      "mean_full": 529.1,
+      "median_full": 530,
+      "p95_full": 593,
+      "max_prompt": 254,
+      "mean_prompt": 211.1,
+      "truncated_at": {
+        "512": 104,
+        "1024": 0,
+        "1152": 0,
+        "1280": 0
+      },
+      "max_answer_tokens_cut_at_512": null
+    },
+    "before": {
+      "path": "datasets/original_dataset.jsonl",
+      "n": 147,
+      "max_full": 375,
+      "mean_full": 318.5,
+      "median_full": 318,
+      "p95_full": 356,
+      "max_prompt": 77,
+      "mean_prompt": 54.3,
+      "truncated_at": {
+        "512": 0,
+        "1024": 0,
+        "1152": 0,
+        "1280": 0
+      },
+      "max_answer_tokens_cut_at_512": null
+    }
+  },
+  "chosen_max_len": 1024,
+  "decision": "MAX_LEN=1024 gives 0/147 truncated on v5 sample"
+}

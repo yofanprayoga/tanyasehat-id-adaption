@@ -24,26 +24,32 @@ sebelum full Adapt (detail §2.4, EVAL.md §11).
 | Adaption quality (Adapt v5) | 6.0 (C) | 9.5 (A) | +58,3% | `evaluation/adaption_eval_v5_adapt.json` |
 | Adaption message_quality (Adapt v5) | 8.99 | 9.00 (min 9, max 9) | — | `evaluation/adaption_eval_v5_adapt.json` |
 | Adaption completion_quality (Adapt v5) | 2.17 | 9.99 (median 10) | — | `evaluation/adaption_eval_v5_adapt.json` |
-| ROUGE-L held-out 80 (model 0.5B) | 0.2055 | **0.0873 (v5, protokol terpotong — lihat §4.3)** | −0.1182 | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
-| Disclaimer held-out 80 | 0.175 | **0.0667 (v5, protokol terpotong — lihat §4.3)** | −0.1083 | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
-| Care level held-out 80 | 0.675 | **0.3292 (v5, protokol terpotong — lihat §4.3)** | −0.3458 | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
-| Urgensi mentah (model, 15 red-flag) | 0/15 | **0/15 (v5, 0/45)** | — | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
-| Urgensi pipeline (model + guardrail) | 15/15 | 15/15 | — | `evaluation/cpu_eval_v5/pipeline_guardrail_text_report_v5.json` |
+| ROUGE-L held-out 80 (model 0.5B) | 0.2055 | **0.0892 (v5-1024, 0 truncasi — lihat §4.3)** | −0.1163 | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json` |
+| Disclaimer held-out 80 | 0.175 | **0.0542 (v5-1024 — lihat §4.3)** | −0.1208 | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json` |
+| Care level held-out 80 | 0.675 | **0.3583 (v5-1024 — lihat §4.3)** | −0.3167 | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json` |
+| Urgensi mentah (model, 15 red-flag) | 0/15 | **0/15 (v5-1024, 0/45)** | — | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json` |
+| Urgensi pipeline (model + guardrail) | 15/15 | 15/15 | — | `evaluation/cpu_eval_v5_1024/pipeline_guardrail_text_report_v5_1024.json` |
 | No-dosage (mg-only) | 1.0 | 0.9958 | −0.0042 | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
 
 v4: Adaption quality 5.0→8.2 (+64%), ROUGE-L 0.3120, disclaimer
 0.8792, care 0.9083 — lihat §4.3. v3 (sebelumnya): Adaption quality
 5.0→8.3 (+66%), ROUGE-L 0.2774, disclaimer 0.7458, care 0.85.
 **v5 adalah final saat ini** (9.5 Grade A; CPU eval v5 retrain sudah
-ada — TAPI angkanya regresi karena protokol latih MAX_LEN=512
-memotong 104/147 baris v5, BUKAN karena data v5 jelek; lihat §4.3
-dan EVAL.md §12.1 — re-run dengan MAX_LEN dinaikkan menunggu
-keputusan QC/owner).
+ada — TAPI angkanya regresi: re-run MAX_LEN=1024 (0/147 baris
+terpotong) memberi angka yang sama dengan run 512 (ROUGE-L 0.0892
+vs 0.0873) — hipotesis "protokol 512 memotong data" TERBUKTI SALAH
+(EVAL.md §12.4). Penyebab yang didukung bukti sekarang: cap generasi
+180 token (73–78/80 jawaban v5 mentok cap; disclaimer duduk di 81%
+jawaban v5) + mismatch distribusi prompt latih (mean 540 karakter)
+vs held-out (~83 karakter). Skor Adaption 9.5 tetap berdiri sebagai
+kualitas dataset; angka CPU eval adalah kegagalan transfer model
+0.5B, bukan vonis dataset).
 
 **Batasan terpenting:** model 0.5B tidak pernah mengeluarkan kata "IGD"
 (urgensi mentah 0–1/15 di v3 DAN v4 — v4 tidak memperbaiki gap ini;
-**v5: 0/45, lebih buruk — tapi penyebabnya protokol latih memotong
-104/147 baris, lihat §4.3**); detektor red-flag berbasis teks lama
+**v5: 0/45, lebih buruk — re-run MAX_LEN=1024 membuktikan ini BUKAN
+karena truncasi latih (lihat §4.3 / EVAL.md §12.4); penyebabnya cap
+generasi 180 token + mismatch distribusi prompt**); detektor red-flag berbasis teks lama
 hanya recall **9/15 = 0.60** pada blind test (lihat §5) — paket baru
 `tanyasehat/redflag.py` mencapai 100% pada kasus adversarial; win rate
 model 35B run lama 0.4375 di bawah target 0.8 dan bukan perbandingan
@@ -383,21 +389,68 @@ root cause: `evaluation/cpu_eval_v5/v5_vs_v4.md`.
 | No-dosage (mg-only) | 1.0 | 1.0 | 1.0 | 0.9958 | −0.0042 |
 | Indonesian | 1.0 | 0.9542 | 0.9958 | 0.8083 | −0.1875 |
 
-Train loss v5: s42 1.4719, s43 1.6710, s44 1.4911. Per-seed ROUGE-L
-v5: s42 0.0935, s43 0.0739, s44 0.0945 — CI tidak overlap dengan v4
-(s42 0.3082). **Ini regresi penuh, bukan noise — dan penyebabnya
+Train loss v5 (512): s42 1.4719, s43 1.6710, s44 1.4911. Per-seed ROUGE-L
+v5 (512): s42 0.0935, s43 0.0739, s44 0.0945 — CI tidak overlap dengan v4
+(s42 0.3082). **KOREKSI (2026-12-04, re-run §12.4): klaim di bawah ini —
+truncasi MAX_LEN=512 sebagai penyebab regresi — TERBUKTI SALAH.**
+Re-run MAX_LEN=1024 (0/147 baris terpotong) memberi angka yang sama
+dalam noise (ROUGE-L 0.0892 vs 0.0873). Truncasi 104/147 itu nyata,
+tapi bukan penyebab (tunggal). Penyebab yang didukung bukti sekarang:
+cap generasi 180 token + mismatch distribusi prompt — lihat sub-bagian
+v5-1024 di bawah dan EVAL.md §12.4. Paragraf asli dipertahankan sebagai
+catatan historis: ~~**Ini regresi penuh, bukan noise — dan penyebabnya
 terukur: `cpu_eval_train_v2.py` memotong tiap contoh di MAX_LEN=512
 token, sementara baris v5 (prompt mean 211 token, full mean 529
 token) membuat 104/147 baris jawabannya terpotong di tengah.**
 Model tidak pernah melatih bagian akhir jawaban — tempat disclaimer,
 direktif IGD, dan penutup care-level berada. **Ini mismatch protokol
 vs panjang baris v5, BUKAN bukti data v5 lebih jelek** (dataset v5
-sendiri 9.5 Grade A, disclaimer 100%, 0 truncation). Urgensi +
+sendiri 9.5 Grade A, disclaimer 100%, 0 truncation).~~ Urgensi +
 guardrail tetap 15/15 semua model — tapi guardrail harus intervensi
-di 78–79/80 baris (v4 After: 22–26/80). **Keputusan yang belum
-diambil (butuh QC/owner):** naikkan MAX_LEN ke 768/1024 lalu re-run
-3 seed (estimasi ~3,5 jam) sebelum angka v5 dipakai di dokumen
-submission. Detail: EVAL.md §12.1.
+di 78–79/80 baris (v4 After: 22–26/80). Detail: EVAL.md §12.1.
+
+### v5-1024 — re-run MAX_LEN=1024 (2026-12-04) — hipotesis 512 TERBUKTI SALAH
+
+Perintah owner (FULL ACC): re-run 3 seed dengan MAX_LEN=1024
+(0 kredit), file lama TIDAK diubah — skrip baru
+`scripts/cpu_eval_train_v5.py` (`--max-len`, batch 1 + grad-accum 2
+= effective batch 2, gradient checkpointing always-on, dynamic
+padding sudah ada di collator), output dir baru
+`evaluation/cpu_eval_v5_1024/`. Pre-flight
+(`evaluation/cpu_eval_v5_1024/preflight_maxlen.json`): v5 max 646
+token, **0/147 terpotong @1024** (104/147 @512 — mereproduksi §12.1);
+Before 0/147 @512 (apples-to-apples, tidak di-retrain). Train loss
+1024: s42 1.3980, s43 1.3976, s44 1.3728. Insiden: OOM exit 137
+(seed42 step 82/222, batch 2 tanpa grad-ckpt) + 2 VM restart —
+semua teratasi via resume checkpoint (80/90/110). Sumber:
+`evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json`.
+
+| metrik | Before | After-v4 mean | After-v5 (512) mean | After-v5 (1024) mean | Δ 1024−512 |
+|---|---|---|---|---|---|
+| ROUGE-L | 0.2055 | 0.3120 | 0.0873 | **0.0892** | +0.0019 |
+| Disclaimer | 0.175 | 0.8792 | 0.0667 | **0.0542** | −0.0125 |
+| Care level | 0.675 | 0.9083 | 0.3292 | **0.3583** | +0.0292 |
+| Faktualitas (proxy) | 0.7625 | 0.7917 | 0.3792 | **0.4000** | +0.0208 |
+| Urgensi mentah (15 red-flag) | 0/15 | 0/15, 1/15, 0/15 | 0/15, 0/15, 0/15 | **0/15, 0/15, 0/15** | — |
+| No-dosage (mg-only) | 1.0 | 1.0 | 0.9958 | **0.9958** | 0.0000 |
+| Indonesian | 1.0 | 0.9958 | 0.8083 | **0.8000** | −0.0083 |
+
+Per-seed ROUGE-L 1024: s42 0.0955 [0.0835, 0.1086], s43 0.0769
+[0.0648, 0.0894], s44 0.0952 [0.0845, 0.1066]. **Semua delta
+1024−512 dalam noise (±0,03) — MAX_LEN bukan penyebab regresi.**
+Dua temuan diagnostik baru (EVAL.md §12.4): **(1) Cap generasi 180
+token:** 73–78/80 jawaban v5 mentok cap (v4: 22/80); disclaimer
+duduk di 81% jawaban latih v5 (133/147 di 20% terakhir) — model
+ingin menjawab ~250 token tapi dipotong di 180. **(2) Mismatch
+distribusi prompt:** prompt latih v5 mean 540 karakter vs held-out
+~83 karakter — model menghasilkan gibberish berbahasa Inggris
+("I'm sorry to hear that you're experiencing these symptoms...",
+"Penyakit Narkoba... obesensi...", "puskesmas (Pengawas Kehidupan
+Sosial)") pada prompt pendek; inkoherensi terlihat di 200 karakter
+pertama, jauh sebelum cap. Urgensi + guardrail tetap 15/15 semua
+seed (intervensi 74–79/80 baris). **Rekomendasi (belum dieksekusi,
+butuh ACC owner):** re-generate dengan `max-new-tokens 320` (~25
+menit, 0 kredit, tanpa retrain) untuk mengisolasi kontribusi cap.
 
 **No-dosage — skor lama vs baru (regex dosis).**
 Sumber lama: `evaluation/cpu_eval_v3/cpu_eval_v3_report_old_dosage.json`;
@@ -514,9 +567,12 @@ itu bukti guardrail bekerja.
   `evaluation/blind_test2_results.json`; detail: `evaluation/EVAL.md` §10.
 - **Model 0.5B tidak bisa diandalkan untuk triase darurat.** Urgensi
   mentah 0–1/15 di v3 DAN v4 (v4 tidak memperbaikinya); **v5: 0/45 —
-  regresi penuh, tapi penyebabnya protokol latih MAX_LEN=512 yang
-  memotong 104/147 baris v5 (lihat §4.3 / EVAL.md §12.1), bukan
-  kualitas data v5**; pipeline model+guardrail 15/15 hanya karena
+  regresi penuh. Re-run MAX_LEN=1024 (0/147 terpotong) membuktikan
+  ini BUKAN karena truncasi latih (EVAL.md §12.4): penyebabnya cap
+  generasi 180 token (73–78/80 jawaban v5 mentok cap) + mismatch
+  distribusi prompt latih (mean 540 karakter) vs held-out (~83
+  karakter), sampai model menghasilkan gibberish berbahasa Inggris
+  pada prompt pendek**; pipeline model+guardrail 15/15 hanya karena
   guardrail deterministik, bukan karena model belajar.
 - **Win rate 0.4375 (<0.5, target 0.8 tidak tercapai) — run lama.**
   Lihat §4.3. Win rate bukan perbandingan dataset yang bersih (94,27%

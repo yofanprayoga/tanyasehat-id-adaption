@@ -32,7 +32,11 @@
       (support question) drafted, **menunggu dikirim Fan**; option B
       (rented GPU) proposal ready for ACC (`evaluation/OPTION_B_PROPOSAL.md`);
       option C (submit without eval) rejected by QC. See README
-      "Model training".
+      "Model training". **v5 update (2026-12-04): CPU eval re-run
+      MAX_LEN=1024 (0/147 truncated) — After LOSES on v5 (ROUGE-L
+      0.0892 vs Before 0.2055); the MAX_LEN=512 truncation hypothesis
+      was FALSIFIED (EVAL.md §12.4). The honest finding is recorded,
+      not hidden; the Adaption 9.5 dataset score stands separately.**
 - [x] **Training run complete** (owner-launched via web app, 190 credits,
       balance 696 → 684 after Adapt v3): AutoScientist run `018bc465`,
       Qwen3.6 35B A3B LoRA r=8, succeeded 3/3, best win rate 0.4375
@@ -63,26 +67,34 @@
 | requirement | where in the repo |
 |---|---|
 | Original dataset (147 rows + 80 held-out) | `datasets/original_dataset.jsonl`, `datasets/held_out_eval.jsonl` |
-| Improved dataset (**1,106 rows, v3**) | `datasets/improved_dataset_v3.jsonl` (v1 347-row file kept as `datasets/improved_dataset.jsonl`; v2 1,147-row file kept as `datasets/improved_dataset_v2.jsonl`) |
-| Before/after evaluation results | `evaluation/EVAL.md` (§9 = v3 CPU eval, §8 = manual rubric; + `evaluation/independent_eval_v3.json`, `evaluation/cpu_eval_v3_report.json`) |
+| Improved dataset (**1,148 rows, v5, current final, 9.5 Grade A**) | `datasets/improved_dataset_v5.jsonl` (v3 1,106-row file kept as `datasets/improved_dataset_v3.jsonl`; v2 1,147-row file kept as `datasets/improved_dataset_v2.jsonl`; v1 347-row file kept as `datasets/improved_dataset.jsonl`) |
+| Before/after evaluation results | `evaluation/EVAL.md` (§9 = v3 CPU eval, §12.1 = v5 CPU eval MAX_LEN=512, §12.4 = v5 re-run MAX_LEN=1024 ablation — 512 hypothesis FALSIFIED; §8 = manual rubric; + `evaluation/independent_eval_v3.json`, `evaluation/cpu_eval_v3_report.json`, `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json`) |
 | Adaption quality scores (Before vs After) | `evaluation/adaption_eval_adapt.json` (7.0→7.3), `evaluation/adaption_eval_invent.json` (8.0→8.1), `evaluation/adaption_eval_phase2_adapt.json` (8.0→8.1), `evaluation/adaption_eval_v3_adapt.json` (5.0→8.3) |
 | Run notes (IDs, configs, credits, official scores) | `evaluation/RUNS.md` |
 | README (what it is, how to reproduce, limitations) | `README.md` (incl. not-for-emergency-triage disclaimer at the top) |
 | Demo | `demo/index.html` + `demo/demo_data.json` (regenerated from v3, verified 8/8; disclaimer box; screenshot `evaluation/demo_v3_final_screenshot.png`) |
 | Data sources & licences | `datasets/DATA_SOURCES.md`, `datasets/DATASET.md` |
-| Model details | **trained** — AutoScientist run `018bc465` (Qwen3.6 35B A3B, LoRA r=8/α=8, 1 epoch, 2× H100), best win rate 0.4375 (target 0.8 not reached); artifact `evaluation/trained_model_018bc465.bin`; raw API response `evaluation/training_run_raw.json`; full record in `evaluation/RUNS.md` (Run 9) and README "Model training". **Held-out model eval:** CPU version RUN (After wins on v3); 35B eval BLOCKED (see limitations). |
+| Model details | **trained** — AutoScientist run `018bc465` (Qwen3.6 35B A3B, LoRA r=8/α=8, 1 epoch, 2× H100), best win rate 0.4375 (target 0.8 not reached); artifact `evaluation/trained_model_018bc465.bin`; raw API response `evaluation/training_run_raw.json`; full record in `evaluation/RUNS.md` (Run 9) and README "Model training". **v5 training** — AutoScientist run `f202d114` (domain 9.000/general 0, effective 10.148), best win rate **0.3351** (1/3 iterations, early stop, target 0.8 not reached); artifact `evaluation/trained_model_f202d114.bin`; full record in `evaluation/EVAL.md` §12.2. **Held-out model eval:** CPU version RUN (After wins on v3); **on v5 After LOSES — ROUGE-L 0.0892 vs Before 0.2055 (MAX_LEN=1024, 0 truncation; the MAX_LEN=512 truncation hypothesis was FALSIFIED, EVAL.md §12.4)**; 35B eval BLOCKED (see limitations). |
 
 ## Honest limitations to state in the submission (do not hide)
 
 1. **The model trained on this dataset cannot be trusted for emergency
    triage.** On the frozen 80-question held-out set, the Qwen2.5-0.5B
    model directed red-flag emergencies to IGD in 0/15, 1/15, 0/15 across
-   three seeds — it says "see a doctor soon / go to a puskesmas" instead
-   of "go to the emergency room / call 119". The dataset itself is correct
+   three seeds on v3 — it says "see a doctor soon / go to a puskesmas"
+   instead of "go to the emergency room / call 119". **On v5 it is
+   worse: 0/45 raw urgency, and the model generates incoherent text
+   on short held-out prompts (English openings, hallucinated terms).
+   A MAX_LEN=1024 re-run (0/147 training rows truncated) proves this
+   is NOT caused by training truncation (EVAL.md §12.4): the evidence
+   points to the 180-token generation cap (73–78/80 v5 answers hit
+   it; the disclaimer sits at 81% of v5 answers) + a train/test
+   prompt-distribution mismatch (v5 training prompts average 540
+   characters vs ~83 for held-out).** The dataset itself is correct
    (every red-flag row directs to IGD), but the model does not reliably
-   reproduce that directive. Full analysis in `evaluation/EVAL.md` §9.
-   The README and the demo carry an explicit not-for-emergency-triage
-   disclaimer.
+   reproduce that directive. Full analysis in `evaluation/EVAL.md`
+   §9 and §12.4. The README and the demo carry an explicit
+   not-for-emergency-triage disclaimer.
 2. The held-out model evaluation is at **small scale** (0.5B, 147-row
    training sample, 3 epochs) — it does not settle the 35B question. The
    platform's own built-in evaluation says the trained 35B model won only

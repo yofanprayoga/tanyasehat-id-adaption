@@ -24,12 +24,27 @@ echo "=== v5-1024 run started $(date -u +%FT%TZ) ==="
 echo "MAX_LEN=$MAXLEN (pre-flight 0/147 truncated on v5 sample)"
 
 for seed in 42 43 44; do
-  echo "=== $(date -u +%FT%TZ) train After seed $seed (MAX_LEN=$MAXLEN) ==="
-  $PY scripts/cpu_eval_train_v5.py --base $BASE --train-file $SAMPLE \
-    --out-dir $OUT/model_after_seed$seed --epochs 3 --lr 2e-4 \
-    --lora-r 16 --seed $seed --max-len $MAXLEN \
-    > evaluation/cpu_eval_v5_1024_train_after_seed$seed.log 2>&1
-  echo "train seed $seed exit: $?"
+  # Retry loop (2026-12-04 fix): the plain v5 script moved on to the next
+  # seed when train was killed (exit 137), leaving the seed incomplete.
+  # Retry a failed seed up to 3 times (resume from checkpoint); abort the
+  # whole run instead of silently skipping a seed.
+  attempt=1
+  while [ $attempt -le 3 ]; do
+    echo "=== $(date -u +%FT%TZ) train After seed $seed (MAX_LEN=$MAXLEN) attempt $attempt ==="
+    $PY scripts/cpu_eval_train_v5.py --base $BASE --train-file $SAMPLE \
+      --out-dir $OUT/model_after_seed$seed --epochs 3 --lr 2e-4 \
+      --lora-r 16 --seed $seed --max-len $MAXLEN \
+      > evaluation/cpu_eval_v5_1024_train_after_seed$seed.log 2>&1
+    rc=$?
+    echo "train seed $seed attempt $attempt exit: $rc"
+    if [ $rc -eq 0 ]; then break; fi
+    attempt=$((attempt + 1))
+    if [ $attempt -gt 3 ]; then
+      echo "FATAL: train seed $seed failed 3 times, aborting run"
+      exit 1
+    fi
+    sleep 30
+  done
 done
 
 for f in gen_zeroshot.jsonl gen_before.jsonl; do

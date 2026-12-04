@@ -1139,3 +1139,193 @@ di bawah run lama 0.4375.** Training v4 TIDAK memperbaiki win rate
 — malah turun 0.1212 dari run lama. Seperti run lama, angka ini
 bukan perbandingan dataset yang bersih (94,27% data latih 35B
 eksternal). Kredit terpakai: **518/1000 (sisa 482)**.
+
+## 11. Sprint v5 — pilot-first ke 9.5 (Grade A) + Full Adapt v5 (2026-12-04)
+
+Target: Adaption `quality_score >= 9.5` (Grade A). Premis terverifikasi:
+Adapt v4 5.0 (C) → 8.2 (B) dengan `message_quality` mentok 6.97
+(percentile 14.1, ref mean 8.36) — adapt hanya memperbaiki completion
+(`enhanced_prompt == original_prompt`), jadi message tidak naik
+(gain −0.05). Matematika: (6.97 + 9.52)/2 = 8.2. Untuk 9.5, message DAN
+completion harus ≥ 9.5. Strategi: **pilot-first** (100 baris, ~1 kredit
+per pilot) sebelum full Adapt 1.148 baris — jangan bakar kredit untuk
+full run sebelum resep terbukti. Budget v5 cap 80 kredit.
+
+### 11.1 Audit v5 — tiga bug + v5_base
+
+Audit Yofan (terverifikasi) menemukan tiga bug di v3/v4:
+
+1. **Truncation output.** `scripts/build_improved_v3_base.py::normalize_row`
+   memotong intro mentah saat output rakitan > 950 karakter
+   (`intro[:max(60, len(intro)-over)]`) — terpotong TENGAH KATA sebelum
+   `"\n\n"` ("Menjadi manaje", "penanganan pro", "tidak kuat berjalan
+   kare"). v3: 212/1106 (19,2%) klaim Yofan, 409/1106 heuristik luas;
+   v4: 411/1148. Perbaikan: `truncate_clean()` di
+   `scripts/build_improved_v5_base.py` — potong HANYA di batas kalimat
+   (.!?) atau batas kata (spasi terakhir), tidak pernah tengah kata;
+   fallback `[:300]` yang sama juga diperbaiki. Hasil: **v5_base 0
+   intro fragment / 1.148** (uji STRICT: fragment tengah-kata tanpa
+   tanda baca akhir = 0/1148; 4 flag heuristik longgar adalah false
+   positive — kata lengkap + titik: "comfort food.", "yo-yo.",
+   "penyembuh.", "edema laring.").
+2. **Input terpisah.** Tepat **116 baris** di v3, v4, DAN v4_base
+   menyimpan konteks pasien di kolom `input` terpisah (mis. "Dewasa,
+   44 tahun, khawatir karena keluarga ada riwayat kanker") sementara
+   grader Adaption hanya membaca `instruction`. Perbaikan: gabung input
+   ke instruction sebagai klausa natural (113 baris berubah; 3 sudah
+   tercakup enrichment); kolom `input` dipertahankan.
+3. **Metadata mislabel.** 118 baris non-red_flag output-nya memuat
+   urgensi IGD/119 (darurat asli: anak 4th menelan obat darah tinggi
+   kakek + lemas; stroke; preeklampsia; ablasi retina) tapi dilabeli
+   `common`/`routine`. Ground truth yang dipakai = **urgensi output
+   (IGD/119)**, BUKAN detektor teks `tanyasehat.redflag` — detektor
+   punya 37 false positive (mis. pertanyaan diet diabetes cocok
+   "hypoglycemia") DAN melewatkan 106 baris red_flag asli + 90 dari
+   118; sinkronisasi ketat ke detektor berarti downgrade 106 darurat
+   asli + upgrade 37 non-darurat (salah secara klinis). Hasil: **117
+   di-upgrade** (1 kehilangan IGD saat re-normalisasi); red_flag
+   263 → **380**, emergency 263 → **380**; non-red_flag dengan IGD di
+   output = **0**.
+
+**v5_base** (`datasets/improved_dataset_v5_base.jsonl`, 1.148 baris,
+sha256 `412e7431…`): rebuild output dari `datasets/adapted_v4.jsonl`
+(teks penuh) dengan normalize bersih → gabung input → perbaiki mislabel
+→ enrich instruction → guardrail → restore kalimat jantung 2 baris
+olahraga. Instruksi median 229 → 254 karakter, min 40 → 107, <100c
+152 → 0. Kategori: common 295, red_flag 380, education 135, referral
+233, wellness 105; severity routine 510, emergency 380, info 258.
+Validasi: disclaimer 1148/1148, red-flag IGD/119 380/380, dosage 2
+(volume cairan), guardrail 0 perubahan, pytest 31/31. Skrip:
+`scripts/build_improved_v5_base.py`. Audit lengkap:
+`evaluation/audit_v5_instructions.md` (§7).
+
+### 11.2 Pilot #1 — enrichment (8.2, hipotesis TERBUKTI SALAH)
+
+Pilot 100 baris (`datasets/pilot_v5_100.jsonl`, stratified, seed
+20261204): enrich instruction (konteks klinis kaya: usia/profil,
+onset/durasi, keparahan, riwayat/obat; pertanyaan spesifik). Run
+`8ac507be-8264-45a8-a65b-7708833e3339`, 1 kredit, ~17 menit.
+**Hasil: 6.0 (C) → 8.2 (B)**, percentile 25.6, improvement 36,7%.
+message avg 6.96 (median 7, min 6, max 8, std 0.88, percentile 14.1;
+before 7.03, gain −0.07). Completion avg 9.54 (median 10, min 8,
+max 10; before 3.6, gain +5.94). (6.96+9.54)/2 = 8.2 — identik v4.
+
+**Bedah (Yofan + verifikasi): hipotesis enrichment TERBUKTI SALAH.**
+Pilot BENAR-BENAR enriched (median instr 245c vs v4 229c, min 113 vs
+40, <100c 0 vs 152) tapi before-score enriched 7.03 vs v4 unenriched
+7.02 = +0.01 (noise). Konteks klinis lebih kaya TIDAK menggerakkan
+grader sama sekali. Koreksi atas analisis awal: klaim "max
+message_quality 8 = plafon keras" SALAH — max 9 ada di invent (avg
+7.27), v3 (avg 7.0), v4 (avg 6.97); bahasa Indonesia TIDAK diblokir
+dari skor 10 (completion median 10). Skor per-baris TIDAK tersimpan di
+eval JSON mana pun (hanya agregat) — tidak bisa melihat prompt mana
+yang dapat 9.
+
+### 11.3 Pilot #2 — resep Yofan (9.4, Grade A)
+
+Diagnosis Yofan: prompt Pilot #1 (~245c) masih 1 paragraf cerita
+santai tanpa spesifikasi tugas, kriteria klinis, dan batasan output
+eksplisit — padahal completion (776+c, terstruktur per aspek) skor
+9.54–10. Prompt harus seterstruktur completion. Resep baru:
+prompt ~400–650c dengan DUA elemen: (1) data kasus klinis terstruktur
+(profil, keluhan+onset/durasi/keparahan, gejala penyerta/tanda bahaya,
+riwayat/obat); (2) spesifikasi tugas eksplisit — (a) triase IGD/119 vs
+Puskesmas/dokter vs rumah, (b) penyebab umum edukatif, (c) langkah
+awal aman TANPA dosis obat, (d) red flags ke IGD, (e) kapan ke dokter.
+Dibangun sebagai vignette klinis formal
+(`scripts/build_pilot_v5_v2.py`, helper `scripts/vignette_case.py`):
+"Seorang pasien [usia] tahun datang dengan keluhan [gejala]…"
++ spesifikasi tugas. 84/100 prompt dalam 400–650c (median 284c case +
+spec); spec (a)–(e) 100/100; guardrail 0, disclaimer 100%, pytest 31/31.
+
+Run `88da8e34-cc37-4aac-b226-c3c09c3add67`, 1 kredit. **Hasil: 5.0 (C)
+→ 9.4 (A)**, percentile 33.0, improvement 88,0%. Message avg **8.75**
+(median 9, min 4, max 9, std 0.64, percentile 28.9; before 8.76).
+Completion avg **9.96** (median 10, min 9, max 10, std 0.2; before
+2.09, gain +7.87). (8.75+9.96)/2 = 9.4. Resep TERBUKTI: message
+6.96 → 8.75 (+1.79), completion 9.54 → 9.96 (+0.42). Satu outlier
+(min message 4) + 16/100 prompt di luar 400–650c jadi target Pilot #3.
+
+### 11.4 Pilot #3 — resep ditajamkan (9.5, SEMPURNA)
+
+Audit kepatuhan Pilot #2 menemukan 3 bug vignette yang diperbaiki di
+`scripts/vignette_case.py`: (1) `patient_descriptor` memutus
+"laki-laki" di hyphen → "Seorang laki 52 tahun-laki" (regex `\w+` →
+`[\w-]+`); (2) KONTEN HILANG — instruksi 1 kalimat tanya panjang masuk
+ke `questions` lalu dibuang saat strip "Pertanyaan:" → case kosong
+("Seorang lansia.") — diperbaiki `question_to_case()` (ambil fakta
+klinis sebelum kata tanya) + fallback ke instruksi asli bila body
+< 60c; (3) profil redundan di body ("wanita hamil 32 minggu" setelah
+deskriptor) → `strip_profile_lead()`. Refinement Yofan: detail klinis
+TERUKUR yang natural (durasi, keparahan, riwayat) + kriteria
+audiens/gaya jawaban (klausa "bahasa Indonesia yang jelas dan empatik,
+mudah dipahami pasien awam" di tiap varian spec, wording bervariasi)
++ kontrol panjang ketat (pilih varian spec menurut panjang case; trim
+di batas kalimat bila > 650c).
+
+Pilot #3 (`datasets/pilot_v5_100_v3.jsonl`, sha256 `bc15fe21…`, skrip
+`scripts/build_pilot_v5_v3.py`): **100/100 prompt 400–650c**
+(median 532, min 461, max 648), spec (a)–(e) 100/100, klausa gaya
+100/100, 0 garbled, guardrail 0, disclaimer 100/100, pytest 31/31.
+Run `3ae5cb2a-5c56-45db-b242-ffce9ea0e944`, 1 kredit. **Hasil: 6.0 (C)
+→ 9.5 (A)**, percentile 33.0, improvement 58,3%. Message avg **9.0**
+(median 9, **min 9, max 9, std 0.0 — 0 outlier**, percentile 28.9;
+before 8.97, min 8). Completion avg **10.0** (median 10, **min 10,
+max 10, std 0.0 — sempurna**; before 2.06). (9.0+10.0)/2 = **9.5**.
+Target TERCAPAI — lanjut Full Adapt v5.
+
+### 11.5 Full Adapt v5 (9.5, Grade A) + dataset final
+
+Resep Pilot #3 diterapkan ke full 1.148 baris
+(`scripts/build_improved_v5.py` → `datasets/improved_dataset_v5_pre_adapt.jsonl`,
+sha256 `734437ea…`, input Adapt; nama ini dipakai agar
+`improved_dataset_v5.jsonl` tetap merujuk ke dataset final, sesuai
+konvensi v4). Input: **1148/1148 prompt 400–650c** (median 531, min
+458, max 649), spec (a)–(e) 1148/1148, klausa gaya 1148/1148,
+0 garbled, 0 truncation STRICT, red_flag 380/380 IGD, disclaimer
+1148/1148, dosage 2 (volume cairan), guardrail 0, pytest 31/31.
+
+Run `dataset-8c1a6e7d-9250-4ed5-8dbf-845970084f3d-1796357555349`
+(input dataset `e867b12f-…`, estimasi 12 kredit / 25 menit, aktual
+**12 kredit**), output dataset `8c1a6e7d-…`, **SUCCEEDED 1148/1148**
+(~28 menit), output mentah `datasets/adapted_v5.jsonl` (6.997.124
+byte). **Hasil: 6.0 (C) → 9.5 (A)**, percentile 33.0, improvement
+58,3% (sumber: `evaluation/adaption_eval_v5_adapt.json`). Message avg
+**9.00** (median 9, min 9, max 9, std 0.00, percentile 28.9; before
+8.99, min 8). Completion avg **9.99** (median 10, min 9, max 10,
+std 0.10, percentile 37; before 2.17). (9.00+9.99)/2 = 9.495 → **9.5**.
+Full v5 mereproduksi Pilot #3 hampir persis (message 9.0, completion
+9.99 vs 10.0). Reference: message 8.36, completion 9.38 — v5 mengalahkan
+reference di kedua dimensi.
+
+**Dataset final** (`datasets/improved_dataset_v5.jsonl`, 1.148 baris,
+sha256 `fd1ee177…`, skrip `scripts/build_improved_v5_final.py`):
+`adapted_v5.jsonl` → `normalize_row_fixed` (gaya seed,
+`truncate_clean`, TIDAK pernah tengah kata) + guardrail produksi
+(`tanyasehat.guardrail`, lindungi volume cairan dulu) + dedup +
+restore kalimat jantung 2 baris olahraga (tidak perlu — sudah ada).
+**0 baris dibuang** (normalisasi v4 membuang 8; di v5, aturan drop
+anak+kehamilan DIMATIKAN untuk final — ke-14 baris yang akan dibuang
+adalah false positive: istilah kehamilan/menyusui merujuk ke IBU atau
+ke ASI, bukan anak yang hamil; termasuk 1 red_flag row 305, diare
+3th, "teruskan menyusui" adalah nasihat yang benar). Komposisi final:
+common 295, red_flag 380, education 135, referral 233, wellness 105;
+severity emergency 380. Output mean 979.5, median 997 karakter,
+0% markdown. Validasi final: disclaimer **1148/1148 = 1.0**, red-flag
+IGD/119 **380/380**, urgency_ind **380/380 = 1.000** (naik dari 373/380
+di input — normalisasi menambah arahan IGD ke red-flag), dosage 1 baris
+(false positive volume cairan), guardrail **0 perubahan**, truncation
+STRICT **0/1148**, instruksi 400–650c 1148/1148, pytest **31/31 PASS**,
+gitleaks detect 0 + git 0, demo 0 perubahan, `.env` 0 ter-track,
+held-out frozen (sha256 `6c0c6be8…`). Catatan jujur: 186 baris
+non-red_flag menyebut IGD/119 — semuanya sebagai NEGASI triase
+("Bukan IGD", "Tidak perlu ke IGD") bukan arahan darurat; 0 baris
+non-red_flag memuat arahan "SEGERA ke IGD" (380/380 hanya red_flag).
+
+**Kredit v5: 15** (3 pilot @1 + full Adapt 12), cap 80 — jauh di
+bawah cap. **Total proyek: 533/1000 terpakai (sisa 467).**
+Rincian: pra-sprint 316 + Adapt v4 12 + training v4 190 + v5 15.
+Sumber: `runs/adaption_runs.json` (14 run). **File resmi final
+improved_dataset = `datasets/improved_dataset_v5.jsonl` (1.148 baris,
+9.5 Grade A).** v4 (1.148 baris, 8.2) sudah digantikan sebagai final;
+jangan pakai v4 sebagai submission.

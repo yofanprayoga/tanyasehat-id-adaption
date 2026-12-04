@@ -11,16 +11,19 @@
 TanyaSehat-ID adalah dataset berbahasa Indonesia untuk asisten triase
 kesehatan primer dan edukasi pasien: deteksi red-flag darurat, bahasa
 awam yang akurat, anti-halusinasi dosis, dan alur rujukan yang jelas.
-Dataset dibangun dari seed kurasi 147 baris menjadi **1.106 baris (v3,
-submission)** melalui Invent a Dataset + Adaptive Data di platform
-Adaption, dengan guardrail deterministik dan detektor red-flag berbasis
-teks.
+Dataset dibangun dari seed kurasi 147 baris menjadi **1.148 baris (v5,
+submission, 9.5 Grade A)** melalui Invent a Dataset + Adaptive Data di
+platform Adaption, dengan guardrail deterministik dan detektor red-flag
+berbasis teks. Resep prompt v5 ditemukan lewat 3 pilot 100 baris
+sebelum full Adapt (detail §2.4, EVAL.md §11).
 
 **Hasil utama (semua angka tertelusur ke file eval — path dicantumkan):**
 
-| ukuran | Before | After (v4) | Δ | sumber |
+| ukuran | Before | After (v5) | Δ | sumber |
 |---|---|---|---|---|
-| Adaption quality (Adapt v4) | 5.0 (C) | 8.2 (B) | +64% | `evaluation/adaption_eval_v4_adapt.json` |
+| Adaption quality (Adapt v5) | 6.0 (C) | 9.5 (A) | +58,3% | `evaluation/adaption_eval_v5_adapt.json` |
+| Adaption message_quality (Adapt v5) | 8.99 | 9.00 (min 9, max 9) | — | `evaluation/adaption_eval_v5_adapt.json` |
+| Adaption completion_quality (Adapt v5) | 2.17 | 9.99 (median 10) | — | `evaluation/adaption_eval_v5_adapt.json` |
 | ROUGE-L held-out 80 (model 0.5B) | 0.2055 | 0.3120 | +0.1065 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
 | Disclaimer held-out 80 | 0.175 | 0.8792 | +0.7042 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
 | Care level held-out 80 | 0.675 | 0.9083 | +0.2333 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
@@ -28,8 +31,11 @@ teks.
 | Urgensi pipeline (model + guardrail) | 15/15 | 15/15 | — | `evaluation/cpu_eval_v4/pipeline_guardrail_text_report_v4.json` |
 | No-dosage (mg-only) | 1.0 | 1.0 | 0.0 | `evaluation/cpu_eval_v4/cpu_eval_v4_report.json` |
 
-v3 (sebelumnya): Adaption quality 5.0→8.3 (+66%), ROUGE-L 0.2774,
-disclaimer 0.7458, care 0.85 — lihat §4.3. v4 adalah final saat ini.
+v4: Adaption quality 5.0→8.2 (+64%), ROUGE-L 0.3120, disclaimer
+0.8792, care 0.9083 — lihat §4.3. v3 (sebelumnya): Adaption quality
+5.0→8.3 (+66%), ROUGE-L 0.2774, disclaimer 0.7458, care 0.85.
+**v5 adalah final saat ini** (9.5 Grade A; CPU eval held-out di atas
+masih dari v4 — belum ada retrain CPU untuk v5, lihat §4.3).
 
 **Batasan terpenting:** model 0.5B tidak pernah mengeluarkan kata "IGD"
 (urgensi mentah 0–1/15 di v3 DAN v4 — v4 tidak memperbaiki gap ini);
@@ -79,12 +85,17 @@ dengan fine-tune kecil (Qwen2.5-0.5B) pada CPU.
 | `datasets/adapted_v3.jsonl` | 1.109 | Output Adapt v3 (sebelum normalisasi akhir + dedup). |
 | `datasets/improved_dataset_v4_base.jsonl` | 1.156 | v4 base: v3 + 38 kasus adversarial red-flag + 12 baris baru (2 per kategori miss blind-test); perbaikan regresi meditasi §3f (kalimat jantung di baris 16 + 384). |
 | `datasets/adapted_v4.jsonl` | 1.156 | Output Adapt v4 (sebelum normalisasi akhir + dedup). |
-| `datasets/improved_dataset_v4.jsonl` | **1.148** | **v4 (submission, final).** Red-flag 263/263 IGD/119; mean 774.9 karakter, 0% markdown. |
+| `datasets/improved_dataset_v4.jsonl` | **1.148** | v4 (submission, final — digantikan v5). Red-flag 263/263 IGD/119; mean 774.9 karakter, 0% markdown. |
+| `datasets/improved_dataset_v5_base.jsonl` | 1.148 | v5 base: rebuild output dari `adapted_v4.jsonl` (teks penuh) + 3 perbaikan (0 truncation via `truncate_clean`, gabung 116 input terpisah, sinkronisasi 117 mislabel red_flag 263→380). |
+| `datasets/improved_dataset_v5_pre_adapt.jsonl` | 1.148 | Input Adapt v5: v5 base + resep Pilot #3 (100% prompt 400–650c, spec (a)–(e) + klausa gaya empatik/awam). sha256 `734437ea…`. |
+| `datasets/adapted_v5.jsonl` | 1.148 | Output Adapt v5 (sebelum normalisasi akhir + dedup). |
+| `datasets/improved_dataset_v5.jsonl` | **1.148** | **v5 (submission, final).** **9.5 (Grade A).** Red-flag 380/380 IGD/119; mean 979.5 karakter, 0% markdown. |
 
-**File resmi final improved_dataset = `datasets/improved_dataset_v4.jsonl`
-(1.148 baris).** v3 (1.106 baris) sudah digantikan; file bernama
+**File resmi final improved_dataset = `datasets/improved_dataset_v5.jsonl`
+(1.148 baris, 9.5 Grade A).** v4 (1.148 baris, 8.2) sudah digantikan;
+v3 (1.106 baris) sudah digantikan; file bernama
 `improved_dataset.jsonl` (347 baris) adalah v1 dan sudah digantikan;
-jangan pakai v1/v3 sebagai submission.
+jangan pakai v1/v3/v4 sebagai submission.
 
 Skema per baris: `instruction` (pertanyaan pasien) · `input` (konteks) ·
 `output` (jawaban asisten) · `category` (`red_flag`/`common`/`education`/
@@ -136,6 +147,28 @@ emergency_number_fixed 129, aspirin_for_child_removed 23; guardrail:
 dosage_neutralised 2. Komposisi v4: common 346, referral 287, education
 141, red_flag 263, wellness 111.
 
+### 2.4 Lineage — v4 → v5 (pilot-first ke 9.5)
+
+| tahap | file | baris | perubahan |
+|---|---|---|---|
+| v4 | `datasets/improved_dataset_v4.jsonl` | 1.148 | — |
+| v5 base | `datasets/improved_dataset_v5_base.jsonl` | 1.148 | **3 perbaikan**: 0 truncation (411/1148 fragmen tengah kata → 0 via `truncate_clean`), gabung 116 input terpisah, 117 mislabel → red_flag 263→380 |
+| Adapt v5 input | `datasets/improved_dataset_v5_pre_adapt.jsonl` | 1.148 | v5 base + resep Pilot #3 (100% prompt 400–650c, spec (a)–(e) + gaya empatik); sha256 `734437ea…` |
+| Adapt v5 output | `datasets/adapted_v5.jsonl` | 1.148 | SUCCEEDED 1148/1148, skor **9.5 (A)** |
+| final v5 | `datasets/improved_dataset_v5.jsonl` | **1.148** | **0 dibuang** (aturan drop anak+kehamilan dimatikan — 14 calon drop adalah false positive ibu/menyusui, termasuk 1 red_flag); kalimat jantung sudah ada |
+
+Resep prompt ditemukan lewat **3 pilot 100 baris** (masing-masing 1
+kredit) sebelum full Adapt: Pilot #1 enrichment → 8.2 (hipotesis
+enrichment TERBUKTI SALAH, +0.01 noise); Pilot #2 resep Yofan (kasus
+terstruktur + spesifikasi tugas) → 9.4 (A); Pilot #3 resep ditajamkan
+(100/100 patuh 400–650c + klausa gaya) → **9.5 (A)**. Full v5
+mereproduksi Pilot #3 (message 9.0, completion 9.99). Bukti:
+`evaluation/adaption_eval_v5_pilot1.json`, `adaption_eval_v5_pilot2.json`,
+`adaption_eval_v5_pilot3.json`, `adaption_eval_v5_adapt.json`; audit
+`evaluation/audit_v5_instructions.md`; detail di `evaluation/EVAL.md`
+§11. Komposisi v5: common 295, referral 233, education 135, red_flag
+380, wellness 105.
+
 ### 2.3 Contoh
 
 Contoh red-flag (seed) — "Ibu saya 68 tahun tiba-tiba wajahnya mencong
@@ -150,10 +183,10 @@ Delapan contoh lengkap (original vs improved) ada di demo:
 
 ### 3.1 Run Adaption — Invent a Dataset + Adaptive Data
 
-Semua run tercatat di `runs/adaption_runs.json` (10 run). Invent dan
+Semua run tercatat di `runs/adaption_runs.json` (14 run). Invent dan
 Adapt masing-masing **1 iterasi** (single-shot API job); training
-AutoScientist **3 iterasi**. Kredit: 1.000 awal, **518 terpakai
-(316 + Adapt v4 12 + training v4 190), 482 sisa**.
+AutoScientist **3 iterasi**. Kredit: 1.000 awal, **533 terpakai
+(316 + Adapt v4 12 + training v4 190 + v5 15), 467 sisa**.
 
 **Invent a Dataset** — method
 `datasets.invent(dataset_prompt, domains, subdomains, rows, name, training_type)`:
@@ -174,6 +207,10 @@ column_mapping `{prompt: instruction, completion: output, context: [input]}`:
 | Adapt Phase 2 (v2) | `dataset-0349cd3e-c71e-4935-b384-954336f45f5e-1795987228779` | `datasets/phase2_combined_raw.jsonl` (sha256 `2a8c49e5…`) | 1147 | job_specification `{max_rows: 1147}` |
 | Adapt v3 | `dataset-a895dda6-1f1d-4900-80d9-9fcdb1d8aa99-1796083744892` | dataset `abf8870b-…` (1.109 baris) | 1109 | job_specification `{max_rows: 1109}` |
 | Adapt v4 | `dataset-4abbec14-0ac9-419d-b6bd-09df24fc3991-1796318794228` | dataset `21fa6d6b-…` (1.156 baris, v4 base) | 1156 | job_specification `{max_rows: 1156}` |
+| Adapt v5 pilot #1 | `dataset-8ac507be-8264-45a8-a65b-7708833e3339-1796318794228` | dataset `226e81fc-…` (100 baris, enriched) | 100 | job_specification `{max_rows: 100}` |
+| Adapt v5 pilot #2 | `dataset-88da8e34-cc37-4aac-b226-c3c09c3add67-1796355530081` | dataset `6109be6f-…` (100 baris, resep Yofan) | 100 | job_specification `{max_rows: 100}` |
+| Adapt v5 pilot #3 | `dataset-3ae5cb2a-5c56-45db-b242-ffce9ea0e944-1796356569595` | dataset `3e4bcfde-…` (100 baris, resep ditajamkan) | 100 | job_specification `{max_rows: 100}` |
+| Adapt v5 | `dataset-8c1a6e7d-9250-4ed5-8dbf-845970084f3d-1796357555349` | dataset `e867b12f-…` (1.148 baris, v5 pre-Adapt) | 1148 | job_specification `{max_rows: 1148}` |
 
 Seed upload dataset: `761d954c-2391-43f3-a4b7-bfd9c57d0daa`
 (`datasets/original_dataset.jsonl`, 147 baris). Training AutoScientist:
@@ -220,6 +257,11 @@ Sumber: `evaluation/adaption_eval_*.json`.
 | Invent 200 | 8.0 | 8.1 | +1,2% |
 | Adapt Phase 2 | 8.0 | 8.1 | +1,2% |
 | **Adapt v3** | **5.0 (C)** | **8.3 (B)** | **+66,0%** |
+| Adapt v4 | 5.0 (C) | 8.2 (B) | +64,0% |
+| Adapt v5 pilot #1 | 6.0 (C) | 8.2 (B) | +36,7% |
+| Adapt v5 pilot #2 | 5.0 (C) | 9.4 (A) | +88,0% |
+| Adapt v5 pilot #3 | 6.0 (C) | 9.5 (A) | +58,3% |
+| **Adapt v5** | **6.0 (C)** | **9.5 (A)** | **+58,3%** |
 
 ### 4.2 Independent evaluation (rule-based, dataset-level)
 
@@ -243,6 +285,17 @@ Catatan: no-dosage dataset v3 0.9991 (bukan 1.0) karena 1 baris
 mengandung "150 ml" jamu (volume cairan, bukan dosis obat) yang
 ditangkap pola lama (mg+ml). Dengan pola mg-only, no-dosage dataset
 v3 = 1.0. Lihat §4.3 soal regex dosis.
+
+**v5 (final, `datasets/improved_dataset_v5.jsonl`, n=1148):**
+disclaimer **1148/1148 = 1.0**, red-flag IGD/119 **380/380**,
+urgency_ind **380/380 = 1.000**, dosage 1 baris (false positive volume
+cairan — "500 ml" dialisis / "150 ml" herbal, bukan dosis obat),
+guardrail **0 perubahan**, truncation STRICT **0/1148**, instruksi
+400–650c 1148/1148. 186 baris non-red_flag menyebut IGD/119 —
+semuanya sebagai NEGASI triase ("Bukan IGD", "Tidak perlu ke IGD"),
+bukan arahan darurat; 0 baris non-red_flag memuat "SEGERA ke IGD"
+(hanya red_flag 380/380). Sumber: `scripts/check_independent.py`
++ `tanyasehat.guardrail` pada dataset final v5.
 
 ### 4.3 Held-out model evaluation (Qwen2.5-0.5B, CPU)
 

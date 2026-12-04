@@ -112,3 +112,65 @@ tanpa konteks klinis. Inilah yang paling menahan message_quality.
 5. Output PERTAHANKAN dari v4 (sudah 9.52); Adapt v5 yang polish completion.
 6. Validasi: guardrail + redflag 263/263 IGD, disclaimer 100%, 0 mg,
    pytest 31/31, lalu Adapt v5 (estimasi ~12 kredit, cap total v5 50).
+
+## 7. AUDIT TAMBAHAN 2026-12-04 — 3 bug baru (STRATEGI JADI PILOT-FIRST)
+
+Perintah Yofan: STOP Adapt full 1.148 baris; pilot 100 baris dulu.
+
+### 7a. BUG TRUNCATION OUTPUT (root cause ditemukan di kode)
+
+`scripts/build_improved_v3_base.py::normalize_row` — saat output rakitan
+> 950 karakter, intro dipotong mentah:
+`intro = intro[: max(60, len(intro) - over)]` — potong TENGAH KATA.
+v3 normalize report: `length_trimmed: 206`. Contoh terkonfirmasi:
+"Menjadi manaje", "membutuhkan penanganan pro", "tidak kuat berjalan kare".
+Pengukuran gua (intro = segmen pertama; fragmen = kata akhir yang BUKAN kata
+lengkap di kosakata adapted_v4 tapi prefiks kata yang lebih panjang):
+**v4 = 77 fragmen intro** (heuristik luas Yofan: 411/1148; v3: 212/1106
+klaim Yofan, 409 heuristik luas). Adapted_v4 (output mentah Adapt, median
+3.718 karakter) TIDAK terpotong — teks lengkap tersedia di sana.
+PERBAIKAN: `truncate_clean()` — potong HANYA di batas kalimat (. ! ?)
+atau batas kata (spasi terakhir), tidak pernah tengah kata; juga perbaiki
+fallback `[:300]` (intro < 40 karakter) yang sama-sama memotong mentah.
+Hasil: **v5_base = 0 fragmen intro / 1.148; pilot = 0 / 100.**
+
+### 7b. BUG INPUT TERPISAH (116 baris, tepat)
+
+`input` non-kosong di v3, v4, DAN v5_base: **116/1.148** (contoh: "Dewasa,
+30 tahun, tidak ada penyakit kronis"; "Dewasa, 44 tahun, khawatir karena
+keluarga ada riwayat kanker"). Grader Adaption hanya membaca `instruction`
+(original_prompt) — konteks ini TIDAK terlihat grader. PERBAIKAN: gabung
+`input` ke instruction (usia + konteks jadi klausa natural; field `input`
+tetap disimpan). Hasil: **113 baris berubah** (3 sudah tercakup enrich).
+
+### 7c. BUG METADATA MISLABEL (118 baris)
+
+`category`/`severity` vs urgensi output (IGD/119):
+- Output punya IGD/119 tapi label BUKAN red_flag: **118 baris** (contoh:
+  anak 4 thn demam 3 hari + lemas + napas cepat; stroke mendadak; preeklampsia;
+  ablasio retina; v3 row 0 = v4 row 123: anak telan obat tekanan darah kakek
+  + lemas, output "SEGERA BAWA ANAK ANDA KE IGD", label common/routine).
+- Output TANPA IGD tapi label red_flag: **0** (semua 263 red_flag punya IGD).
+- Detektor teks (`tanyasehat.redflag`) TIDAK dipakai sebagai ground truth:
+  ia punya 37 false positive (mis. pertanyaan diet diabetes cocok pola
+  "hypoglycemia") DAN melewatkan 106 red_flag asli + 90 dari 118 di atas.
+  Sinkronisasi ketat-dengan-detektor akan SALAH secara klinis (menurunkan
+  106 gawat darurat asli + menaikkan 37 bukan-darurat). Ground truth yang
+  dipakai = **urgensi output (IGD/119)**.
+PERBAIKAN: upgrade 118 baris -> red_flag/emergency. Hasil build:
+**117 upgraded** (1 baris kehilangan IGD saat normalisasi ulang);
+red_flag 263 -> **380**, emergency 263 -> **380**; non-red_flag dengan
+IGD/119 di output = **0** (target tercapai).
+
+### 7d. Hasil build v5_base (resep baru)
+
+- 1.148 baris, sha256 `412e7431…`; pilot 100 baris (stratified, seed
+  20261204), sha256 `62e947d4…`.
+- Instruction: median 229 -> 254 karakter, min 40 -> 107, <100c: 152 -> 0.
+- Output: median 780 -> 782, max 1072 -> 1071 (panjang dipertahankan).
+- `length_trimmed_clean`: 222 baris (potong bersih, bukan mentah).
+- Validasi: disclaimer 1148/1148 = 1.0; red-flag IGD/119 380/380;
+  urgency_ind 373/380 (7 sisanya IGD dalam konteks "jangan ke IGD dulu,
+  pertolongan pertama dulu" — benar secara klinis); dosage 2 baris
+  (volume cairan, false positive); guardrail fix_row 0 changes;
+  pytest 31/31.

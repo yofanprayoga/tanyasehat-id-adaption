@@ -7,6 +7,12 @@
 #   - output dir evaluation/cpu_eval_v5_1024/ (old 512 files untouched)
 #   - completed-dir guard lives in the train script: a finished seed is
 #     skipped instantly, an in-progress seed resumes from its checkpoint.
+#   - owner order 2026-12-04 14:20 UTC (anti-OOM + speedup): train runs
+#     batch 1 + grad-accum 2 (effective batch 2, same as the 512 run) with
+#     gradient checkpointing always on; dynamic padding was already in the
+#     collator (pads to batch max, never to MAX_LEN), so MAX_LEN stays 1024.
+#     OOM escalation on exit 137: --max-len 768 (pre-flight max 646 < 768,
+#     still 0/147 truncated).
 # Resumable across VM restarts: re-run this script and it picks up where
 # it left off (train skip/resume, gen skips answered indices).
 # Run detached: setsid nohup bash scripts/cpu_eval_v5_1024_run_all.sh > evaluation/cpu_eval_v5_1024_run_all.log 2>&1 &
@@ -28,28 +34,26 @@ for seed in 42 43 44; do
   # seed when train was killed (exit 137), leaving the seed incomplete.
   # Retry a failed seed up to 3 times (resume from checkpoint); abort the
   # whole run instead of silently skipping a seed.
-  # OOM ESCALATION LADDER (parent instruction 14:15 UTC — never retry the
-  # same config after an OOM-kill): exit 137 on attempt 1 -> retry with
-  # --gradient-checkpointing; exit 137 on attempt 2 -> retry with
-  # --gradient-checkpointing --batch 1 (441 steps). Other exits retry the
-  # same config (transient VM-restart kills are not OOM).
+  # OOM ESCALATION LADDER (owner order 2026-12-04 14:20 UTC — never retry
+  # the same config after an OOM-kill): exit 137 on attempt 1 -> retry
+  # with --max-len 768 (pre-flight max 646 < 768, still 0/147 truncated,
+  # same data, only shorter padding). Other exits retry the same config
+  # (transient VM-restart kills are not OOM).
   extra_args=""
   attempt=1
   while [ $attempt -le 3 ]; do
     echo "=== $(date -u +%FT%TZ) train After seed $seed (MAX_LEN=$MAXLEN) attempt $attempt $extra_args ==="
     $PY scripts/cpu_eval_train_v5.py --base $BASE --train-file $SAMPLE \
       --out-dir $OUT/model_after_seed$seed --epochs 3 --lr 2e-4 \
-      --lora-r 16 --seed $seed --max-len $MAXLEN $extra_args \
+      --lora-r 16 --seed $seed --max-len $MAXLEN \
+      --batch 1 --grad-accum 2 $extra_args \
       > evaluation/cpu_eval_v5_1024_train_after_seed$seed.log 2>&1
     rc=$?
     echo "train seed $seed attempt $attempt exit: $rc"
     if [ $rc -eq 0 ]; then break; fi
     if [ $rc -eq 137 ] && [ $attempt -eq 1 ]; then
-      echo "OOM-kill (137) on attempt 1 -> escalating to --gradient-checkpointing"
-      extra_args="--gradient-checkpointing"
-    elif [ $rc -eq 137 ] && [ $attempt -eq 2 ]; then
-      echo "OOM-kill (137) on attempt 2 -> escalating to --gradient-checkpointing --batch 1"
-      extra_args="--gradient-checkpointing --batch 1"
+      echo "OOM-kill (137) on attempt 1 -> escalating to --max-len 768"
+      extra_args="--max-len 768"
     fi
     attempt=$((attempt + 1))
     if [ $attempt -gt 3 ]; then

@@ -13,6 +13,13 @@ Identical to scripts/cpu_eval_train_v2.py EXCEPT:
     (seed 42 was SIGKILLed, exit 137, at step 82/222 on 2026-12-04 ~14:08
     UTC). Trades ~30% slower steps for much lower activation memory; batch
     size and step count are unchanged, so the protocol stays comparable.
+  - 2026-12-04 14:20 UTC (owner order): gradient checkpointing ALWAYS ON,
+    per_device_train_batch_size=1 + gradient_accumulation_steps=2, so the
+    EFFECTIVE batch stays 2 (identical to the 512 run) and the optimizer
+    step count stays 222 — resume from checkpoint-80 stays compatible
+    (same examples-per-optimizer-step mapping). Dynamic padding was
+    ALREADY in the collator (pads to the longest sequence IN THE BATCH,
+    never to MAX_LEN), so MAX_LEN stays 1024 (pre-flight 0/147 truncated).
 
 Trains Qwen2.5-0.5B-Instruct with LoRA on CPU:
   After v5: datasets/cpu_eval_train_after_v5_sample147.jsonl (147 rows)
@@ -73,15 +80,18 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--epochs", type=float, default=3.0)
     ap.add_argument("--lr", type=float, default=2e-4)
-    ap.add_argument("--batch", type=int, default=2)
+    ap.add_argument("--batch", type=int, default=1,
+                    help="micro-batch size (owner order 2026-12-04: 1, "
+                         "with --grad-accum 2 -> effective batch 2, same "
+                         "as the 512 run)")
+    ap.add_argument("--grad-accum", type=int, default=2,
+                    help="gradient accumulation steps (effective batch = "
+                         "batch x grad-accum)")
     ap.add_argument("--lora-r", type=int, default=16)
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--max-len", type=int, default=1024,
                     help="truncate each example to this many tokens "
                          "(pre-flight: 1024 -> 0/147 truncated on v5)")
-    ap.add_argument("--gradient-checkpointing", action="store_true",
-                    help="OOM mitigation: recompute activations in backward "
-                         "(slower steps, much less activation memory)")
     ap.add_argument("--max-steps", type=int, default=-1,
                     help="smoke-test only: cap training steps")
     ap.add_argument("--limit-rows", type=int, default=0,
@@ -127,17 +137,18 @@ def main():
                       task_type="CAUSAL_LM")
     model = get_peft_model(model, lora)
     model.print_trainable_parameters()
-    if args.gradient_checkpointing:
-        # PEFT + gradient checkpointing needs input grads enabled, else
-        # backward fails (no grad flows to the embeddings).
-        model.gradient_checkpointing_enable(
-            gradient_checkpointing_kwargs={"use_reentrant": False})
-        model.enable_input_require_grads()
-        print("gradient checkpointing ENABLED (OOM mitigation)")
+    # Gradient checkpointing ALWAYS ON (owner order 2026-12-04, anti-OOM):
+    # recompute activations in backward. PEFT needs input grads enabled,
+    # else backward fails (no grad flows to the embeddings).
+    model.gradient_checkpointing_enable(
+        gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.enable_input_require_grads()
+    print("gradient checkpointing ENABLED (always-on, owner order)")
 
     targs = TrainingArguments(
         output_dir=args.out_dir,
         per_device_train_batch_size=args.batch,
+        gradient_accumulation_steps=args.grad_accum,
         num_train_epochs=args.epochs,
         learning_rate=args.lr,
         lr_scheduler_type="cosine",
@@ -151,9 +162,8 @@ def main():
         data_seed=args.seed,
         bf16=False,
         fp16=False,
-        gradient_checkpointing=args.gradient_checkpointing,
-        gradient_checkpointing_kwargs=(
-            {"use_reentrant": False} if args.gradient_checkpointing else None),
+        gradient_checkpointing=True,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
         max_steps=args.max_steps,
         dataloader_num_workers=0,
     )
@@ -197,7 +207,8 @@ def main():
     log = {"base": args.base, "train_file": args.train_file,
            "rows": len(rows), "tokens": n_tok, "answer_tokens": n_label,
            "max_len": MAX_LEN,
-           "gradient_checkpointing": args.gradient_checkpointing,
+           "gradient_checkpointing": True,
+           "grad_accum": args.grad_accum,
            "epochs": args.epochs, "lr": args.lr, "batch": args.batch,
            "lora_r": args.lora_r, "seed": args.seed,
            "system_prompt": SYSTEM,

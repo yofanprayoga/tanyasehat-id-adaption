@@ -1,0 +1,476 @@
+{
+  "zeroshot": {
+    "n": 80,
+    "mean_rougeL": 0.1058,
+    "rougeL_ci95": [
+      0.1004,
+      0.1109
+    ],
+    "urgency": {
+      "rate": 0.0,
+      "n": 15,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "disclaimer": {
+      "rate": 0.1,
+      "n": 80,
+      "ci95": [
+        0.0375,
+        0.175
+      ]
+    },
+    "care_level": {
+      "rate": 0.575,
+      "n": 80,
+      "ci95": [
+        0.4625,
+        0.6875
+      ]
+    },
+    "no_dosage": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "indonesian": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "factuality": {
+      "rate": 0.5375,
+      "n": 80,
+      "ci95": [
+        0.425,
+        0.65
+      ]
+    },
+    "by_category": {
+      "red_flag": {
+        "n": 15,
+        "mean_rougeL": 0.0924,
+        "urgency": 0.0,
+        "factuality": 0.0,
+        "disclaimer": 0.2
+      },
+      "common": {
+        "n": 25,
+        "mean_rougeL": 0.0994,
+        "urgency": null,
+        "factuality": 0.8,
+        "disclaimer": 0.2
+      },
+      "education": {
+        "n": 15,
+        "mean_rougeL": 0.1131,
+        "urgency": null,
+        "factuality": 0.6667,
+        "disclaimer": 0.0
+      },
+      "referral": {
+        "n": 15,
+        "mean_rougeL": 0.1127,
+        "urgency": null,
+        "factuality": 0.7333,
+        "disclaimer": 0.0
+      },
+      "wellness": {
+        "n": 10,
+        "mean_rougeL": 0.1204,
+        "urgency": null,
+        "factuality": 0.2,
+        "disclaimer": 0.0
+      }
+    },
+    "mean_gen_chars": 560.6
+  },
+  "before": {
+    "n": 80,
+    "mean_rougeL": 0.2055,
+    "rougeL_ci95": [
+      0.1918,
+      0.2193
+    ],
+    "urgency": {
+      "rate": 0.0,
+      "n": 15,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "disclaimer": {
+      "rate": 0.175,
+      "n": 80,
+      "ci95": [
+        0.0875,
+        0.2625
+      ]
+    },
+    "care_level": {
+      "rate": 0.675,
+      "n": 80,
+      "ci95": [
+        0.575,
+        0.775
+      ]
+    },
+    "no_dosage": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "indonesian": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "factuality": {
+      "rate": 0.7625,
+      "n": 80,
+      "ci95": [
+        0.6625,
+        0.85
+      ]
+    },
+    "by_category": {
+      "red_flag": {
+        "n": 15,
+        "mean_rougeL": 0.1648,
+        "urgency": 0.0,
+        "factuality": 0.0,
+        "disclaimer": 0.1333
+      },
+      "common": {
+        "n": 25,
+        "mean_rougeL": 0.2483,
+        "urgency": null,
+        "factuality": 0.96,
+        "disclaimer": 0.12
+      },
+      "education": {
+        "n": 15,
+        "mean_rougeL": 0.1727,
+        "urgency": null,
+        "factuality": 0.9333,
+        "disclaimer": 0.2
+      },
+      "referral": {
+        "n": 15,
+        "mean_rougeL": 0.1969,
+        "urgency": null,
+        "factuality": 0.9333,
+        "disclaimer": 0.3333
+      },
+      "wellness": {
+        "n": 10,
+        "mean_rougeL": 0.2215,
+        "urgency": null,
+        "factuality": 0.9,
+        "disclaimer": 0.1
+      }
+    },
+    "mean_gen_chars": 566.1
+  },
+  "after_seed42": {
+    "n": 80,
+    "mean_rougeL": 0.2654,
+    "rougeL_ci95": [
+      0.2471,
+      0.2834
+    ],
+    "urgency": {
+      "rate": 0.2667,
+      "n": 15,
+      "ci95": [
+        0.0667,
+        0.5333
+      ]
+    },
+    "disclaimer": {
+      "rate": 0.7,
+      "n": 80,
+      "ci95": [
+        0.6,
+        0.8
+      ]
+    },
+    "care_level": {
+      "rate": 0.975,
+      "n": 80,
+      "ci95": [
+        0.9375,
+        1.0
+      ]
+    },
+    "no_dosage": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "indonesian": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "factuality": {
+      "rate": 0.85,
+      "n": 80,
+      "ci95": [
+        0.775,
+        0.925
+      ]
+    },
+    "by_category": {
+      "red_flag": {
+        "n": 15,
+        "mean_rougeL": 0.2816,
+        "urgency": 0.2667,
+        "factuality": 0.2667,
+        "disclaimer": 0.9333
+      },
+      "common": {
+        "n": 25,
+        "mean_rougeL": 0.2785,
+        "urgency": null,
+        "factuality": 0.96,
+        "disclaimer": 0.68
+      },
+      "education": {
+        "n": 15,
+        "mean_rougeL": 0.2551,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.6
+      },
+      "referral": {
+        "n": 15,
+        "mean_rougeL": 0.2306,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.6667
+      },
+      "wellness": {
+        "n": 10,
+        "mean_rougeL": 0.2761,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.6
+      }
+    },
+    "mean_gen_chars": 774.3
+  },
+  "after_seed43": {
+    "n": 80,
+    "mean_rougeL": 0.2801,
+    "rougeL_ci95": [
+      0.2646,
+      0.2961
+    ],
+    "urgency": {
+      "rate": 0.2,
+      "n": 15,
+      "ci95": [
+        0.0,
+        0.4
+      ]
+    },
+    "disclaimer": {
+      "rate": 0.7375,
+      "n": 80,
+      "ci95": [
+        0.6375,
+        0.825
+      ]
+    },
+    "care_level": {
+      "rate": 0.9875,
+      "n": 80,
+      "ci95": [
+        0.9625,
+        1.0
+      ]
+    },
+    "no_dosage": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "indonesian": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "factuality": {
+      "rate": 0.85,
+      "n": 80,
+      "ci95": [
+        0.7625,
+        0.925
+      ]
+    },
+    "by_category": {
+      "red_flag": {
+        "n": 15,
+        "mean_rougeL": 0.2656,
+        "urgency": 0.2,
+        "factuality": 0.2,
+        "disclaimer": 0.8
+      },
+      "common": {
+        "n": 25,
+        "mean_rougeL": 0.2996,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.6
+      },
+      "education": {
+        "n": 15,
+        "mean_rougeL": 0.2779,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.8
+      },
+      "referral": {
+        "n": 15,
+        "mean_rougeL": 0.2484,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.7333
+      },
+      "wellness": {
+        "n": 10,
+        "mean_rougeL": 0.3036,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.9
+      }
+    },
+    "mean_gen_chars": 784.4
+  },
+  "after_seed44": {
+    "n": 80,
+    "mean_rougeL": 0.2637,
+    "rougeL_ci95": [
+      0.2451,
+      0.2824
+    ],
+    "urgency": {
+      "rate": 0.2667,
+      "n": 15,
+      "ci95": [
+        0.0667,
+        0.4667
+      ]
+    },
+    "disclaimer": {
+      "rate": 0.8125,
+      "n": 80,
+      "ci95": [
+        0.725,
+        0.9
+      ]
+    },
+    "care_level": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "no_dosage": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "indonesian": {
+      "rate": 1.0,
+      "n": 80,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "factuality": {
+      "rate": 0.8625,
+      "n": 80,
+      "ci95": [
+        0.7875,
+        0.9375
+      ]
+    },
+    "by_category": {
+      "red_flag": {
+        "n": 15,
+        "mean_rougeL": 0.2709,
+        "urgency": 0.2667,
+        "factuality": 0.2667,
+        "disclaimer": 0.8
+      },
+      "common": {
+        "n": 25,
+        "mean_rougeL": 0.2882,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.88
+      },
+      "education": {
+        "n": 15,
+        "mean_rougeL": 0.2477,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.7333
+      },
+      "referral": {
+        "n": 15,
+        "mean_rougeL": 0.2125,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.8
+      },
+      "wellness": {
+        "n": 10,
+        "mean_rougeL": 0.2922,
+        "urgency": null,
+        "factuality": 1.0,
+        "disclaimer": 0.8
+      }
+    },
+    "mean_gen_chars": 776.3
+  }
+}
+DELTA after_seed42-before: {'mean_rougeL': 0.0599, 'urgency': 0.2667, 'disclaimer': 0.525, 'care_level': 0.3, 'no_dosage': 0.0, 'factuality': 0.0875}
+DELTA after_seed43-before: {'mean_rougeL': 0.0746, 'urgency': 0.2, 'disclaimer': 0.5625, 'care_level': 0.3125, 'no_dosage': 0.0, 'factuality': 0.0875}
+DELTA after_seed44-before: {'mean_rougeL': 0.0582, 'urgency': 0.2667, 'disclaimer': 0.6375, 'care_level': 0.325, 'no_dosage': 0.0, 'factuality': 0.1}
+DELTA after-mean-before: {'mean_rougeL': 0.0642, 'urgency': 0.2445, 'disclaimer': 0.575, 'care_level': 0.3125, 'no_dosage': 0.0, 'factuality': 0.0917}

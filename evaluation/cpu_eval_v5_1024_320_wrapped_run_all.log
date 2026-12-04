@@ -1,0 +1,21 @@
+=== v5-1024-320tok-wrapped run started 2026-12-04T21:07:01Z ===
+=== 2026-12-04T21:07:01Z gen After seed 42 (max_new_tokens=320, wrapped prompt) ===
+gen seed 42 exit: 0
+aliased gen_after_seed42_320.jsonl -> gen_after_seed42.jsonl (scorer-compatible name; _320 file is canonical)
+=== 2026-12-04T21:12:38Z gen After seed 43 (max_new_tokens=320, wrapped prompt) ===
+gen seed 43 exit: 0
+aliased gen_after_seed43_320.jsonl -> gen_after_seed43.jsonl (scorer-compatible name; _320 file is canonical)
+=== 2026-12-04T21:28:37Z gen After seed 44 (max_new_tokens=320, wrapped prompt) ===
+gen seed 44 exit: 0
+aliased gen_after_seed44_320.jsonl -> gen_after_seed44.jsonl (scorer-compatible name; _320 file is canonical)
+=== 2026-12-04T21:44:11Z scoring v5-1024-320tok-wrapped ===
+score exit: 0
+=== 2026-12-04T21:44:16Z guardrail-text v5-1024-320tok-wrapped ===
+guardrail exit: 0
+    80 evaluation/cpu_eval_v5_1024_320tok_wrapped/gen_zeroshot.jsonl
+    80 evaluation/cpu_eval_v5_1024_320tok_wrapped/gen_before.jsonl
+    80 evaluation/cpu_eval_v5_1024_320tok_wrapped/gen_after_seed42_320.jsonl
+    80 evaluation/cpu_eval_v5_1024_320tok_wrapped/gen_after_seed43_320.jsonl
+    80 evaluation/cpu_eval_v5_1024_320tok_wrapped/gen_after_seed44_320.jsonl
+   400 total
+=== v5-1024-320tok-wrapped run done 2026-12-04T21:44:16Z ===

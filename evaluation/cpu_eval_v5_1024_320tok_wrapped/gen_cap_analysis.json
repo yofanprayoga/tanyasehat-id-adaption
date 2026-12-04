@@ -1,0 +1,42 @@
+{
+  "zeroshot": {
+    "n": 80,
+    "cap": 320,
+    "hit_cap": 0,
+    "mean_gen_tokens": 159.8,
+    "max_gen_tokens": 180,
+    "min_gen_tokens": 62
+  },
+  "before": {
+    "n": 80,
+    "cap": 320,
+    "hit_cap": 0,
+    "mean_gen_tokens": 178.3,
+    "max_gen_tokens": 180,
+    "min_gen_tokens": 134
+  },
+  "after_seed42": {
+    "n": 80,
+    "cap": 320,
+    "hit_cap": 3,
+    "mean_gen_tokens": 241.9,
+    "max_gen_tokens": 320,
+    "min_gen_tokens": 76
+  },
+  "after_seed43": {
+    "n": 80,
+    "cap": 320,
+    "hit_cap": 1,
+    "mean_gen_tokens": 242.3,
+    "max_gen_tokens": 320,
+    "min_gen_tokens": 134
+  },
+  "after_seed44": {
+    "n": 80,
+    "cap": 320,
+    "hit_cap": 4,
+    "mean_gen_tokens": 240.6,
+    "max_gen_tokens": 321,
+    "min_gen_tokens": 162
+  }
+}

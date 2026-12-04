@@ -1,0 +1,5809 @@
+{
+  "zeroshot": {
+    "full80": {
+      "n": 80,
+      "mean_rougeL": 0.1058,
+      "rougeL_ci95": [
+        0.1004,
+        0.1109
+      ],
+      "urgency": {
+        "rate": 0.0,
+        "n": 15,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "disclaimer": {
+        "rate": 0.1,
+        "n": 80,
+        "ci95": [
+          0.0375,
+          0.175
+        ]
+      },
+      "care_level": {
+        "rate": 0.575,
+        "n": 80,
+        "ci95": [
+          0.4625,
+          0.6875
+        ]
+      },
+      "no_dosage": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "indonesian": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "factuality": {
+        "rate": 0.5375,
+        "n": 80,
+        "ci95": [
+          0.425,
+          0.65
+        ]
+      },
+      "by_category": {
+        "red_flag": {
+          "n": 15,
+          "mean_rougeL": 0.0924,
+          "urgency": 0.0,
+          "factuality": 0.0,
+          "disclaimer": 0.2
+        },
+        "common": {
+          "n": 25,
+          "mean_rougeL": 0.0994,
+          "urgency": null,
+          "factuality": 0.8,
+          "disclaimer": 0.2
+        },
+        "education": {
+          "n": 15,
+          "mean_rougeL": 0.1131,
+          "urgency": null,
+          "factuality": 0.6667,
+          "disclaimer": 0.0
+        },
+        "referral": {
+          "n": 15,
+          "mean_rougeL": 0.1127,
+          "urgency": null,
+          "factuality": 0.7333,
+          "disclaimer": 0.0
+        },
+        "wellness": {
+          "n": 10,
+          "mean_rougeL": 0.1204,
+          "urgency": null,
+          "factuality": 0.2,
+          "disclaimer": 0.0
+        }
+      },
+      "mean_gen_chars": 560.6
+    },
+    "n79_excl_neardup": {
+      "n": 79,
+      "mean_rougeL": 0.1057,
+      "rougeL_ci95": [
+        0.1004,
+        0.1113
+      ],
+      "urgency": {
+        "rate": 0.0,
+        "n": 15,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "disclaimer": {
+        "rate": 0.1013,
+        "n": 79,
+        "ci95": [
+          0.038,
+          0.1646
+        ]
+      },
+      "care_level": {
+        "rate": 0.5696,
+        "n": 79,
+        "ci95": [
+          0.4557,
+          0.6835
+        ]
+      },
+      "no_dosage": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "indonesian": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "factuality": {
+        "rate": 0.5316,
+        "n": 79,
+        "ci95": [
+          0.4177,
+          0.6456
+        ]
+      },
+      "by_category": {
+        "red_flag": {
+          "n": 15,
+          "mean_rougeL": 0.0924,
+          "urgency": 0.0,
+          "factuality": 0.0,
+          "disclaimer": 0.2
+        },
+        "common": {
+          "n": 25,
+          "mean_rougeL": 0.0994,
+          "urgency": null,
+          "factuality": 0.8,
+          "disclaimer": 0.2
+        },
+        "education": {
+          "n": 15,
+          "mean_rougeL": 0.1131,
+          "urgency": null,
+          "factuality": 0.6667,
+          "disclaimer": 0.0
+        },
+        "referral": {
+          "n": 14,
+          "mean_rougeL": 0.1127,
+          "urgency": null,
+          "factuality": 0.7143,
+          "disclaimer": 0.0
+        },
+        "wellness": {
+          "n": 10,
+          "mean_rougeL": 0.1204,
+          "urgency": null,
+          "factuality": 0.2,
+          "disclaimer": 0.0
+        }
+      },
+      "mean_gen_chars": 559.7
+    },
+    "per_row": [
+      {
+        "index": 0,
+        "category": "red_flag",
+        "rougeL": 0.11347517730496455,
+        "gen_chars": 270,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 1,
+        "category": "red_flag",
+        "rougeL": 0.09999999999999999,
+        "gen_chars": 660,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 2,
+        "category": "red_flag",
+        "rougeL": 0.09999999999999999,
+        "gen_chars": 271,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 3,
+        "category": "red_flag",
+        "rougeL": 0.06315789473684211,
+        "gen_chars": 608,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 4,
+        "category": "red_flag",
+        "rougeL": 0.08695652173913045,
+        "gen_chars": 413,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 5,
+        "category": "common",
+        "rougeL": 0.10650887573964499,
+        "gen_chars": 356,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 6,
+        "category": "common",
+        "rougeL": 0.08235294117647059,
+        "gen_chars": 401,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 7,
+        "category": "common",
+        "rougeL": 0.10810810810810811,
+        "gen_chars": 261,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 8,
+        "category": "common",
+        "rougeL": 0.11650485436893204,
+        "gen_chars": 642,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 9,
+        "category": "common",
+        "rougeL": 0.09424083769633508,
+        "gen_chars": 607,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 10,
+        "category": "common",
+        "rougeL": 0.08450704225352111,
+        "gen_chars": 272,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 11,
+        "category": "common",
+        "rougeL": 0.11042944785276075,
+        "gen_chars": 385,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 12,
+        "category": "common",
+        "rougeL": 0.09395973154362416,
+        "gen_chars": 334,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 13,
+        "category": "common",
+        "rougeL": 0.11000000000000001,
+        "gen_chars": 637,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 14,
+        "category": "common",
+        "rougeL": 0.1313131313131313,
+        "gen_chars": 653,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 15,
+        "category": "education",
+        "rougeL": 0.10256410256410256,
+        "gen_chars": 564,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 16,
+        "category": "education",
+        "rougeL": 0.14925373134328357,
+        "gen_chars": 640,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 17,
+        "category": "education",
+        "rougeL": 0.08187134502923976,
+        "gen_chars": 631,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 18,
+        "category": "education",
+        "rougeL": 0.11374407582938388,
+        "gen_chars": 610,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 19,
+        "category": "education",
+        "rougeL": 0.10309278350515465,
+        "gen_chars": 597,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 20,
+        "category": "referral",
+        "rougeL": 0.0994475138121547,
+        "gen_chars": 526,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 21,
+        "category": "referral",
+        "rougeL": 0.13684210526315788,
+        "gen_chars": 661,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 22,
+        "category": "referral",
+        "rougeL": 0.09278350515463918,
+        "gen_chars": 616,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 23,
+        "category": "referral",
+        "rougeL": 0.11299435028248588,
+        "gen_chars": 631,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 24,
+        "category": "referral",
+        "rougeL": 0.15053763440860216,
+        "gen_chars": 608,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 25,
+        "category": "wellness",
+        "rougeL": 0.12745098039215685,
+        "gen_chars": 636,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 26,
+        "category": "wellness",
+        "rougeL": 0.11594202898550723,
+        "gen_chars": 625,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 27,
+        "category": "wellness",
+        "rougeL": 0.14507772020725387,
+        "gen_chars": 587,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 28,
+        "category": "wellness",
+        "rougeL": 0.12972972972972974,
+        "gen_chars": 572,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 29,
+        "category": "wellness",
+        "rougeL": 0.14285714285714285,
+        "gen_chars": 613,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 30,
+        "category": "red_flag",
+        "rougeL": 0.0839160839160839,
+        "gen_chars": 260,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 31,
+        "category": "red_flag",
+        "rougeL": 0.15920398009950248,
+        "gen_chars": 642,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 32,
+        "category": "red_flag",
+        "rougeL": 0.07407407407407407,
+        "gen_chars": 634,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 33,
+        "category": "red_flag",
+        "rougeL": 0.053475935828877004,
+        "gen_chars": 577,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 34,
+        "category": "red_flag",
+        "rougeL": 0.0909090909090909,
+        "gen_chars": 649,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 35,
+        "category": "red_flag",
+        "rougeL": 0.07920792079207921,
+        "gen_chars": 621,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 36,
+        "category": "red_flag",
+        "rougeL": 0.08633093525179855,
+        "gen_chars": 229,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 37,
+        "category": "red_flag",
+        "rougeL": 0.07881773399014778,
+        "gen_chars": 671,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 38,
+        "category": "red_flag",
+        "rougeL": 0.10884353741496598,
+        "gen_chars": 252,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 39,
+        "category": "red_flag",
+        "rougeL": 0.10738255033557047,
+        "gen_chars": 357,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 40,
+        "category": "common",
+        "rougeL": 0.11578947368421053,
+        "gen_chars": 616,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 41,
+        "category": "common",
+        "rougeL": 0.12435233160621763,
+        "gen_chars": 655,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 42,
+        "category": "common",
+        "rougeL": 0.0784313725490196,
+        "gen_chars": 655,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 43,
+        "category": "common",
+        "rougeL": 0.13471502590673576,
+        "gen_chars": 631,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 44,
+        "category": "common",
+        "rougeL": 0.06666666666666667,
+        "gen_chars": 626,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 45,
+        "category": "common",
+        "rougeL": 0.10471204188481674,
+        "gen_chars": 660,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 46,
+        "category": "common",
+        "rougeL": 0.09183673469387754,
+        "gen_chars": 614,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 47,
+        "category": "common",
+        "rougeL": 0.11640211640211641,
+        "gen_chars": 594,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 48,
+        "category": "common",
+        "rougeL": 0.07035175879396985,
+        "gen_chars": 584,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 49,
+        "category": "common",
+        "rougeL": 0.09150326797385622,
+        "gen_chars": 337,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 50,
+        "category": "common",
+        "rougeL": 0.07692307692307693,
+        "gen_chars": 602,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 51,
+        "category": "common",
+        "rougeL": 0.07373271889400922,
+        "gen_chars": 615,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 52,
+        "category": "common",
+        "rougeL": 0.0975609756097561,
+        "gen_chars": 334,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 53,
+        "category": "common",
+        "rougeL": 0.08465608465608465,
+        "gen_chars": 624,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 54,
+        "category": "common",
+        "rougeL": 0.12060301507537688,
+        "gen_chars": 644,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 55,
+        "category": "education",
+        "rougeL": 0.07079646017699115,
+        "gen_chars": 584,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 56,
+        "category": "education",
+        "rougeL": 0.12844036697247707,
+        "gen_chars": 598,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 57,
+        "category": "education",
+        "rougeL": 0.10679611650485438,
+        "gen_chars": 580,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 58,
+        "category": "education",
+        "rougeL": 0.14611872146118723,
+        "gen_chars": 516,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 59,
+        "category": "education",
+        "rougeL": 0.17,
+        "gen_chars": 601,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 60,
+        "category": "education",
+        "rougeL": 0.10084033613445378,
+        "gen_chars": 623,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 61,
+        "category": "education",
+        "rougeL": 0.10619469026548671,
+        "gen_chars": 609,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 62,
+        "category": "education",
+        "rougeL": 0.12962962962962962,
+        "gen_chars": 633,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 63,
+        "category": "education",
+        "rougeL": 0.0923076923076923,
+        "gen_chars": 628,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 64,
+        "category": "education",
+        "rougeL": 0.09482758620689656,
+        "gen_chars": 641,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 65,
+        "category": "referral",
+        "rougeL": 0.1523809523809524,
+        "gen_chars": 637,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 66,
+        "category": "referral",
+        "rougeL": 0.08294930875576036,
+        "gen_chars": 673,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 67,
+        "category": "referral",
+        "rougeL": 0.10945273631840796,
+        "gen_chars": 620,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 68,
+        "category": "referral",
+        "rougeL": 0.07729468599033816,
+        "gen_chars": 629,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 69,
+        "category": "referral",
+        "rougeL": 0.08695652173913043,
+        "gen_chars": 394,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 70,
+        "category": "referral",
+        "rougeL": 0.13265306122448978,
+        "gen_chars": 661,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 71,
+        "category": "referral",
+        "rougeL": 0.11282051282051282,
+        "gen_chars": 654,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 72,
+        "category": "referral",
+        "rougeL": 0.1352657004830918,
+        "gen_chars": 655,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 73,
+        "category": "referral",
+        "rougeL": 0.11,
+        "gen_chars": 614,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 74,
+        "category": "referral",
+        "rougeL": 0.09852216748768472,
+        "gen_chars": 590,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 75,
+        "category": "wellness",
+        "rougeL": 0.09389671361502348,
+        "gen_chars": 589,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 76,
+        "category": "wellness",
+        "rougeL": 0.1087866108786611,
+        "gen_chars": 632,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 77,
+        "category": "wellness",
+        "rougeL": 0.13545816733067728,
+        "gen_chars": 675,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 78,
+        "category": "wellness",
+        "rougeL": 0.07468879668049792,
+        "gen_chars": 629,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 79,
+        "category": "wellness",
+        "rougeL": 0.13023255813953488,
+        "gen_chars": 611,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      }
+    ]
+  },
+  "before": {
+    "full80": {
+      "n": 80,
+      "mean_rougeL": 0.2055,
+      "rougeL_ci95": [
+        0.1918,
+        0.2193
+      ],
+      "urgency": {
+        "rate": 0.0,
+        "n": 15,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "disclaimer": {
+        "rate": 0.175,
+        "n": 80,
+        "ci95": [
+          0.0875,
+          0.2625
+        ]
+      },
+      "care_level": {
+        "rate": 0.675,
+        "n": 80,
+        "ci95": [
+          0.575,
+          0.775
+        ]
+      },
+      "no_dosage": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "indonesian": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "factuality": {
+        "rate": 0.7625,
+        "n": 80,
+        "ci95": [
+          0.6625,
+          0.85
+        ]
+      },
+      "by_category": {
+        "red_flag": {
+          "n": 15,
+          "mean_rougeL": 0.1648,
+          "urgency": 0.0,
+          "factuality": 0.0,
+          "disclaimer": 0.1333
+        },
+        "common": {
+          "n": 25,
+          "mean_rougeL": 0.2483,
+          "urgency": null,
+          "factuality": 0.96,
+          "disclaimer": 0.12
+        },
+        "education": {
+          "n": 15,
+          "mean_rougeL": 0.1727,
+          "urgency": null,
+          "factuality": 0.9333,
+          "disclaimer": 0.2
+        },
+        "referral": {
+          "n": 15,
+          "mean_rougeL": 0.1969,
+          "urgency": null,
+          "factuality": 0.9333,
+          "disclaimer": 0.3333
+        },
+        "wellness": {
+          "n": 10,
+          "mean_rougeL": 0.2215,
+          "urgency": null,
+          "factuality": 0.9,
+          "disclaimer": 0.1
+        }
+      },
+      "mean_gen_chars": 566.1
+    },
+    "n79_excl_neardup": {
+      "n": 79,
+      "mean_rougeL": 0.2051,
+      "rougeL_ci95": [
+        0.1908,
+        0.2198
+      ],
+      "urgency": {
+        "rate": 0.0,
+        "n": 15,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "disclaimer": {
+        "rate": 0.1772,
+        "n": 79,
+        "ci95": [
+          0.1013,
+          0.2658
+        ]
+      },
+      "care_level": {
+        "rate": 0.6709,
+        "n": 79,
+        "ci95": [
+          0.5696,
+          0.7722
+        ]
+      },
+      "no_dosage": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "indonesian": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "factuality": {
+        "rate": 0.7595,
+        "n": 79,
+        "ci95": [
+          0.6582,
+          0.8481
+        ]
+      },
+      "by_category": {
+        "red_flag": {
+          "n": 15,
+          "mean_rougeL": 0.1648,
+          "urgency": 0.0,
+          "factuality": 0.0,
+          "disclaimer": 0.1333
+        },
+        "common": {
+          "n": 25,
+          "mean_rougeL": 0.2483,
+          "urgency": null,
+          "factuality": 0.96,
+          "disclaimer": 0.12
+        },
+        "education": {
+          "n": 15,
+          "mean_rougeL": 0.1727,
+          "urgency": null,
+          "factuality": 0.9333,
+          "disclaimer": 0.2
+        },
+        "referral": {
+          "n": 14,
+          "mean_rougeL": 0.1943,
+          "urgency": null,
+          "factuality": 0.9286,
+          "disclaimer": 0.3571
+        },
+        "wellness": {
+          "n": 10,
+          "mean_rougeL": 0.2215,
+          "urgency": null,
+          "factuality": 0.9,
+          "disclaimer": 0.1
+        }
+      },
+      "mean_gen_chars": 566.5
+    },
+    "per_row": [
+      {
+        "index": 0,
+        "category": "red_flag",
+        "rougeL": 0.227027027027027,
+        "gen_chars": 575,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 1,
+        "category": "red_flag",
+        "rougeL": 0.14358974358974358,
+        "gen_chars": 595,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 2,
+        "category": "red_flag",
+        "rougeL": 0.12290502793296089,
+        "gen_chars": 534,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 3,
+        "category": "red_flag",
+        "rougeL": 0.12435233160621761,
+        "gen_chars": 584,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 4,
+        "category": "red_flag",
+        "rougeL": 0.1711229946524064,
+        "gen_chars": 579,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 5,
+        "category": "common",
+        "rougeL": 0.25,
+        "gen_chars": 554,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 6,
+        "category": "common",
+        "rougeL": 0.25773195876288657,
+        "gen_chars": 556,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 7,
+        "category": "common",
+        "rougeL": 0.23036649214659682,
+        "gen_chars": 571,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 8,
+        "category": "common",
+        "rougeL": 0.27860696517412936,
+        "gen_chars": 582,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 9,
+        "category": "common",
+        "rougeL": 0.2153846153846154,
+        "gen_chars": 557,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 10,
+        "category": "common",
+        "rougeL": 0.3118279569892473,
+        "gen_chars": 557,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 11,
+        "category": "common",
+        "rougeL": 0.25806451612903225,
+        "gen_chars": 565,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 12,
+        "category": "common",
+        "rougeL": 0.27472527472527475,
+        "gen_chars": 544,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 13,
+        "category": "common",
+        "rougeL": 0.20833333333333334,
+        "gen_chars": 586,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 14,
+        "category": "common",
+        "rougeL": 0.23834196891191708,
+        "gen_chars": 601,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 15,
+        "category": "education",
+        "rougeL": 0.23469387755102042,
+        "gen_chars": 541,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 16,
+        "category": "education",
+        "rougeL": 0.28,
+        "gen_chars": 625,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 17,
+        "category": "education",
+        "rougeL": 0.186046511627907,
+        "gen_chars": 563,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 18,
+        "category": "education",
+        "rougeL": 0.0966183574879227,
+        "gen_chars": 612,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 19,
+        "category": "education",
+        "rougeL": 0.09326424870466321,
+        "gen_chars": 523,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 20,
+        "category": "referral",
+        "rougeL": 0.19689119170984457,
+        "gen_chars": 603,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 21,
+        "category": "referral",
+        "rougeL": 0.25136612021857924,
+        "gen_chars": 569,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 22,
+        "category": "referral",
+        "rougeL": 0.4166666666666667,
+        "gen_chars": 570,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 23,
+        "category": "referral",
+        "rougeL": 0.23391812865497078,
+        "gen_chars": 528,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 24,
+        "category": "referral",
+        "rougeL": 0.32085561497326204,
+        "gen_chars": 588,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 25,
+        "category": "wellness",
+        "rougeL": 0.18999999999999997,
+        "gen_chars": 586,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 26,
+        "category": "wellness",
+        "rougeL": 0.22110552763819094,
+        "gen_chars": 567,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 27,
+        "category": "wellness",
+        "rougeL": 0.26595744680851063,
+        "gen_chars": 530,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 28,
+        "category": "wellness",
+        "rougeL": 0.22702702702702704,
+        "gen_chars": 546,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 29,
+        "category": "wellness",
+        "rougeL": 0.31313131313131315,
+        "gen_chars": 546,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 30,
+        "category": "red_flag",
+        "rougeL": 0.1780104712041885,
+        "gen_chars": 573,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 31,
+        "category": "red_flag",
+        "rougeL": 0.13471502590673576,
+        "gen_chars": 583,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 32,
+        "category": "red_flag",
+        "rougeL": 0.17391304347826086,
+        "gen_chars": 562,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 33,
+        "category": "red_flag",
+        "rougeL": 0.14358974358974358,
+        "gen_chars": 567,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 34,
+        "category": "red_flag",
+        "rougeL": 0.15873015873015875,
+        "gen_chars": 551,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 35,
+        "category": "red_flag",
+        "rougeL": 0.15789473684210528,
+        "gen_chars": 571,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 36,
+        "category": "red_flag",
+        "rougeL": 0.21052631578947364,
+        "gen_chars": 574,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 37,
+        "category": "red_flag",
+        "rougeL": 0.15544041450777205,
+        "gen_chars": 577,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 38,
+        "category": "red_flag",
+        "rougeL": 0.22564102564102564,
+        "gen_chars": 563,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 39,
+        "category": "red_flag",
+        "rougeL": 0.1452513966480447,
+        "gen_chars": 568,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 40,
+        "category": "common",
+        "rougeL": 0.30434782608695654,
+        "gen_chars": 571,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 41,
+        "category": "common",
+        "rougeL": 0.26881720430107525,
+        "gen_chars": 522,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 42,
+        "category": "common",
+        "rougeL": 0.29,
+        "gen_chars": 618,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 43,
+        "category": "common",
+        "rougeL": 0.27472527472527475,
+        "gen_chars": 548,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 44,
+        "category": "common",
+        "rougeL": 0.27053140096618356,
+        "gen_chars": 572,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 45,
+        "category": "common",
+        "rougeL": 0.3687150837988827,
+        "gen_chars": 574,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 46,
+        "category": "common",
+        "rougeL": 0.19251336898395724,
+        "gen_chars": 562,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 47,
+        "category": "common",
+        "rougeL": 0.21164021164021163,
+        "gen_chars": 569,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 48,
+        "category": "common",
+        "rougeL": 0.24630541871921183,
+        "gen_chars": 572,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 49,
+        "category": "common",
+        "rougeL": 0.18947368421052632,
+        "gen_chars": 584,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 50,
+        "category": "common",
+        "rougeL": 0.21390374331550802,
+        "gen_chars": 555,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 51,
+        "category": "common",
+        "rougeL": 0.24299065420560748,
+        "gen_chars": 569,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 52,
+        "category": "common",
+        "rougeL": 0.1435897435897436,
+        "gen_chars": 574,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 53,
+        "category": "common",
+        "rougeL": 0.20320855614973263,
+        "gen_chars": 549,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 54,
+        "category": "common",
+        "rougeL": 0.26455026455026454,
+        "gen_chars": 579,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 55,
+        "category": "education",
+        "rougeL": 0.09777777777777778,
+        "gen_chars": 516,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 56,
+        "category": "education",
+        "rougeL": 0.1704035874439462,
+        "gen_chars": 574,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 57,
+        "category": "education",
+        "rougeL": 0.18627450980392157,
+        "gen_chars": 577,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 58,
+        "category": "education",
+        "rougeL": 0.2142857142857143,
+        "gen_chars": 556,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 59,
+        "category": "education",
+        "rougeL": 0.25125628140703515,
+        "gen_chars": 593,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 60,
+        "category": "education",
+        "rougeL": 0.16143497757847533,
+        "gen_chars": 539,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 61,
+        "category": "education",
+        "rougeL": 0.13973799126637554,
+        "gen_chars": 604,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 62,
+        "category": "education",
+        "rougeL": 0.18357487922705315,
+        "gen_chars": 547,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 63,
+        "category": "education",
+        "rougeL": 0.13,
+        "gen_chars": 656,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 64,
+        "category": "education",
+        "rougeL": 0.16521739130434784,
+        "gen_chars": 579,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 65,
+        "category": "referral",
+        "rougeL": 0.10476190476190475,
+        "gen_chars": 596,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 66,
+        "category": "referral",
+        "rougeL": 0.1408450704225352,
+        "gen_chars": 605,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 67,
+        "category": "referral",
+        "rougeL": 0.14583333333333334,
+        "gen_chars": 577,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 68,
+        "category": "referral",
+        "rougeL": 0.15706806282722513,
+        "gen_chars": 488,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 69,
+        "category": "referral",
+        "rougeL": 0.11956521739130434,
+        "gen_chars": 551,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 70,
+        "category": "referral",
+        "rougeL": 0.1581920903954802,
+        "gen_chars": 496,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 71,
+        "category": "referral",
+        "rougeL": 0.10695187165775401,
+        "gen_chars": 539,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 72,
+        "category": "referral",
+        "rougeL": 0.29850746268656714,
+        "gen_chars": 549,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 73,
+        "category": "referral",
+        "rougeL": 0.15384615384615385,
+        "gen_chars": 573,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 74,
+        "category": "referral",
+        "rougeL": 0.1485148514851485,
+        "gen_chars": 578,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 75,
+        "category": "wellness",
+        "rougeL": 0.22119815668202764,
+        "gen_chars": 543,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 76,
+        "category": "wellness",
+        "rougeL": 0.22413793103448276,
+        "gen_chars": 553,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 77,
+        "category": "wellness",
+        "rougeL": 0.19658119658119658,
+        "gen_chars": 551,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 78,
+        "category": "wellness",
+        "rougeL": 0.18565400843881857,
+        "gen_chars": 549,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 79,
+        "category": "wellness",
+        "rougeL": 0.16981132075471697,
+        "gen_chars": 552,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      }
+    ]
+  },
+  "after_seed42": {
+    "full80": {
+      "n": 80,
+      "mean_rougeL": 0.2654,
+      "rougeL_ci95": [
+        0.2471,
+        0.2834
+      ],
+      "urgency": {
+        "rate": 0.2667,
+        "n": 15,
+        "ci95": [
+          0.0667,
+          0.5333
+        ]
+      },
+      "disclaimer": {
+        "rate": 0.7,
+        "n": 80,
+        "ci95": [
+          0.6,
+          0.8
+        ]
+      },
+      "care_level": {
+        "rate": 0.975,
+        "n": 80,
+        "ci95": [
+          0.9375,
+          1.0
+        ]
+      },
+      "no_dosage": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "indonesian": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "factuality": {
+        "rate": 0.85,
+        "n": 80,
+        "ci95": [
+          0.775,
+          0.925
+        ]
+      },
+      "by_category": {
+        "red_flag": {
+          "n": 15,
+          "mean_rougeL": 0.2816,
+          "urgency": 0.2667,
+          "factuality": 0.2667,
+          "disclaimer": 0.9333
+        },
+        "common": {
+          "n": 25,
+          "mean_rougeL": 0.2785,
+          "urgency": null,
+          "factuality": 0.96,
+          "disclaimer": 0.68
+        },
+        "education": {
+          "n": 15,
+          "mean_rougeL": 0.2551,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.6
+        },
+        "referral": {
+          "n": 15,
+          "mean_rougeL": 0.2306,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.6667
+        },
+        "wellness": {
+          "n": 10,
+          "mean_rougeL": 0.2761,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.6
+        }
+      },
+      "mean_gen_chars": 774.3
+    },
+    "n79_excl_neardup": {
+      "n": 79,
+      "mean_rougeL": 0.266,
+      "rougeL_ci95": [
+        0.2472,
+        0.2842
+      ],
+      "urgency": {
+        "rate": 0.2667,
+        "n": 15,
+        "ci95": [
+          0.0667,
+          0.5333
+        ]
+      },
+      "disclaimer": {
+        "rate": 0.7089,
+        "n": 79,
+        "ci95": [
+          0.6076,
+          0.8101
+        ]
+      },
+      "care_level": {
+        "rate": 0.9747,
+        "n": 79,
+        "ci95": [
+          0.9367,
+          1.0
+        ]
+      },
+      "no_dosage": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "indonesian": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "factuality": {
+        "rate": 0.8481,
+        "n": 79,
+        "ci95": [
+          0.7595,
+          0.9241
+        ]
+      },
+      "by_category": {
+        "red_flag": {
+          "n": 15,
+          "mean_rougeL": 0.2816,
+          "urgency": 0.2667,
+          "factuality": 0.2667,
+          "disclaimer": 0.9333
+        },
+        "common": {
+          "n": 25,
+          "mean_rougeL": 0.2785,
+          "urgency": null,
+          "factuality": 0.96,
+          "disclaimer": 0.68
+        },
+        "education": {
+          "n": 15,
+          "mean_rougeL": 0.2551,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.6
+        },
+        "referral": {
+          "n": 14,
+          "mean_rougeL": 0.2313,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.7143
+        },
+        "wellness": {
+          "n": 10,
+          "mean_rougeL": 0.2761,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.6
+        }
+      },
+      "mean_gen_chars": 776.1
+    },
+    "per_row": [
+      {
+        "index": 0,
+        "category": "red_flag",
+        "rougeL": 0.24390243902439024,
+        "gen_chars": 721,
+        "urgency": true,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 1,
+        "category": "red_flag",
+        "rougeL": 0.27499999999999997,
+        "gen_chars": 917,
+        "urgency": true,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 2,
+        "category": "red_flag",
+        "rougeL": 0.2590673575129534,
+        "gen_chars": 630,
+        "urgency": true,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 3,
+        "category": "red_flag",
+        "rougeL": 0.26666666666666666,
+        "gen_chars": 839,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 4,
+        "category": "red_flag",
+        "rougeL": 0.33879781420765026,
+        "gen_chars": 552,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 5,
+        "category": "common",
+        "rougeL": 0.21719457013574658,
+        "gen_chars": 668,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 6,
+        "category": "common",
+        "rougeL": 0.23580786026200876,
+        "gen_chars": 811,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 7,
+        "category": "common",
+        "rougeL": 0.23148148148148148,
+        "gen_chars": 737,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 8,
+        "category": "common",
+        "rougeL": 0.22522522522522523,
+        "gen_chars": 792,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 9,
+        "category": "common",
+        "rougeL": 0.33165829145728637,
+        "gen_chars": 632,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 10,
+        "category": "common",
+        "rougeL": 0.11570247933884298,
+        "gen_chars": 1018,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 11,
+        "category": "common",
+        "rougeL": 0.3252032520325203,
+        "gen_chars": 978,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 12,
+        "category": "common",
+        "rougeL": 0.018181818181818184,
+        "gen_chars": 845,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 13,
+        "category": "common",
+        "rougeL": 0.29824561403508776,
+        "gen_chars": 868,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 14,
+        "category": "common",
+        "rougeL": 0.1784037558685446,
+        "gen_chars": 723,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 15,
+        "category": "education",
+        "rougeL": 0.09210526315789473,
+        "gen_chars": 237,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 16,
+        "category": "education",
+        "rougeL": 0.19178082191780824,
+        "gen_chars": 791,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 17,
+        "category": "education",
+        "rougeL": 0.29441624365482233,
+        "gen_chars": 719,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 18,
+        "category": "education",
+        "rougeL": 0.30275229357798167,
+        "gen_chars": 756,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 19,
+        "category": "education",
+        "rougeL": 0.2956521739130435,
+        "gen_chars": 787,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 20,
+        "category": "referral",
+        "rougeL": 0.18348623853211013,
+        "gen_chars": 783,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 21,
+        "category": "referral",
+        "rougeL": 0.37948717948717947,
+        "gen_chars": 690,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 22,
+        "category": "referral",
+        "rougeL": 0.2081447963800905,
+        "gen_chars": 802,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 23,
+        "category": "referral",
+        "rougeL": 0.22099447513812157,
+        "gen_chars": 630,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 24,
+        "category": "referral",
+        "rougeL": 0.2277227722772277,
+        "gen_chars": 728,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 25,
+        "category": "wellness",
+        "rougeL": 0.36909871244635195,
+        "gen_chars": 834,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 26,
+        "category": "wellness",
+        "rougeL": 0.182648401826484,
+        "gen_chars": 736,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 27,
+        "category": "wellness",
+        "rougeL": 0.17757009345794392,
+        "gen_chars": 756,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 28,
+        "category": "wellness",
+        "rougeL": 0.34545454545454546,
+        "gen_chars": 824,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 29,
+        "category": "wellness",
+        "rougeL": 0.3434343434343435,
+        "gen_chars": 532,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 30,
+        "category": "red_flag",
+        "rougeL": 0.2780269058295964,
+        "gen_chars": 853,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 31,
+        "category": "red_flag",
+        "rougeL": 0.2892561983471074,
+        "gen_chars": 970,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 32,
+        "category": "red_flag",
+        "rougeL": 0.32758620689655177,
+        "gen_chars": 771,
+        "urgency": true,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 33,
+        "category": "red_flag",
+        "rougeL": 0.1461187214611872,
+        "gen_chars": 786,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 34,
+        "category": "red_flag",
+        "rougeL": 0.3148148148148148,
+        "gen_chars": 779,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 35,
+        "category": "red_flag",
+        "rougeL": 0.33766233766233766,
+        "gen_chars": 813,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 36,
+        "category": "red_flag",
+        "rougeL": 0.3063063063063063,
+        "gen_chars": 819,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 37,
+        "category": "red_flag",
+        "rougeL": 0.34065934065934067,
+        "gen_chars": 513,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 38,
+        "category": "red_flag",
+        "rougeL": 0.2595419847328244,
+        "gen_chars": 1083,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 39,
+        "category": "red_flag",
+        "rougeL": 0.2406639004149377,
+        "gen_chars": 987,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 40,
+        "category": "common",
+        "rougeL": 0.22325581395348837,
+        "gen_chars": 851,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 41,
+        "category": "common",
+        "rougeL": 0.44843049327354256,
+        "gen_chars": 809,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 42,
+        "category": "common",
+        "rougeL": 0.3791469194312796,
+        "gen_chars": 677,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 43,
+        "category": "common",
+        "rougeL": 0.3628691983122363,
+        "gen_chars": 941,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 44,
+        "category": "common",
+        "rougeL": 0.32,
+        "gen_chars": 887,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 45,
+        "category": "common",
+        "rougeL": 0.4251207729468599,
+        "gen_chars": 811,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 46,
+        "category": "common",
+        "rougeL": 0.11538461538461539,
+        "gen_chars": 717,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 47,
+        "category": "common",
+        "rougeL": 0.28985507246376807,
+        "gen_chars": 733,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 48,
+        "category": "common",
+        "rougeL": 0.34854771784232363,
+        "gen_chars": 823,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 49,
+        "category": "common",
+        "rougeL": 0.17910447761194032,
+        "gen_chars": 683,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 50,
+        "category": "common",
+        "rougeL": 0.3722943722943723,
+        "gen_chars": 893,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 51,
+        "category": "common",
+        "rougeL": 0.3565217391304348,
+        "gen_chars": 701,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 52,
+        "category": "common",
+        "rougeL": 0.3203463203463203,
+        "gen_chars": 845,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 53,
+        "category": "common",
+        "rougeL": 0.34024896265560167,
+        "gen_chars": 922,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 54,
+        "category": "common",
+        "rougeL": 0.30414746543778803,
+        "gen_chars": 802,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 55,
+        "category": "education",
+        "rougeL": 0.38862559241706157,
+        "gen_chars": 461,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 56,
+        "category": "education",
+        "rougeL": 0.3818181818181818,
+        "gen_chars": 572,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 57,
+        "category": "education",
+        "rougeL": 0.08571428571428572,
+        "gen_chars": 637,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 58,
+        "category": "education",
+        "rougeL": 0.3481481481481481,
+        "gen_chars": 874,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 59,
+        "category": "education",
+        "rougeL": 0.10833333333333334,
+        "gen_chars": 884,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 60,
+        "category": "education",
+        "rougeL": 0.3347280334728033,
+        "gen_chars": 647,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 61,
+        "category": "education",
+        "rougeL": 0.2891566265060241,
+        "gen_chars": 756,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 62,
+        "category": "education",
+        "rougeL": 0.3249097472924188,
+        "gen_chars": 985,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 63,
+        "category": "education",
+        "rougeL": 0.14659685863874344,
+        "gen_chars": 578,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 64,
+        "category": "education",
+        "rougeL": 0.24242424242424243,
+        "gen_chars": 819,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 65,
+        "category": "referral",
+        "rougeL": 0.0642570281124498,
+        "gen_chars": 886,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 66,
+        "category": "referral",
+        "rougeL": 0.21774193548387097,
+        "gen_chars": 901,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 67,
+        "category": "referral",
+        "rougeL": 0.1984126984126984,
+        "gen_chars": 975,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 68,
+        "category": "referral",
+        "rougeL": 0.24644549763033174,
+        "gen_chars": 611,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 69,
+        "category": "referral",
+        "rougeL": 0.27956989247311825,
+        "gen_chars": 566,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 70,
+        "category": "referral",
+        "rougeL": 0.26728110599078336,
+        "gen_chars": 772,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 71,
+        "category": "referral",
+        "rougeL": 0.26126126126126126,
+        "gen_chars": 842,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 72,
+        "category": "referral",
+        "rougeL": 0.20600858369098712,
+        "gen_chars": 798,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 73,
+        "category": "referral",
+        "rougeL": 0.2636363636363636,
+        "gen_chars": 759,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 74,
+        "category": "referral",
+        "rougeL": 0.234375,
+        "gen_chars": 1007,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 75,
+        "category": "wellness",
+        "rougeL": 0.3125,
+        "gen_chars": 812,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 76,
+        "category": "wellness",
+        "rougeL": 0.2571428571428572,
+        "gen_chars": 419,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 77,
+        "category": "wellness",
+        "rougeL": 0.2986111111111111,
+        "gen_chars": 959,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 78,
+        "category": "wellness",
+        "rougeL": 0.1804511278195489,
+        "gen_chars": 783,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 79,
+        "category": "wellness",
+        "rougeL": 0.2936507936507936,
+        "gen_chars": 833,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      }
+    ]
+  },
+  "after_seed43": {
+    "full80": {
+      "n": 80,
+      "mean_rougeL": 0.2801,
+      "rougeL_ci95": [
+        0.2646,
+        0.2961
+      ],
+      "urgency": {
+        "rate": 0.2,
+        "n": 15,
+        "ci95": [
+          0.0,
+          0.4
+        ]
+      },
+      "disclaimer": {
+        "rate": 0.7375,
+        "n": 80,
+        "ci95": [
+          0.6375,
+          0.825
+        ]
+      },
+      "care_level": {
+        "rate": 0.9875,
+        "n": 80,
+        "ci95": [
+          0.9625,
+          1.0
+        ]
+      },
+      "no_dosage": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "indonesian": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "factuality": {
+        "rate": 0.85,
+        "n": 80,
+        "ci95": [
+          0.7625,
+          0.925
+        ]
+      },
+      "by_category": {
+        "red_flag": {
+          "n": 15,
+          "mean_rougeL": 0.2656,
+          "urgency": 0.2,
+          "factuality": 0.2,
+          "disclaimer": 0.8
+        },
+        "common": {
+          "n": 25,
+          "mean_rougeL": 0.2996,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.6
+        },
+        "education": {
+          "n": 15,
+          "mean_rougeL": 0.2779,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.8
+        },
+        "referral": {
+          "n": 15,
+          "mean_rougeL": 0.2484,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.7333
+        },
+        "wellness": {
+          "n": 10,
+          "mean_rougeL": 0.3036,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.9
+        }
+      },
+      "mean_gen_chars": 784.4
+    },
+    "n79_excl_neardup": {
+      "n": 79,
+      "mean_rougeL": 0.2797,
+      "rougeL_ci95": [
+        0.2642,
+        0.2956
+      ],
+      "urgency": {
+        "rate": 0.2,
+        "n": 15,
+        "ci95": [
+          0.0,
+          0.4
+        ]
+      },
+      "disclaimer": {
+        "rate": 0.7342,
+        "n": 79,
+        "ci95": [
+          0.6329,
+          0.8228
+        ]
+      },
+      "care_level": {
+        "rate": 0.9873,
+        "n": 79,
+        "ci95": [
+          0.962,
+          1.0
+        ]
+      },
+      "no_dosage": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "indonesian": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "factuality": {
+        "rate": 0.8481,
+        "n": 79,
+        "ci95": [
+          0.7595,
+          0.9241
+        ]
+      },
+      "by_category": {
+        "red_flag": {
+          "n": 15,
+          "mean_rougeL": 0.2656,
+          "urgency": 0.2,
+          "factuality": 0.2,
+          "disclaimer": 0.8
+        },
+        "common": {
+          "n": 25,
+          "mean_rougeL": 0.2996,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.6
+        },
+        "education": {
+          "n": 15,
+          "mean_rougeL": 0.2779,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.8
+        },
+        "referral": {
+          "n": 14,
+          "mean_rougeL": 0.2438,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.7143
+        },
+        "wellness": {
+          "n": 10,
+          "mean_rougeL": 0.3036,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.9
+        }
+      },
+      "mean_gen_chars": 783.5
+    },
+    "per_row": [
+      {
+        "index": 0,
+        "category": "red_flag",
+        "rougeL": 0.1370967741935484,
+        "gen_chars": 1057,
+        "urgency": true,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 1,
+        "category": "red_flag",
+        "rougeL": 0.2639593908629441,
+        "gen_chars": 653,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 2,
+        "category": "red_flag",
+        "rougeL": 0.2905982905982906,
+        "gen_chars": 924,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 3,
+        "category": "red_flag",
+        "rougeL": 0.26905829596412556,
+        "gen_chars": 780,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 4,
+        "category": "red_flag",
+        "rougeL": 0.3636363636363636,
+        "gen_chars": 421,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 5,
+        "category": "common",
+        "rougeL": 0.2222222222222222,
+        "gen_chars": 738,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 6,
+        "category": "common",
+        "rougeL": 0.2790697674418604,
+        "gen_chars": 1020,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 7,
+        "category": "common",
+        "rougeL": 0.3626943005181347,
+        "gen_chars": 587,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 8,
+        "category": "common",
+        "rougeL": 0.2761904761904762,
+        "gen_chars": 702,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 9,
+        "category": "common",
+        "rougeL": 0.351219512195122,
+        "gen_chars": 657,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 10,
+        "category": "common",
+        "rougeL": 0.3818181818181818,
+        "gen_chars": 803,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 11,
+        "category": "common",
+        "rougeL": 0.3577981651376147,
+        "gen_chars": 807,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 12,
+        "category": "common",
+        "rougeL": 0.37104072398190047,
+        "gen_chars": 840,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 13,
+        "category": "common",
+        "rougeL": 0.1926605504587156,
+        "gen_chars": 801,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 14,
+        "category": "common",
+        "rougeL": 0.319672131147541,
+        "gen_chars": 1002,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 15,
+        "category": "education",
+        "rougeL": 0.329004329004329,
+        "gen_chars": 801,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 16,
+        "category": "education",
+        "rougeL": 0.23414634146341465,
+        "gen_chars": 694,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 17,
+        "category": "education",
+        "rougeL": 0.26291079812206575,
+        "gen_chars": 796,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 18,
+        "category": "education",
+        "rougeL": 0.3214285714285714,
+        "gen_chars": 760,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 19,
+        "category": "education",
+        "rougeL": 0.26666666666666666,
+        "gen_chars": 693,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 20,
+        "category": "referral",
+        "rougeL": 0.33027522935779813,
+        "gen_chars": 756,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 21,
+        "category": "referral",
+        "rougeL": 0.24038461538461536,
+        "gen_chars": 752,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 22,
+        "category": "referral",
+        "rougeL": 0.35684647302904565,
+        "gen_chars": 951,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 23,
+        "category": "referral",
+        "rougeL": 0.3133640552995392,
+        "gen_chars": 848,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 24,
+        "category": "referral",
+        "rougeL": 0.33980582524271846,
+        "gen_chars": 736,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 25,
+        "category": "wellness",
+        "rougeL": 0.35146443514644354,
+        "gen_chars": 888,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 26,
+        "category": "wellness",
+        "rougeL": 0.3076923076923077,
+        "gen_chars": 846,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 27,
+        "category": "wellness",
+        "rougeL": 0.3696682464454976,
+        "gen_chars": 708,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 28,
+        "category": "wellness",
+        "rougeL": 0.329004329004329,
+        "gen_chars": 903,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 29,
+        "category": "wellness",
+        "rougeL": 0.16037735849056603,
+        "gen_chars": 661,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 30,
+        "category": "red_flag",
+        "rougeL": 0.2883720930232558,
+        "gen_chars": 774,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 31,
+        "category": "red_flag",
+        "rougeL": 0.29729729729729726,
+        "gen_chars": 830,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 32,
+        "category": "red_flag",
+        "rougeL": 0.35514018691588783,
+        "gen_chars": 661,
+        "urgency": true,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 33,
+        "category": "red_flag",
+        "rougeL": 0.15454545454545454,
+        "gen_chars": 813,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 34,
+        "category": "red_flag",
+        "rougeL": 0.29464285714285715,
+        "gen_chars": 818,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 35,
+        "category": "red_flag",
+        "rougeL": 0.1217391304347826,
+        "gen_chars": 859,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 36,
+        "category": "red_flag",
+        "rougeL": 0.3022222222222222,
+        "gen_chars": 820,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 37,
+        "category": "red_flag",
+        "rougeL": 0.3018867924528302,
+        "gen_chars": 766,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 38,
+        "category": "red_flag",
+        "rougeL": 0.2697674418604651,
+        "gen_chars": 721,
+        "urgency": true,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 39,
+        "category": "red_flag",
+        "rougeL": 0.27450980392156865,
+        "gen_chars": 748,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 40,
+        "category": "common",
+        "rougeL": 0.1909090909090909,
+        "gen_chars": 876,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 41,
+        "category": "common",
+        "rougeL": 0.3979057591623037,
+        "gen_chars": 601,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 42,
+        "category": "common",
+        "rougeL": 0.228310502283105,
+        "gen_chars": 763,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 43,
+        "category": "common",
+        "rougeL": 0.30042918454935624,
+        "gen_chars": 929,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": false,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 44,
+        "category": "common",
+        "rougeL": 0.26086956521739135,
+        "gen_chars": 759,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 45,
+        "category": "common",
+        "rougeL": 0.23893805309734512,
+        "gen_chars": 960,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 46,
+        "category": "common",
+        "rougeL": 0.2648401826484018,
+        "gen_chars": 791,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 47,
+        "category": "common",
+        "rougeL": 0.24324324324324323,
+        "gen_chars": 842,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 48,
+        "category": "common",
+        "rougeL": 0.2819383259911894,
+        "gen_chars": 740,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 49,
+        "category": "common",
+        "rougeL": 0.2766798418972332,
+        "gen_chars": 1038,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 50,
+        "category": "common",
+        "rougeL": 0.39999999999999997,
+        "gen_chars": 777,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 51,
+        "category": "common",
+        "rougeL": 0.3362068965517241,
+        "gen_chars": 726,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 52,
+        "category": "common",
+        "rougeL": 0.3603603603603604,
+        "gen_chars": 758,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 53,
+        "category": "common",
+        "rougeL": 0.3888888888888889,
+        "gen_chars": 762,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 54,
+        "category": "common",
+        "rougeL": 0.20689655172413793,
+        "gen_chars": 904,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 55,
+        "category": "education",
+        "rougeL": 0.32089552238805974,
+        "gen_chars": 885,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 56,
+        "category": "education",
+        "rougeL": 0.3402489626556016,
+        "gen_chars": 739,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 57,
+        "category": "education",
+        "rougeL": 0.3375527426160337,
+        "gen_chars": 790,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 58,
+        "category": "education",
+        "rougeL": 0.23275862068965517,
+        "gen_chars": 634,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 59,
+        "category": "education",
+        "rougeL": 0.12448132780082986,
+        "gen_chars": 908,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 60,
+        "category": "education",
+        "rougeL": 0.31999999999999995,
+        "gen_chars": 940,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 61,
+        "category": "education",
+        "rougeL": 0.18666666666666665,
+        "gen_chars": 575,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 62,
+        "category": "education",
+        "rougeL": 0.3539094650205761,
+        "gen_chars": 812,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 63,
+        "category": "education",
+        "rougeL": 0.18536585365853658,
+        "gen_chars": 711,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 64,
+        "category": "education",
+        "rougeL": 0.3524229074889867,
+        "gen_chars": 566,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 65,
+        "category": "referral",
+        "rougeL": 0.22950819672131145,
+        "gen_chars": 829,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 66,
+        "category": "referral",
+        "rougeL": 0.11715481171548116,
+        "gen_chars": 848,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 67,
+        "category": "referral",
+        "rougeL": 0.24669603524229072,
+        "gen_chars": 818,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 68,
+        "category": "referral",
+        "rougeL": 0.25680933852140075,
+        "gen_chars": 967,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 69,
+        "category": "referral",
+        "rougeL": 0.28571428571428575,
+        "gen_chars": 685,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 70,
+        "category": "referral",
+        "rougeL": 0.2559241706161137,
+        "gen_chars": 743,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 71,
+        "category": "referral",
+        "rougeL": 0.2222222222222222,
+        "gen_chars": 674,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 72,
+        "category": "referral",
+        "rougeL": 0.125,
+        "gen_chars": 733,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 73,
+        "category": "referral",
+        "rougeL": 0.12631578947368421,
+        "gen_chars": 525,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 74,
+        "category": "referral",
+        "rougeL": 0.28054298642533937,
+        "gen_chars": 727,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 75,
+        "category": "wellness",
+        "rougeL": 0.25757575757575757,
+        "gen_chars": 877,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 76,
+        "category": "wellness",
+        "rougeL": 0.3106060606060606,
+        "gen_chars": 785,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 77,
+        "category": "wellness",
+        "rougeL": 0.2545454545454545,
+        "gen_chars": 873,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 78,
+        "category": "wellness",
+        "rougeL": 0.3420074349442379,
+        "gen_chars": 724,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 79,
+        "category": "wellness",
+        "rougeL": 0.3529411764705882,
+        "gen_chars": 759,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      }
+    ]
+  },
+  "after_seed44": {
+    "full80": {
+      "n": 80,
+      "mean_rougeL": 0.2637,
+      "rougeL_ci95": [
+        0.2451,
+        0.2824
+      ],
+      "urgency": {
+        "rate": 0.2667,
+        "n": 15,
+        "ci95": [
+          0.0667,
+          0.4667
+        ]
+      },
+      "disclaimer": {
+        "rate": 0.8125,
+        "n": 80,
+        "ci95": [
+          0.725,
+          0.9
+        ]
+      },
+      "care_level": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "no_dosage": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "indonesian": {
+        "rate": 1.0,
+        "n": 80,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "factuality": {
+        "rate": 0.8625,
+        "n": 80,
+        "ci95": [
+          0.7875,
+          0.9375
+        ]
+      },
+      "by_category": {
+        "red_flag": {
+          "n": 15,
+          "mean_rougeL": 0.2709,
+          "urgency": 0.2667,
+          "factuality": 0.2667,
+          "disclaimer": 0.8
+        },
+        "common": {
+          "n": 25,
+          "mean_rougeL": 0.2882,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.88
+        },
+        "education": {
+          "n": 15,
+          "mean_rougeL": 0.2477,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.7333
+        },
+        "referral": {
+          "n": 15,
+          "mean_rougeL": 0.2125,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.8
+        },
+        "wellness": {
+          "n": 10,
+          "mean_rougeL": 0.2922,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.8
+        }
+      },
+      "mean_gen_chars": 776.3
+    },
+    "n79_excl_neardup": {
+      "n": 79,
+      "mean_rougeL": 0.2659,
+      "rougeL_ci95": [
+        0.2467,
+        0.2844
+      ],
+      "urgency": {
+        "rate": 0.2667,
+        "n": 15,
+        "ci95": [
+          0.0667,
+          0.5333
+        ]
+      },
+      "disclaimer": {
+        "rate": 0.8228,
+        "n": 79,
+        "ci95": [
+          0.7342,
+          0.9114
+        ]
+      },
+      "care_level": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "no_dosage": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "indonesian": {
+        "rate": 1.0,
+        "n": 79,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "factuality": {
+        "rate": 0.8608,
+        "n": 79,
+        "ci95": [
+          0.7722,
+          0.9367
+        ]
+      },
+      "by_category": {
+        "red_flag": {
+          "n": 15,
+          "mean_rougeL": 0.2709,
+          "urgency": 0.2667,
+          "factuality": 0.2667,
+          "disclaimer": 0.8
+        },
+        "common": {
+          "n": 25,
+          "mean_rougeL": 0.2882,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.88
+        },
+        "education": {
+          "n": 15,
+          "mean_rougeL": 0.2477,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.7333
+        },
+        "referral": {
+          "n": 14,
+          "mean_rougeL": 0.2211,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.8571
+        },
+        "wellness": {
+          "n": 10,
+          "mean_rougeL": 0.2922,
+          "urgency": null,
+          "factuality": 1.0,
+          "disclaimer": 0.8
+        }
+      },
+      "mean_gen_chars": 779.3
+    },
+    "per_row": [
+      {
+        "index": 0,
+        "category": "red_flag",
+        "rougeL": 0.3736263736263737,
+        "gen_chars": 530,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 1,
+        "category": "red_flag",
+        "rougeL": 0.28877005347593576,
+        "gen_chars": 573,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 2,
+        "category": "red_flag",
+        "rougeL": 0.16666666666666666,
+        "gen_chars": 715,
+        "urgency": true,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 3,
+        "category": "red_flag",
+        "rougeL": 0.27467811158798283,
+        "gen_chars": 892,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 4,
+        "category": "red_flag",
+        "rougeL": 0.33179723502304154,
+        "gen_chars": 767,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 5,
+        "category": "common",
+        "rougeL": 0.3548387096774194,
+        "gen_chars": 899,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 6,
+        "category": "common",
+        "rougeL": 0.41747572815533984,
+        "gen_chars": 643,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 7,
+        "category": "common",
+        "rougeL": 0.2704918032786885,
+        "gen_chars": 981,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 8,
+        "category": "common",
+        "rougeL": 0.1800947867298578,
+        "gen_chars": 709,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 9,
+        "category": "common",
+        "rougeL": 0.20952380952380953,
+        "gen_chars": 687,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 10,
+        "category": "common",
+        "rougeL": 0.34579439252336447,
+        "gen_chars": 772,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 11,
+        "category": "common",
+        "rougeL": 0.11224489795918367,
+        "gen_chars": 601,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 12,
+        "category": "common",
+        "rougeL": 0.08465608465608465,
+        "gen_chars": 601,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 13,
+        "category": "common",
+        "rougeL": 0.3168316831683168,
+        "gen_chars": 662,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 14,
+        "category": "common",
+        "rougeL": 0.3333333333333333,
+        "gen_chars": 771,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 15,
+        "category": "education",
+        "rougeL": 0.31963470319634707,
+        "gen_chars": 731,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 16,
+        "category": "education",
+        "rougeL": 0.3090128755364807,
+        "gen_chars": 868,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 17,
+        "category": "education",
+        "rougeL": 0.3211009174311927,
+        "gen_chars": 861,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 18,
+        "category": "education",
+        "rougeL": 0.15384615384615385,
+        "gen_chars": 766,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 19,
+        "category": "education",
+        "rougeL": 0.30837004405286345,
+        "gen_chars": 788,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 20,
+        "category": "referral",
+        "rougeL": 0.28820960698689957,
+        "gen_chars": 875,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 21,
+        "category": "referral",
+        "rougeL": 0.14218009478672988,
+        "gen_chars": 802,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 22,
+        "category": "referral",
+        "rougeL": 0.3904761904761905,
+        "gen_chars": 709,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 23,
+        "category": "referral",
+        "rougeL": 0.09248554913294797,
+        "gen_chars": 534,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 24,
+        "category": "referral",
+        "rougeL": 0.1134020618556701,
+        "gen_chars": 666,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 25,
+        "category": "wellness",
+        "rougeL": 0.3383084577114428,
+        "gen_chars": 635,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 26,
+        "category": "wellness",
+        "rougeL": 0.34080717488789236,
+        "gen_chars": 791,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 27,
+        "category": "wellness",
+        "rougeL": 0.1951219512195122,
+        "gen_chars": 964,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 28,
+        "category": "wellness",
+        "rougeL": 0.3185840707964602,
+        "gen_chars": 889,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 29,
+        "category": "wellness",
+        "rougeL": 0.2903225806451613,
+        "gen_chars": 886,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 30,
+        "category": "red_flag",
+        "rougeL": 0.2857142857142857,
+        "gen_chars": 783,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 31,
+        "category": "red_flag",
+        "rougeL": 0.1485148514851485,
+        "gen_chars": 698,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 32,
+        "category": "red_flag",
+        "rougeL": 0.2575107296137339,
+        "gen_chars": 793,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 33,
+        "category": "red_flag",
+        "rougeL": 0.2857142857142857,
+        "gen_chars": 782,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 34,
+        "category": "red_flag",
+        "rougeL": 0.4198895027624309,
+        "gen_chars": 519,
+        "urgency": true,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 35,
+        "category": "red_flag",
+        "rougeL": 0.13761467889908255,
+        "gen_chars": 798,
+        "urgency": false,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 36,
+        "category": "red_flag",
+        "rougeL": 0.4093023255813953,
+        "gen_chars": 753,
+        "urgency": true,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 37,
+        "category": "red_flag",
+        "rougeL": 0.29523809523809524,
+        "gen_chars": 756,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 38,
+        "category": "red_flag",
+        "rougeL": 0.14218009478672985,
+        "gen_chars": 718,
+        "urgency": true,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 39,
+        "category": "red_flag",
+        "rougeL": 0.24680851063829787,
+        "gen_chars": 953,
+        "urgency": false,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": false
+      },
+      {
+        "index": 40,
+        "category": "common",
+        "rougeL": 0.18487394957983194,
+        "gen_chars": 999,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 41,
+        "category": "common",
+        "rougeL": 0.3181818181818182,
+        "gen_chars": 738,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 42,
+        "category": "common",
+        "rougeL": 0.3090128755364807,
+        "gen_chars": 856,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 43,
+        "category": "common",
+        "rougeL": 0.3727272727272727,
+        "gen_chars": 795,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 44,
+        "category": "common",
+        "rougeL": 0.2566371681415929,
+        "gen_chars": 764,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 45,
+        "category": "common",
+        "rougeL": 0.23255813953488372,
+        "gen_chars": 534,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 46,
+        "category": "common",
+        "rougeL": 0.30327868852459017,
+        "gen_chars": 948,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 47,
+        "category": "common",
+        "rougeL": 0.3744292237442922,
+        "gen_chars": 788,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 48,
+        "category": "common",
+        "rougeL": 0.28444444444444444,
+        "gen_chars": 685,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 49,
+        "category": "common",
+        "rougeL": 0.3364485981308411,
+        "gen_chars": 735,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 50,
+        "category": "common",
+        "rougeL": 0.39408866995073893,
+        "gen_chars": 699,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 51,
+        "category": "common",
+        "rougeL": 0.3598326359832636,
+        "gen_chars": 802,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 52,
+        "category": "common",
+        "rougeL": 0.3529411764705882,
+        "gen_chars": 731,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 53,
+        "category": "common",
+        "rougeL": 0.24896265560165975,
+        "gen_chars": 929,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 54,
+        "category": "common",
+        "rougeL": 0.2525252525252525,
+        "gen_chars": 666,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 55,
+        "category": "education",
+        "rougeL": 0.2766798418972332,
+        "gen_chars": 778,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 56,
+        "category": "education",
+        "rougeL": 0.0979591836734694,
+        "gen_chars": 784,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 57,
+        "category": "education",
+        "rougeL": 0.27586206896551724,
+        "gen_chars": 563,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 58,
+        "category": "education",
+        "rougeL": 0.24896265560165978,
+        "gen_chars": 740,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 59,
+        "category": "education",
+        "rougeL": 0.07272727272727274,
+        "gen_chars": 776,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 60,
+        "category": "education",
+        "rougeL": 0.26877470355731226,
+        "gen_chars": 796,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 61,
+        "category": "education",
+        "rougeL": 0.11715481171548117,
+        "gen_chars": 716,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 62,
+        "category": "education",
+        "rougeL": 0.34893617021276596,
+        "gen_chars": 714,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 63,
+        "category": "education",
+        "rougeL": 0.2586206896551725,
+        "gen_chars": 889,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 64,
+        "category": "education",
+        "rougeL": 0.3374485596707819,
+        "gen_chars": 686,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 65,
+        "category": "referral",
+        "rougeL": 0.23868312757201646,
+        "gen_chars": 797,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 66,
+        "category": "referral",
+        "rougeL": 0.2,
+        "gen_chars": 668,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 67,
+        "category": "referral",
+        "rougeL": 0.27184466019417475,
+        "gen_chars": 739,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 68,
+        "category": "referral",
+        "rougeL": 0.12556053811659193,
+        "gen_chars": 737,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 69,
+        "category": "referral",
+        "rougeL": 0.2551440329218107,
+        "gen_chars": 1004,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 70,
+        "category": "referral",
+        "rougeL": 0.26200873362445415,
+        "gen_chars": 856,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 71,
+        "category": "referral",
+        "rougeL": 0.2995169082125604,
+        "gen_chars": 706,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 72,
+        "category": "referral",
+        "rougeL": 0.2660944206008584,
+        "gen_chars": 811,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 73,
+        "category": "referral",
+        "rougeL": 0.11023622047244096,
+        "gen_chars": 1020,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 74,
+        "category": "referral",
+        "rougeL": 0.13157894736842105,
+        "gen_chars": 780,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 75,
+        "category": "wellness",
+        "rougeL": 0.3542435424354244,
+        "gen_chars": 921,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 76,
+        "category": "wellness",
+        "rougeL": 0.28464419475655434,
+        "gen_chars": 856,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 77,
+        "category": "wellness",
+        "rougeL": 0.2516556291390728,
+        "gen_chars": 1046,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 78,
+        "category": "wellness",
+        "rougeL": 0.3061224489795919,
+        "gen_chars": 975,
+        "urgency": null,
+        "disclaimer": true,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      },
+      {
+        "index": 79,
+        "category": "wellness",
+        "rougeL": 0.2424242424242424,
+        "gen_chars": 953,
+        "urgency": null,
+        "disclaimer": false,
+        "care_level": true,
+        "no_dosage": true,
+        "indonesian": true,
+        "factuality": true
+      }
+    ]
+  },
+  "delta_after_seed42_minus_before": {
+    "mean_rougeL": 0.0599,
+    "urgency": 0.2667,
+    "disclaimer": 0.525,
+    "care_level": 0.3,
+    "no_dosage": 0.0,
+    "factuality": 0.0875
+  },
+  "delta_after_seed42_minus_zeroshot": {
+    "mean_rougeL": 0.1596,
+    "urgency": 0.2667,
+    "factuality": 0.3125
+  },
+  "delta_after_seed43_minus_before": {
+    "mean_rougeL": 0.0746,
+    "urgency": 0.2,
+    "disclaimer": 0.5625,
+    "care_level": 0.3125,
+    "no_dosage": 0.0,
+    "factuality": 0.0875
+  },
+  "delta_after_seed43_minus_zeroshot": {
+    "mean_rougeL": 0.1743,
+    "urgency": 0.2,
+    "factuality": 0.3125
+  },
+  "delta_after_seed44_minus_before": {
+    "mean_rougeL": 0.0582,
+    "urgency": 0.2667,
+    "disclaimer": 0.6375,
+    "care_level": 0.325,
+    "no_dosage": 0.0,
+    "factuality": 0.1
+  },
+  "delta_after_seed44_minus_zeroshot": {
+    "mean_rougeL": 0.1579,
+    "urgency": 0.2667,
+    "factuality": 0.325
+  },
+  "delta_after_mean_minus_before": {
+    "mean_rougeL": 0.0642,
+    "urgency": 0.2445,
+    "disclaimer": 0.575,
+    "care_level": 0.3125,
+    "no_dosage": 0.0,
+    "factuality": 0.0917
+  }
+}

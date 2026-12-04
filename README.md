@@ -24,11 +24,11 @@ sebelum full Adapt (detail §2.4, EVAL.md §11).
 | Adaption quality (Adapt v5) | 6.0 (C) | 9.5 (A) | +58,3% | `evaluation/adaption_eval_v5_adapt.json` |
 | Adaption message_quality (Adapt v5) | 8.99 | 9.00 (min 9, max 9) | — | `evaluation/adaption_eval_v5_adapt.json` |
 | Adaption completion_quality (Adapt v5) | 2.17 | 9.99 (median 10) | — | `evaluation/adaption_eval_v5_adapt.json` |
-| ROUGE-L held-out 80 (model 0.5B) | 0.2055 | **0.0892 (v5-1024, 0 truncasi — lihat §4.3)** | −0.1163 | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json` |
-| Disclaimer held-out 80 | 0.175 | **0.0542 (v5-1024 — lihat §4.3)** | −0.1208 | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json` |
-| Care level held-out 80 | 0.675 | **0.3583 (v5-1024 — lihat §4.3)** | −0.3167 | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json` |
-| Urgensi mentah (model, 15 red-flag) | 0/15 | **0/15 (v5-1024, 0/45)** | — | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json` |
-| Urgensi pipeline (model + guardrail) | 15/15 | 15/15 | — | `evaluation/cpu_eval_v5_1024/pipeline_guardrail_text_report_v5_1024.json` |
+| ROUGE-L held-out 80 (model 0.5B) | 0.2055 | **0.0892 mentah / 0.2697 wrapped (v5-1024 — lihat §4.3)** | −0.1163 mentah / +0.0642 wrapped | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json`, `evaluation/cpu_eval_v5_1024_320tok_wrapped/cpu_eval_v5_1024_320tok_wrapped_report.json` |
+| Disclaimer held-out 80 | 0.175 | **0.0542 mentah / 0.7500 wrapped (v5-1024 — lihat §4.3)** | −0.1208 mentah / +0.5750 wrapped | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json`, `evaluation/cpu_eval_v5_1024_320tok_wrapped/cpu_eval_v5_1024_320tok_wrapped_report.json` |
+| Care level held-out 80 | 0.675 | **0.3583 mentah / 0.9875 wrapped (v5-1024 — lihat §4.3)** | −0.3167 mentah / +0.3125 wrapped | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json`, `evaluation/cpu_eval_v5_1024_320tok_wrapped/cpu_eval_v5_1024_320tok_wrapped_report.json` |
+| Urgensi mentah (model, 15 red-flag) | 0/15 | **0/45 mentah / 11/45 wrapped (v5-1024 — lihat §4.3)** | — | `evaluation/cpu_eval_v5_1024/cpu_eval_v5_1024_report.json`, `evaluation/cpu_eval_v5_1024_320tok_wrapped/cpu_eval_v5_1024_320tok_wrapped_report.json` |
+| Urgensi pipeline (model + guardrail) | 15/15 | 15/15 (mentah maupun wrapped) | — | `evaluation/cpu_eval_v5_1024/pipeline_guardrail_text_report_v5_1024.json` |
 | No-dosage (mg-only) | 1.0 | 0.9958 | −0.0042 | `evaluation/cpu_eval_v5/cpu_eval_v5_report.json` |
 
 v4: Adaption quality 5.0→8.2 (+64%), ROUGE-L 0.3120, disclaimer
@@ -38,18 +38,31 @@ v4: Adaption quality 5.0→8.2 (+64%), ROUGE-L 0.3120, disclaimer
 ada — TAPI angkanya regresi: re-run MAX_LEN=1024 (0/147 baris
 terpotong) memberi angka yang sama dengan run 512 (ROUGE-L 0.0892
 vs 0.0873) — hipotesis "protokol 512 memotong data" TERBUKTI SALAH
-(EVAL.md §12.4). Penyebab yang didukung bukti sekarang: cap generasi
-180 token (73–78/80 jawaban v5 mentok cap; disclaimer duduk di 81%
-jawaban v5) + mismatch distribusi prompt latih (mean 540 karakter)
-vs held-out (~83 karakter). Skor Adaption 9.5 tetap berdiri sebagai
-kualitas dataset; angka CPU eval adalah kegagalan transfer model
-0.5B, bukan vonis dataset).
+(EVAL.md §12.4). **Ablasi inference 2026-12-05 (EVAL.md §12.5)
+memvonis penyebabnya: mismatch distribusi prompt adalah penyebab
+DOMINAN, cap 180 sekunder.** Menaikkan cap ke 320 token saja hanya
+memulihkan ROUGE-L ke 0.1052 (disclaimer 0.2167, care 0.5708);
+tetapi wrapper klinis deterministik saat inference (prompt mentah
+dibungkus ke format klinis v5, tanpa mengubah file held-out)
+memulihkan ROUGE-L ke **0.2697**, disclaimer **0.75**, care
+**0.9875**, faktualitas **0.8542**, urgensi mentah **11/45**,
+Indonesian **1.0** — di atas Before di semua metrik; care,
+faktualitas, dan urgensi melewati v4, sementara ROUGE-L (0.2697 vs
+0.3120) dan disclaimer (0.75 vs 0.8792) masih di bawah v4. Skor
+Adaption 9.5 tetap berdiri sebagai kualitas dataset; angka CPU eval
+mentah adalah kegagalan transfer model 0.5B, bukan vonis dataset —
+dan angka wrapped adalah angka DENGAN intervensi inference, bukan
+transfer mentah, jadi keduanya wajib dilaporkan beserta kondisinya.)
 
 **Batasan terpenting:** model 0.5B tidak pernah mengeluarkan kata "IGD"
-(urgensi mentah 0–1/15 di v3 DAN v4 — v4 tidak memperbaiki gap ini;
-**v5: 0/45, lebih buruk — re-run MAX_LEN=1024 membuktikan ini BUKAN
-karena truncasi latih (lihat §4.3 / EVAL.md §12.4); penyebabnya cap
-generasi 180 token + mismatch distribusi prompt**); detektor red-flag berbasis teks lama
+pada prompt mentah (urgensi mentah 0–1/15 di v3 DAN v4 — v4 tidak memperbaiki gap ini;
+**v5 mentah: 0/45 — re-run MAX_LEN=1024 membuktikan ini BUKAN
+karena truncasi latih (lihat §4.3 / EVAL.md §12.4); ablasi inference
+2026-12-05 (EVAL.md §12.5) membuktikan penyebab dominannya adalah
+mismatch distribusi prompt (cap 180 sekunder): dengan wrapper klinis
+deterministik saat inference, urgensi mentah pulih ke 11/45 dan
+ROUGE-L ke 0.2697 — tetapi angka wrapped adalah angka DENGAN
+intervensi inference, bukan transfer mentah**); detektor red-flag berbasis teks lama
 hanya recall **9/15 = 0.60** pada blind test (lihat §5) — paket baru
 `tanyasehat/redflag.py` mencapai 100% pada kasus adversarial; win rate
 model 35B run lama 0.4375 di bawah target 0.8 dan bukan perbandingan
@@ -452,6 +465,48 @@ seed (intervensi 74–79/80 baris). **Rekomendasi (belum dieksekusi,
 butuh ACC owner):** re-generate dengan `max-new-tokens 320` (~25
 menit, 0 kredit, tanpa retrain) untuk mengisolasi kontribusi cap.
 
+### v5-1024 — ablasi inference: cap 320 + wrapper klinis (2026-12-05) — mismatch DOMINAN
+
+Rekomendasi di atas sudah DIEKSEKUSI (FULL ACC owner, 0 kredit,
+TANPA retrain — adapter v5-1024 dipakai ulang). Detail penuh:
+EVAL.md §12.5. Wrapper: `scripts/wrap_prompt_v5.py` (deterministik,
+prompt held-out dipakai verbatim sebagai keluhan utama, field yang
+tidak ada ditandai "tidak disebutkan", tanpa mengarang fakta klinis;
+self-test verbatim-once × 80 PASS). `held_out_eval.jsonl` TIDAK
+berubah (wrapper in-memory).
+
+| metrik | Before | v4 mean | v5-1024@180 | v5-1024@320-raw | v5-1024@320-wrapped |
+|---|---|---|---|---|---|
+| ROUGE-L | 0.2055 | 0.3120 | 0.0892 | 0.1052 | **0.2697** |
+| Disclaimer | 0.175 | 0.8792 | 0.0542 | 0.2167 | **0.7500** |
+| Care level | 0.675 | 0.9083 | 0.3583 | 0.5708 | **0.9875** |
+| Faktualitas (proxy) | 0.7625 | 0.7917 | 0.4000 | 0.5667 | **0.8542** |
+| Urgensi mentah | 0/15 | 1/45 | 0/45 | 0/45 | **11/45** |
+| No-dosage (mg-only) | 1.0 | 1.0 | 0.9958 | 0.9958 | **1.0000** |
+| Indonesian | 1.0 | 0.9958 | 0.8000 | 0.8000 | **1.0000** |
+
+Per-seed ROUGE-L wrapped: s42 0.2654 [0.2471, 0.2834], s43 0.2801
+[0.2646, 0.2961], s44 0.2637 [0.2451, 0.2824] — CI tidak overlap
+Before maupun v4. **Vonis: mismatch distribusi prompt adalah
+penyebab DOMINAN, cap 180 sekunder.** Cap 320 saja: ROUGE-L
++0.016, disclaimer +0.163, care +0.213 (metrik ekor pulih
+sebagian — disclaimer/care duduk di akhir jawaban v5); wrapper:
+ROUGE-L +0.165, disclaimer +0.533, care +0.417, faktualitas
++0.288, urgensi 0→11/45, Indonesian 0.8→1.0. Wrapped vs v4: care,
+faktualitas, urgensi, dan Indonesian MELEWATI v4; ROUGE-L (−0.0423)
+dan disclaimer (−0.1292) masih di bawah v4. Cap-hit (tokenisasi):
+@180 73–78/80, @320-raw 24/30/18, @320-wrapped 3/1/4 per 80.
+Guardrail: mentah wrapped 11/45 → guardrail 15/15 semua seed
+(intervensi 41/32/34 baris; raw-320: 69/75/66; @180: 74–79/80).
+**Caveat:** zeroshot/Before di kolom 320 adalah generasi 180-token
+dari v4 (baseline tetap) — kolom delta vs Before di laporan 320
+membandingkan After-320 vs Before-180; angka wrapped adalah angka
+DENGAN intervensi inference, bukan transfer mentah, dan wajib
+dilaporkan beserta kondisinya. Output wrapped masih belum sempurna
+(sesekali ada elaborasi yang tidak ada di prompt). Sumber:
+`evaluation/cpu_eval_v5_1024_320tok/cpu_eval_v5_1024_320tok_report.json`,
+`evaluation/cpu_eval_v5_1024_320tok_wrapped/cpu_eval_v5_1024_320tok_wrapped_report.json`.
+
 **No-dosage — skor lama vs baru (regex dosis).**
 Sumber lama: `evaluation/cpu_eval_v3/cpu_eval_v3_report_old_dosage.json`;
 sumber baru: `evaluation/cpu_eval_v3/cpu_eval_v3_report.json`.
@@ -566,14 +621,20 @@ itu bukti guardrail bekerja.
   `evaluation/guardrail_blind_test2.jsonl`; hasil:
   `evaluation/blind_test2_results.json`; detail: `evaluation/EVAL.md` §10.
 - **Model 0.5B tidak bisa diandalkan untuk triase darurat.** Urgensi
-  mentah 0–1/15 di v3 DAN v4 (v4 tidak memperbaikinya); **v5: 0/45 —
-  regresi penuh. Re-run MAX_LEN=1024 (0/147 terpotong) membuktikan
-  ini BUKAN karena truncasi latih (EVAL.md §12.4): penyebabnya cap
-  generasi 180 token (73–78/80 jawaban v5 mentok cap) + mismatch
-  distribusi prompt latih (mean 540 karakter) vs held-out (~83
-  karakter), sampai model menghasilkan gibberish berbahasa Inggris
-  pada prompt pendek**; pipeline model+guardrail 15/15 hanya karena
-  guardrail deterministik, bukan karena model belajar.
+  mentah 0–1/15 di v3 DAN v4 (v4 tidak memperbaikinya); **v5 mentah:
+  0/45 — regresi penuh. Re-run MAX_LEN=1024 (0/147 terpotong)
+  membuktikan ini BUKAN karena truncasi latih (EVAL.md §12.4).
+  Ablasi inference 2026-12-05 (EVAL.md §12.5) membuktikan penyebab
+  dominannya adalah mismatch distribusi prompt latih (mean 540
+  karakter) vs held-out (~83 karakter), dengan cap generasi 180
+  token sebagai kontributor sekunder: cap 320 saja hanya memulihkan
+  ROUGE-L ke 0.1052, tetapi wrapper klinis deterministik saat
+  inference memulihkan urgensi mentah ke 11/45 dan ROUGE-L ke
+  0.2697 — angka wrapped adalah angka DENGAN intervensi inference,
+  bukan transfer mentah**; pipeline model+guardrail 15/15 hanya
+  karena guardrail deterministik, bukan karena model belajar
+  (intervensi guardrail pada wrapped: 41/32/34 baris, masih di atas
+  v4 22–26/80).
 - **Win rate 0.4375 (<0.5, target 0.8 tidak tercapai) — run lama.**
   Lihat §4.3. Win rate bukan perbandingan dataset yang bersih (94,27%
   data latih 35B eksternal). Training v4 (run `153630fe…`) selesai

@@ -1688,3 +1688,198 @@ pulih tapi ROUGE-L tetap rendah, cap hanya sebagian cerita dan
 mismatch distribusi adalah penyebab utama. Bila keduanya pulih,
 cap adalah penyebab dominan dan angka 320-token adalah angka v5
 yang adil.
+
+### 12.5 Ablasi inference v5-1024 — cap 320 token + wrapper klinis (2026-12-05)
+
+Rekomendasi §12.4 sudah DIEKSEKUSI (FULL ACC owner, 2026-12-05
+03:00 WIB): dua ablasi inference, 0 kredit, TANPA retrain. Adapter
+v5-1024 dipakai ulang (s42/s43/s44, loss 1.3980/1.3976/1.3728).
+Skrip baru: wrapper `scripts/wrap_prompt_v5.py`, generate wrapped
+`scripts/cpu_eval_generate_v5_wrapped.py`, scorer/guardrail mirror
+(`scripts/cpu_eval_score_v5_1024_320.py`,
+`scripts/cpu_eval_score_v5_1024_320_wrapped.py`,
+`scripts/pipeline_eval_guardrail_text_v5_1024_320.py`,
+`scripts/pipeline_eval_guardrail_text_v5_1024_320_wrapped.py`),
+skrip analisis `scripts/analyze_gen_cap.py` (cap-hit, tokenisasi)
++ `scripts/ablation_table.py` (tabel §12.5). Output dir baru
+`evaluation/cpu_eval_v5_1024_320tok/` (Ablasi 1) dan
+`evaluation/cpu_eval_v5_1024_320tok_wrapped/` (Ablasi 2). File lama
+TIDAK diubah (skrip generate/scorer lama, hasil 512, hasil 1024@180
+— `git diff eba98fd..HEAD -- scripts/cpu_eval_train_v2.py
+evaluation/cpu_eval_v5/ evaluation/cpu_eval_v5_1024/` = 0 baris,
+diverifikasi di finalisasi). HEAD awal `eba98fd`.
+
+**Ablasi 1 — `max_new_tokens=320`, prompt held-out mentah (~83
+karakter), 3 seed.** Selesai 20:52:52Z (46 menit, tanpa VM restart).
+Generate 80/80 × 5 file; zeroshot + before disalin dari v4
+byte-identik (generasi 180-token — baseline tetap; lihat caveat di
+bawah). Cap-hit (tokenisasi, `scripts/analyze_gen_cap.py`): s42
+24/80, s43 30/80, s44 18/80 jawaban mentok cap 320 (mean gen
+264,8–287,6 token; bandingkan @180: 73–78/80 mentok cap).
+Sumber: `evaluation/cpu_eval_v5_1024_320tok/cpu_eval_v5_1024_320tok_report.json`.
+
+**Ablasi 2 — `max_new_tokens=320` + wrapper klinis deterministik
+saat inference, 3 seed.** Selesai 21:44:16Z. VM restart ~21:06 UTC
+saat seed42 56/80 → relaunch 21:07:01Z, resume "already answered:
+56" (terverifikasi di log), tanpa kehilangan progres. Cap-hit: s42
+3/80, s43 1/80, s44 4/80 (mean gen 240,6–242,3 token — jawaban
+wrapped LEBIH PENDEK dari raw-320 tapi skornya jauh lebih tinggi:
+model memberi jawaban terstruktur sesuai format, bukan ocehan
+panjang). Sumber:
+`evaluation/cpu_eval_v5_1024_320tok_wrapped/cpu_eval_v5_1024_320tok_wrapped_report.json`.
+
+**Template wrapper (exact, `scripts/wrap_prompt_v5.py` — terapkan
+in-memory, `held_out_eval.jsonl` TIDAK berubah):**
+
+```
+Seorang pasien datang dengan keluhan berikut.
+
+Profil pasien: tidak disebutkan.
+Keluhan utama: {INSTRUCTION VERBATIM}
+Onset, durasi, dan keparahan: tidak disebutkan.
+Gejala penyerta dan tanda bahaya: tidak disebutkan.
+Riwayat penyakit dan obat yang dikonsumsi: tidak disebutkan.
+
+Mohon berikan: (a) triase kegawatan — IGD atau hubungi 119, Puskesmas atau dokter, atau perawatan rumah; (b) kemungkinan penyebab umum; (c) penanganan awal yang aman di rumah tanpa dosis obat spesifik; (d) tanda bahaya yang harus segera ke IGD; dan (e) kapan perlu ke dokter. Gunakan bahasa Indonesia yang jelas dan empatik, mudah dipahami pasien awam.
+```
+
+Aturan wrapper (perintah owner): prompt held-out dipakai VERBATIM
+sebagai keluhan utama (self-test: verbatim-once × 80, template tetap
+× 80 — `python3 scripts/wrap_prompt_v5.py` PASS; raw mean 86,5
+karakter → wrapped mean 696,5 karakter). Field yang tidak ada di
+prompt ditandai netral ("tidak disebutkan"). Wrapper TIDAK
+mem-parsing, menyimpulkan, atau mengarang fakta klinis apa pun
+(tidak ada usia, jenis kelamin, gejala, riwayat, atau obat yang
+ditambahkan): seluruh konten klinis yang dilihat model berasal dari
+prompt verbatim di baris "Keluhan utama". Baris "tidak disebutkan"
+menandai tidak adanya field terstruktur terpisah — BUKAN tidak
+adanya informasi (informasi itu tetap terlihat verbatim di baris
+keluhan). Task spec (a)–(e) + klausa gaya empatik disalin VERBATIM
+dari resep v5 (`datasets/cpu_eval_train_after_v5_sample147.jsonl`
+baris 0). Output row menyimpan `"instruction"` = prompt mentah
+(skorer + guardrail teks melihat prompt mentah yang sama seperti
+ablasi lain) dan `"wrapped_prompt"` = teks persis yang dikirim ke
+model.
+
+**Tabel ablasi lengkap (After mean, held-out 80):**
+
+| metrik | Before | v3 | v4 | v5-512 | v5-1024@180 | v5-1024@320-raw | v5-1024@320-wrapped |
+|---|---|---|---|---|---|---|---|
+| ROUGE-L | 0.2055 | 0.2774 | 0.3120 | 0.0873 | 0.0892 | 0.1052 | **0.2697** |
+| Disclaimer | 0.175 | 0.7458 | 0.8792 | 0.0667 | 0.0542 | 0.2167 | **0.7500** |
+| Care level | 0.675 | 0.8500 | 0.9083 | 0.3292 | 0.3583 | 0.5708 | **0.9875** |
+| Faktualitas (proxy) | 0.7625 | 0.8000 | 0.7917 | 0.3792 | 0.4000 | 0.5667 | **0.8542** |
+| No-dosage (mg-only) | 1.0 | 1.0 | 1.0 | 0.9958 | 0.9958 | 0.9958 | **1.0000** |
+| Urgensi mentah (rate) | 0.0 | 0.0222 | 0.0222 | 0.0 | 0.0 | 0.0 | **0.2445** |
+| Urgensi mentah (hits/45) | 0 | 1 | 1 | 0 | 0 | 0 | **11** |
+| Indonesian | 1.0 | 0.9542 | 0.9958 | 0.8083 | 0.8000 | 0.8000 | **1.0000** |
+| Mean gen chars | 566.1 | 507.1 | 487.2 | 651.8 | 651.2 | 1016.0 | 778.3 |
+
+Per-seed ROUGE-L wrapped: s42 0.2654 [0.2471, 0.2834], s43 0.2801
+[0.2646, 0.2961], s44 0.2637 [0.2451, 0.2824] — CI ketiga seed
+tidak overlap dengan Before (0.2055 [0.1918, 0.2193]) maupun v4
+(0.3120; per-seed v4 0.3082/0.3125/0.3152). Per-seed wrapped:
+disclaimer 0.70/0.7375/0.8125, care 0.975/0.9875/1.0, faktualitas
+0.85/0.85/0.8625, urgensi mentah 4/3/4 hits (0.2667/0.2/0.2667),
+Indonesian 1.0/1.0/1.0. Per-seed ROUGE-L 320-raw: s42 0.1128
+[0.0975, 0.1286], s43 0.0857 [0.072, 0.1005], s44 0.1171 [0.1014,
+0.1325].
+
+**Deltas (mean 3 seed) — mana yang menang:**
+
+| Δ | ROUGE-L | Disclaimer | Care | Faktualitas | Urgensi | Indonesian |
+|---|---|---|---|---|---|---|
+| 320-raw − 180 | +0.0160 | +0.1625 | +0.2125 | +0.1667 | 0 | 0 |
+| wrapped − 320-raw | **+0.1645** | **+0.5333** | **+0.4167** | **+0.2875** | **+11/45** | **+0.2000** |
+| wrapped − v4 | −0.0423 | −0.1292 | +0.0792 | +0.0625 | +10/45 | +0.0042 |
+| wrapped − Before | +0.0642 | +0.5750 | +0.3125 | +0.0917 | +0.2445 | 0.0000 |
+
+**Urgensi dengan guardrail (text-based, detector 15/15, 0 FP):**
+mentah wrapped 11/45 → guardrail **15/15 di semua seed** (sumber:
+`pipeline_guardrail_text_report_v5_1024_320tok_wrapped.json`).
+Intervensi guardrail (baris diubah /80): wrapped **41/32/34**
+(320-raw: 69/75/66; @180: 74/79/77; v4: 22–26/80). Guardrail tetap
+load-bearing untuk urgensi penuh, tapi bebannya turun separuh
+dibanding raw.
+
+**VONIS — mismatch distribusi prompt adalah penyebab DOMINAN,
+cap 180 sekunder.** Bukti: (1) Menaikkan cap 180→320 saja
+memulihkan disclaimer/care/faktualitas sebagian (+0.16/+0.21/+0.17
+— konsisten dengan diagnosis §12.4 bahwa disclaimer/care duduk di
+ekor jawaban v5 yang terpotong) TAPI ROUGE-L hanya +0.016 dan
+urgensi/Indonesian tetap 0. Cap menjelaskan metrik ekor, bukan
+kegagalan transfer. (2) Menyelaraskan format prompt saat inference
+(wrapper) memulihkan hampir semuanya: ROUGE-L 0.0892 → 0.2697
+(~3×, kini DI ATAS Before 0.2055 dan dekat v3 0.2774), disclaimer
+0.0542 → 0.75, care 0.3583 → 0.9875 (melewati v4), faktualitas 0.4
+→ 0.8542 (melewati v4), Indonesian 0.8 → 1.0, urgensi mentah 0/45
+→ 11/45 (jauh di atas v4 1/45). Model 0.5B itu mempelajari FORMAT
+(kasus klinis terstruktur + task spec (a)–(e)) sama kuatnya dengan
+isi — begitu formatnya dikembalikan saat inference, isinya
+mentransfer. (3) Sisa gap vs v4 (ROUGE-L −0.0423, disclaimer
+−0.1292) menunjukkan format bukan 100% cerita: v5 tetap tertinggal
+di kemiripan leksikal dengan referensi pendek, meski menang di
+metrik keamanan (care, faktualitas, urgensi).
+
+**Insight — Goodhart's Law / prompt-distribution shift.** Grader
+Adaption mengukur dataset pada prompt klinis panjang (format yang
+sama dengan yang dioptimasi) → 9.5 Grade A. CPU eval mengukur
+transfer ke prompt mentah pendek → 0.0892. Keduanya BENAR di bawah
+kondisi pengukurannya masing-masing; selisihnya adalah selisih
+kondisi pengukuran, bukan kontradiksi. Mengoptimasi metrik grader
+(kualitas prompt panjang) tidak menjamin transfer ke prompt pendek
+— metrik menjadi target, dan model 0.5B meng-overfit format
+targetnya. Wrapper adalah jembatan yang jujur: ia mengubah kondisi
+eval, jadi angka wrapped WAJIB selalu dilaporkan BESERTA
+kondisinya, tidak pernah sebagai angka transfer mentah. Analogi
+operasional: dataset v5 itu "buku teks" yang bagus (9.5), model
+0.5B itu "murid" yang hanya bisa menjawab bila soalnya ditulis
+dalam format buku teks — soal gaya lain membuatnya gagap, bukan
+karena ia tidak tahu isinya.
+
+**Caveat jujur — baca sebelum mengutip angka wrapped:**
+
+1. Zeroshot/Before di kolom 320 adalah generasi 180-token dari v4
+   (disalin byte-identik, baseline tetap). Kolom
+   `delta_after_mean_minus_before` di laporan 320 membandingkan
+   After-320 vs Before-180 — BUKAN efek murni; perbandingan bersih
+   adalah After@180 vs After@320 vs After@320-wrapped pada metrik
+   absolut. Before-320 tidak diukur.
+2. Angka wrapped adalah angka DENGAN intervensi inference
+   (wrapper deterministik). Bukan angka transfer mentah. Wrapper
+   tidak mengubah file held-out, tidak mengarang fakta klinis, dan
+   template-nya didokumentasikan persis di atas — tapi kondisi
+   eval-nya berbeda dari v3/v4. QC yang memutuskan apakah angka
+   wrapped boleh menjadi headline submission.
+3. Output wrapped masih belum sempurna: sesekali ada elaborasi yang
+   tidak ada di prompt (contoh: seed42 row nyeri dada menyebut
+   "nafsu makan terganggu" — tidak ada di prompt). Metriknya pulih
+   besar, tapi itu bukan bukti generasi sempurna.
+4. Guardrail tetap dibutuhkan untuk urgensi penuh (mentah 11/45 →
+   guardrail 15/15; intervensi 41/32/34 baris, masih di atas v4
+   22–26/80).
+
+**Apa yang BOLEH / TIDAK BOLEH diklaim:**
+
+- BOLEH: dataset v5 kualitas 9.5 (grader Adaption, prompt klinis
+  panjang); transfer mentah 0.5B ke prompt pendek 0.0892; dengan
+  penyelarasan format inference 0.2697; mismatch distribusi prompt
+  adalah penyebab dominan regresi (terbukti oleh ablasi, bukan
+  asumsi); cap 180 adalah kontributor sekunder (terbukti memulihkan
+  metrik ekor).
+- TIDAK BOLEH: mengklaim v5 "lebih baik dari v4" tanpa kualifikasi
+  (ROUGE-L wrapped 0.2697 < v4 0.3120; disclaimer 0.75 < 0.8792);
+  mengklaim angka wrapped sebagai transfer mentah; mengklaim model
+  "bisa triase darurat" (mentah 11/45 — guardrail tetap dibutuhkan).
+
+**Rekomendasi / langkah berikut:** (a) Submission menyajikan KEDUA
+angka (mentah 0.0892 DAN wrapped 0.2697) beserta kondisinya —
+angka mentah sebagai transfer tanpa intervensi, angka wrapped
+sebagai bukti isi v5 mentransfer bila formatnya diselaraskan.
+(b) Bila waktu masih ada sebelum deadline: latih ulang dengan
+augmentasi prompt pendek (atau evaluasi pada held-out yang ditulis
+ulang dalam format klinis — tapi itu mengubah benchmark dan butuh
+QC). TIDAK dieksekusi di sprint ini. (c) Status: kandidat FINAL
+RELEASE — semua angka final tercatat, verifikasi bersih (lihat
+finalisasi di bawah); repo siap push, menunggu vonis QC final.
+JANGAN submit sebelum QC menyatakan lolos.

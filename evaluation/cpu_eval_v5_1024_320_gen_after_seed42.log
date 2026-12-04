@@ -1,0 +1,14 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+held-out rows: 80; already answered: 0; adapter: evaluation/cpu_eval_v5_1024/model_after_seed42
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   7%|▋         | 19/290 [00:00<00:01, 154.35it/s]Loading weights:  12%|█▏        | 35/290 [00:00<00:01, 132.71it/s]Loading weights:  18%|█▊        | 52/290 [00:00<00:02, 117.68it/s]Loading weights:  27%|██▋       | 78/290 [00:00<00:01, 155.64it/s]Loading weights:  33%|███▎      | 95/290 [00:00<00:01, 136.81it/s]Loading weights:  40%|███▉      | 115/290 [00:00<00:01, 130.02it/s]Loading weights:  44%|████▍     | 129/290 [00:01<00:01, 104.03it/s]Loading weights:  49%|████▉     | 142/290 [00:01<00:01, 105.49it/s]Loading weights:  55%|█████▌    | 160/290 [00:01<00:01, 113.65it/s]Loading weights:  61%|██████    | 177/290 [00:01<00:00, 115.60it/s]Loading weights:  67%|██████▋   | 194/290 [00:01<00:00, 118.57it/s]Loading weights:  76%|███████▌  | 220/290 [00:01<00:00, 143.68it/s]Loading weights:  81%|████████  | 235/290 [00:01<00:00, 138.77it/s]Loading weights:  86%|████████▌ | 250/290 [00:01<00:00, 136.48it/s]Loading weights:  91%|█████████ | 264/290 [00:02<00:00, 133.95it/s]Loading weights:  96%|█████████▌| 278/290 [00:02<00:00, 100.70it/s]Loading weights: 100%|██████████| 290/290 [00:02<00:00, 125.94it/s]
+batch 1/10: 8/80 answered
+batch 2/10: 16/80 answered
+batch 3/10: 24/80 answered
+batch 4/10: 32/80 answered
+batch 5/10: 40/80 answered
+batch 6/10: 48/80 answered
+batch 7/10: 56/80 answered
+batch 8/10: 64/80 answered
+batch 9/10: 72/80 answered
+batch 10/10: 80/80 answered
+done. 80 new answers appended to evaluation/cpu_eval_v5_1024_320tok/gen_after_seed42_320.jsonl

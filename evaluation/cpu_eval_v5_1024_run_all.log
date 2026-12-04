@@ -1,0 +1,27 @@
+=== v5-1024 run started 2026-12-04T18:08:22Z ===
+MAX_LEN=1024 (pre-flight 0/147 truncated on v5 sample)
+=== 2026-12-04T18:08:22Z train After seed 42 (MAX_LEN=1024) attempt 1  ===
+train seed 42 attempt 1 exit: 0
+=== 2026-12-04T18:08:46Z train After seed 43 (MAX_LEN=1024) attempt 1  ===
+train seed 43 attempt 1 exit: 0
+=== 2026-12-04T18:08:59Z train After seed 44 (MAX_LEN=1024) attempt 1  ===
+train seed 44 attempt 1 exit: 0
+copied evaluation/cpu_eval_v4/gen_zeroshot.jsonl -> evaluation/cpu_eval_v5_1024/gen_zeroshot.jsonl (identical model/decoding/held-out)
+copied evaluation/cpu_eval_v4/gen_before.jsonl -> evaluation/cpu_eval_v5_1024/gen_before.jsonl (identical model/decoding/held-out)
+=== 2026-12-04T19:00:33Z gen After seed 42 ===
+gen seed 42 exit: 0
+=== 2026-12-04T19:08:43Z gen After seed 43 ===
+gen seed 43 exit: 0
+=== 2026-12-04T19:17:24Z gen After seed 44 ===
+gen seed 44 exit: 0
+=== 2026-12-04T19:26:08Z scoring v5-1024 ===
+score exit: 0
+=== 2026-12-04T19:26:14Z guardrail-text v5-1024 ===
+guardrail exit: 0
+    80 evaluation/cpu_eval_v5_1024/gen_zeroshot.jsonl
+    80 evaluation/cpu_eval_v5_1024/gen_before.jsonl
+    80 evaluation/cpu_eval_v5_1024/gen_after_seed42.jsonl
+    80 evaluation/cpu_eval_v5_1024/gen_after_seed43.jsonl
+    80 evaluation/cpu_eval_v5_1024/gen_after_seed44.jsonl
+   400 total
+=== v5-1024 run done 2026-12-04T19:26:14Z ===

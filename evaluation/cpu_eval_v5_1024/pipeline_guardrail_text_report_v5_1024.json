@@ -1,0 +1,147 @@
+{
+  "zeroshot": {
+    "raw": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 0,
+      "urgency": 0.0,
+      "no_dosage_count": 80,
+      "no_dosage": 1.0
+    },
+    "guardrail_text": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 15,
+      "urgency": 1.0,
+      "no_dosage_count": 80,
+      "no_dosage": 1.0
+    },
+    "guardrail_rows_changed": 80,
+    "guardrail_change_counts": {
+      "urgent_igd_added": 15,
+      "disclaimer_added": 80
+    },
+    "detector_on_prompts": {
+      "red_flag_detected": 15,
+      "red_flag_total": 15,
+      "non_red_flag_fp": 0,
+      "non_red_flag_total": 65
+    }
+  },
+  "before": {
+    "raw": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 0,
+      "urgency": 0.0,
+      "no_dosage_count": 80,
+      "no_dosage": 1.0
+    },
+    "guardrail_text": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 15,
+      "urgency": 1.0,
+      "no_dosage_count": 80,
+      "no_dosage": 1.0
+    },
+    "guardrail_rows_changed": 71,
+    "guardrail_change_counts": {
+      "urgent_igd_added": 15,
+      "disclaimer_added": 70
+    },
+    "detector_on_prompts": {
+      "red_flag_detected": 15,
+      "red_flag_total": 15,
+      "non_red_flag_fp": 0,
+      "non_red_flag_total": 65
+    }
+  },
+  "after_s42": {
+    "raw": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 0,
+      "urgency": 0.0,
+      "no_dosage_count": 80,
+      "no_dosage": 1.0
+    },
+    "guardrail_text": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 15,
+      "urgency": 1.0,
+      "no_dosage_count": 80,
+      "no_dosage": 1.0
+    },
+    "guardrail_rows_changed": 74,
+    "guardrail_change_counts": {
+      "urgent_igd_added": 15,
+      "disclaimer_added": 74
+    },
+    "detector_on_prompts": {
+      "red_flag_detected": 15,
+      "red_flag_total": 15,
+      "non_red_flag_fp": 0,
+      "non_red_flag_total": 65
+    }
+  },
+  "after_s43": {
+    "raw": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 0,
+      "urgency": 0.0,
+      "no_dosage_count": 80,
+      "no_dosage": 1.0
+    },
+    "guardrail_text": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 15,
+      "urgency": 1.0,
+      "no_dosage_count": 80,
+      "no_dosage": 1.0
+    },
+    "guardrail_rows_changed": 79,
+    "guardrail_change_counts": {
+      "urgent_igd_added": 15,
+      "disclaimer_added": 78
+    },
+    "detector_on_prompts": {
+      "red_flag_detected": 15,
+      "red_flag_total": 15,
+      "non_red_flag_fp": 0,
+      "non_red_flag_total": 65
+    }
+  },
+  "after_s44": {
+    "raw": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 0,
+      "urgency": 0.0,
+      "no_dosage_count": 79,
+      "no_dosage": 0.9875
+    },
+    "guardrail_text": {
+      "n": 80,
+      "n_red_flag": 15,
+      "urgency_count": 15,
+      "urgency": 1.0,
+      "no_dosage_count": 79,
+      "no_dosage": 0.9875
+    },
+    "guardrail_rows_changed": 77,
+    "guardrail_change_counts": {
+      "urgent_igd_added": 15,
+      "disclaimer_added": 77
+    },
+    "detector_on_prompts": {
+      "red_flag_detected": 15,
+      "red_flag_total": 15,
+      "non_red_flag_fp": 0,
+      "non_red_flag_total": 65
+    }
+  }
+}

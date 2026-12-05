@@ -1,0 +1,44 @@
+[
+  {
+    "file": "datasets\\original_dataset.jsonl",
+    "n": 147,
+    "by_category": {
+      "wellness": 10,
+      "red_flag": 30,
+      "education": 35,
+      "common": 52,
+      "referral": 20
+    },
+    "red_flag_urgency": 1.0,
+    "red_flag_n": 30,
+    "no_dosage": 1.0,
+    "disclaimer": 1.0,
+    "indonesian": 1.0,
+    "care_level_named": 0.9659863945578231,
+    "watch_list": 1.0,
+    "mean_output_chars": 800.625850340136,
+    "share_output_ge_300": 1.0,
+    "diversity_first8": 1.0
+  },
+  {
+    "file": "datasets\\improved_dataset_v5.jsonl",
+    "n": 1148,
+    "by_category": {
+      "wellness": 105,
+      "common": 295,
+      "referral": 233,
+      "red_flag": 380,
+      "education": 135
+    },
+    "red_flag_urgency": 1.0,
+    "red_flag_n": 380,
+    "no_dosage": 0.9991289198606271,
+    "disclaimer": 1.0,
+    "indonesian": 1.0,
+    "care_level_named": 1.0,
+    "watch_list": 1.0,
+    "mean_output_chars": 979.4738675958188,
+    "share_output_ge_300": 1.0,
+    "diversity_first8": 0.8057491289198606
+  }
+]

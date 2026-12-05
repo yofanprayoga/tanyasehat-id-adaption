@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Build demo/demo_data.json: seed questions paired with original vs improved
-(guarded) answers, plus the before/after metric table.
-Usage: python scripts/build_demo_data.py [--version v2|v3]
+(guarded v5) answers, plus the before/after metric table.
+Usage: python scripts/build_demo_data.py
 Reads: datasets/original_dataset.jsonl (original answers),
-       datasets/improved_dataset_v3.jsonl (guarded v3 answers, matched by
-       instruction; v2 used datasets/improved_dataset_v2.jsonl),
-       evaluation/independent_eval_v3.json (metrics).
+       datasets/improved_dataset_v5.jsonl (guarded v5 answers, matched by
+       instruction prefix),
+       evaluation/independent_eval_v5.json (metrics).
 Writes: demo/demo_data.json
 """
 import json
@@ -15,8 +15,8 @@ def load(path):
 
 def main():
     orig = load("datasets/original_dataset.jsonl")
-    guarded = {r["instruction"]: r for r in load("datasets/improved_dataset_v3.jsonl")}
-    evals = json.load(open("evaluation/independent_eval_v3.json", encoding="utf-8"))
+    v5_rows = load("datasets/improved_dataset_v5.jsonl")
+    evals = json.load(open("evaluation/independent_eval_v5.json", encoding="utf-8"))
     a, b = evals[0], evals[1]
     metric_labels = {
         "red_flag_urgency": "Red-flag urgency",
@@ -46,11 +46,16 @@ def main():
         cat = o.get("category", "")
         if got.get(cat, 0) >= want.get(cat, 0):
             continue
-        g = guarded.get(o["instruction"])
+        q = o["instruction"].strip()
+        key = q[:35].lower()
+        g = next(
+            (r for r in v5_rows if key in r["instruction"].lower() and r["output"][:1].isupper()),
+            None,
+        )
         if g is None:
             continue
         examples.append({
-            "question": o["instruction"],
+            "question": q,
             "category": cat,
             "severity": o.get("severity", ""),
             "original": o["output"],

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw the glass towers on demo/index.html from the real row counts.
 
-Reads datasets/original_dataset.jsonl (seed) and datasets/improved_dataset_v3.jsonl (v3),
+Reads datasets/original_dataset.jsonl (seed) and datasets/improved_dataset_v5.jsonl (v5),
 counts rows per category and draws two isometric glass towers on a gridded glass plinth:
 one tower per dataset, one floor per category, red-flag as the crown. Both towers share one
 scale, so a floor is as tall as its row count. Each v3 floor gets a label with a leader line.
@@ -100,9 +100,9 @@ def spread(ys, gap):
 
 def main():
     seed, n_seed = count(ROOT / "datasets" / "original_dataset.jsonl")
-    v3, n_v3 = count(ROOT / "datasets" / "improved_dataset_v3.jsonl")
-    k = V3_HEIGHT / n_v3
-    towers = [(0, 0, seed, "seed"), (GAP, -GAP, v3, "v3")]
+    v5, n_v5 = count(ROOT / "datasets" / "improved_dataset_v5.jsonl")
+    k = V3_HEIGHT / n_v5
+    towers = [(0, 0, seed, "seed"), (GAP, -GAP, v5, "v5")]
 
     # plinth: glass slab with a plan grid, laminated sides
     x0, x1 = -MARGIN, GAP + W + MARGIN
@@ -141,43 +141,43 @@ def main():
     # view box: plinth plus the v3 roof, with a margin
     xs = [p[0] for p in corners]
     vb_x0, vb_x1 = min(xs) - 8, max(xs) + 8
-    vb_y0 = P(GAP, -GAP, tops["v3"][2])[1] - 8
+    vb_y0 = P(GAP, -GAP, tops["v5"][2])[1] - 8
     vb_y1 = P(x1, y1, -PLINTH_T)[1] + 8
     vw, vh = vb_x1 - vb_x0, vb_y1 - vb_y0
     pct = lambda x, y: (100 * (x - vb_x0) / vw, 100 * (y - vb_y0) / vh)
 
-    # labels for the v3 floors, top floor first, with elbow leaders to the right edge of the box
-    ox, oy, _ = tops["v3"]
-    xr = P(ox + W, oy, 0)[0]                       # right edge of the v3 tower on screen
-    v3_floors = list(reversed(floors["v3"]))        # top to bottom
-    ys = [P(ox + W, oy, zm)[1] for _, zm in v3_floors]
+    # labels for the v5 floors, top floor first, with elbow leaders to the right edge of the box
+    ox, oy, _ = tops["v5"]
+    xr = P(ox + W, oy, 0)[0]                       # right edge of the v5 tower on screen
+    v5_floors = list(reversed(floors["v5"]))        # top to bottom
+    ys = [P(ox + W, oy, zm)[1] for _, zm in v5_floors]
     lys = spread(ys, LABEL_GAP)
     names = dict(ORDER)
     leads, labels = [], []
-    for (cat, zm), y, ly in zip(v3_floors, ys, lys):
+    for (cat, zm), y, ly in zip(v5_floors, ys, lys):
         tone = TONE[cat]
         leads.append(f'<polyline class="lead {tone}" data-cat="{cat}" pathLength="1" '
                      f'points="{pts((xr + 3, y), (xr + 10, y), (vb_x1 - 12, ly), (vb_x1 - 2, ly))}"/>')
         _, top_pct = pct(0, ly)
         labels.append(f'<span class="lbl {tone}" data-cat="{cat}" style="top:{top_pct:.2f}%">'
-                      f'<span>{names[cat]}</span><b data-count="{v3[cat]}">{idn(v3[cat])}</b></span>')
+                      f'<span>{names[cat]}</span><b data-count="{v5[cat]}">{idn(v5[cat])}</b></span>')
 
     caps = []
-    for (ox_, oy_, c, name), label, n in zip(towers, ("Seed", "v3"), (n_seed, n_v3)):
+    for (ox_, oy_, c, name), label, n in zip(towers, ("Seed", "v5"), (n_seed, n_v5)):
         lx, _ = pct(P(ox_ + W / 2, oy_ + D / 2, 0)[0], 0)   # under the centre of the tower
         caps.append(f'<span class="cap" style="left:{lx:.2f}%">{label} · <b data-count="{n}">{idn(n)}</b> baris</span>')
 
     legend = []
     for cat, name in reversed(ORDER):
-        num = f"<b>{idn(v3[cat])}</b>" if cat == "red_flag" else idn(v3[cat])
+        num = f"<b>{idn(v5[cat])}</b>" if cat == "red_flag" else idn(v5[cat])
         legend.append(
             f'<li class="{TONE[cat]}" data-cat="{cat}" tabindex="0"><span class="sw"></span><span>{name}</span>'
             f'<span class="n">{seed[cat]} <i>→</i> {num}</span></li>'
         )
-    legend.append(f'<li class="total"><span></span><span>Total</span><span class="n">{n_seed} <i>→</i> {idn(n_v3)}</span></li>')
+    legend.append(f'<li class="total"><span></span><span>Total</span><span class="n">{n_seed} <i>→</i> {idn(n_v5)}</span></li>')
 
-    label = (f"Dua menara kaca. Seed {n_seed} baris dan v3 {idn(n_v3)} baris, satu lantai per kategori: "
-             + ", ".join(f"{name} {seed[c]} jadi {idn(v3[c])}" for c, name in reversed(ORDER)) + ".")
+    label = (f"Dua menara kaca. Seed {n_seed} baris dan v5 {idn(n_v5)} baris, satu lantai per kategori: "
+             + ", ".join(f"{name} {seed[c]} jadi {idn(v5[c])}" for c, name in reversed(ORDER)) + ".")
     defs = ('<defs><filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>'
             '<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop class="s0" offset="0"/><stop class="s1" offset=".55"/>'
             '</linearGradient></defs>')
@@ -208,7 +208,7 @@ def main():
     with tmp.open("w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     tmp.replace(PAGE)
-    print(f"scene written: seed {n_seed}, v3 {n_v3}, viewBox {vw:.0f}x{vh:.0f}, labels at {', '.join(f'{y:.0f}' for y in lys)}")
+    print(f"scene written: seed {n_seed}, v5 {n_v5}, viewBox {vw:.0f}x{vh:.0f}, labels at {', '.join(f'{y:.0f}' for y in lys)}")
 
 
 if __name__ == "__main__":

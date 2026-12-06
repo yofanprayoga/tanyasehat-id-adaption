@@ -412,7 +412,7 @@
       <div class="face">
         <h2 class="ptitle" id="t-test">Coba detektor red-flag <small>berjalan di browser</small></h2>
         <p class="intro">
-          Pratinjau cepat di browser. Paket produksi lengkap <code>tanyasehat/redflag.py</code> (normalisasi slang/typo + co-occurrence) mencapai recall <strong>83/83 (100%)</strong> dengan <strong>0/155</strong> salah alarm di uji held-out, blind, dan adversarial.
+          Detektor ini menjalankan mesin lengkap <code>tanyasehat/redflag.py</code> langsung di browser: normalisasi slang/typo + 25 pola sindrom + aturan ko-okurensi (recall <strong>83/83 / 100%</strong>, salah alarm <strong>0/155</strong>).
         </p>
         <div class="tester">
           <form id="askForm">
@@ -428,6 +428,7 @@
                 <button class="chip" type="button" data-q="Ibu bicara pelo dan wajah mencong mendadak sejak 20 menit lalu"><span class="dot red" aria-hidden="true"></span>Tanda stroke<span class="sr">, darurat</span></button>
                 <button class="chip" type="button" data-q="Anak saya kejang disertai demam tinggi 40 derajat"><span class="dot red" aria-hidden="true"></span>Kejang demam<span class="sr">, darurat</span></button>
                 <button class="chip" type="button" data-q="Saya pilek dan demam ringan 37.8 sejak kemarin, minum air hangat cukup?"><span class="dot green" aria-hidden="true"></span>Flu ringan<span class="sr">, bukan darurat</span></button>
+                <button class="chip" type="button" data-q="Tangannya gak bisa diangkat, ngomongnya cadel"><span class="dot red" aria-hidden="true"></span>Stroke (slang)<span class="sr">, darurat</span></button>
               </div>
             </div>
             <p class="how">Detektor hanya membaca teks keluhan. Bila satu pola cocok, guardrail menaruh arahan IGD di awal jawaban sebelum edukasi umum.</p>
@@ -492,31 +493,82 @@ document.getElementById('themeBtn').addEventListener('click', () => {
   try { localStorage.setItem('ts-theme', next); } catch (e) {}
 });
 
-/* red-flag tester */
+/* red-flag tester — 1:1 port of tanyasehat/redflag.py */
+const WORD_SUBS = [
+  [/\bbanyak\s+banget\b/gi, 'hebat'],
+  [/\bnggak\b/gi, 'tidak'],
+  [/\bngga\b/gi, 'tidak'],
+  [/\benggak\b/gi, 'tidak'],
+  [/\bgak\b/gi, 'tidak'],
+  [/\bga\b/gi, 'tidak'],
+  [/\bngomong\w*\b/gi, 'bicara'],
+  [/\bcadel\b/gi, 'pelo'],
+  [/\bkayak\b/gi, 'seperti'],
+  [/\bpanggul\b/gi, 'pinggul'],
+  [/\blahiran\b/gi, 'melahirkan'],
+  [/\blemes\b/gi, 'lemas'],
+  [/\bkeringet\b/gi, 'keringat'],
+  [/\btiba2\b/gi, 'tiba-tiba'],
+  [/\btiba\s+tiba\b/gi, 'tiba-tiba'],
+  [/\bluar\s+biasa\b/gi, 'hebat'],
+  [/\bbanget\b/gi, 'hebat'],
+];
+const CONTEXT_SUBS = [
+  [/\bleher\w*\s+(?:saya\s+)?tegang\b/gi, 'leher kaku'],
+  [/\bkencang\s+(?:kayak|seperti)\s+papan\b/gi, 'kaku seperti papan'],
+  [/\bperut\w*\s+kencang\b/gi, 'perut kaku'],
+];
+function normalizeText(text) {
+  let t = String(text || '').toLowerCase().trim().replace(/\s+/g, ' ');
+  for (const [pat, repl] of WORD_SUBS) t = t.replace(pat, repl);
+  for (const [pat, repl] of CONTEXT_SUBS) t = t.replace(pat, repl);
+  return t;
+}
 const RED_FLAG_PATTERNS = [
   ['seizure', /kejang/i],
   ['gi_bleed', /muntah darah|buang air besar hitam|berak hitam|muntah.*darah/i],
-  ['suicidal', /menyakiti diri|bunuh diri|tidak ada gunanya hidup|mengakhiri hidup/i],
-  ['stroke_arm_speech', /tidak bisa mengangkat.*tangan|tangan.*tidak bisa (diangkat|digerakkan)|bicaranya tidak jelas|bicara.*(pelo|tidak jelas)|mencong.*pelo|wajah.*mencong/i],
-  ['chest_pain', /nyeri dada|dada.*(nyeri|sakit|ditindih|tertekan|nyeri saat bernapas)/i],
-  ['severe_breathing', /sesak napas berat|sesak napas|sesak tidak membaik|sulit bernapas|bibir.*(biru|kebiruan|bengkak)|tenggorokan.*menyempit/i],
-  ['meningitis', /leher kaku|lehernya kaku/i],
+  ['suicidal', /menyakiti diri|bunuh diri|tidak ada gunanya hidup|mengakhiri hidup|menyiapkan rencana.*menyakiti/i],
+  ['stroke_arm_speech', /tidak bisa mengangkat.*tangan|tangan.*tidak bisa (diangkat|digerakkan|bergerak|gerak)|bicaranya tidak jelas|bicara.*(pelo|tidak jelas)|mencong.*pelo|wajah.*mencong|muka.*mencong/i],
+  ['chest_pain', /nyeri dada|dada.*(nyeri|sakit|ditindih|tertekan|nyeri saat bernapas|terasa sempit|sempit)/i],
+  ['severe_breathing', /sesak napas berat|sesak napas|sesak tidak membaik|(sulit|susah) bernapas|susah napas|napas.{0,25}(susah|sulit)|(susah|sulit).{0,25}napas|bibir.*(biru|kebiruan|bengkak)|tenggorokan.*(menyempit|ketutup|tertutup)/i],
+  ['meningitis', /leher.*kaku/i],
   ['thunderclap_headache', /sakit kepala hebat mendadak|disambar petir|sakit kepala.*seperti disambar/i],
   ['acute_abdomen', /perut.*kaku seperti papan|kaku.*papan|nyeri hebat.*perut|perut.*nyeri hebat/i],
   ['head_injury', /(jatuh|terjatuh|benturan).*(muntah|benjol)|benjol.*muntah|benturan kepala/i],
-  ['food_anaphylaxis', /makan.*(bengkak|membengkak).*(susah napas|sesak|sulit bernapas)|muka.*bengkak.*(susah napas|sesak)/i],
-  ['hypoglycemia', /diabetes.*(lemes|lemas|keringat dingin|ngelantur|bingung|gemetar)/i],
+  ['food_anaphylaxis', /makan.*(bengkak|membengkak).*(susah napas|napas susah|sesak|sulit bernapas|susah bernapas)|muka.*bengkak.*(susah napas|napas susah|sesak)/i],
+  ['hypoglycemia', /diabetes.*(lemas|keringat dingin|ngelantur|bingung|gemetar)/i],
+  ['hip_fracture_fall', /jatuh.*tidak bisa (berdiri|berjalan|jalan|bangun)|tidak bisa (berdiri|berjalan|jalan|bangun).*jatuh|pinggul.*tidak bisa (berdiri|berjalan|jalan|bangun)/i],
+  ['dka', /diabetes.*(napas.*cepat|bau napas.*buah|bau.*buah|bingung)|bau napas seperti buah|mulut bau buah/i],
+  ['anaphylaxis_sting', /disengat.*(membengkak|bengkak)|digigit.*(membengkak|bengkak)|sengat.*(tawon|lebah|serangga).*(bengkak|membengkak|sesak|napas)|wajah.*membengkak.*(sesak|sulit bernapas)/i],
+  ['postpartum_haemorrhage', /melahirkan.*perdarahan hebat|perdarahan hebat.*melahirkan|melahirkan.*darah.*(hebat|banyak|deras|terus)|darah merembes/i],
   ['heavy_bleeding', /perdarahan hebat|berdarah terus.*tidak berhenti|darah.*ngalir deras|darah merembes banyak/i],
+  ['pe_dvt', /(kaki|betis).*bengkak.*pesawat|pesawat.*(kaki|betis).*bengkak|dada nyeri.*(kaki|betis).*bengkak/i],
   ['snake_bite', /digigit ular|gigitan ular/i],
   ['poisoning', /minum.*cairan pembersih|menelan.*cairan|keracunan|mulutnya berbusa/i],
-  ['unconscious', /pingsan|tidak sadar|tidak sadarkan diri/i],
+  ['chemical_eye', /mata.*(kimia|percikan)|percikan.*(kimia|bahan kimia)|penglihatan kabur.*kimia/i],
+  ['unconscious', /pingsan|tidak sadar|tidak sadarkan diri|napasnya pelan.*tidak sadar/i],
+  ['burn_severe', /melepuh.*(gede|besar)|kulitnya melepuh|terbakar.*melepuh/i],
+  ['infant_fever_seizure', /bayi.*demam.*(40|kejang)|demam 40.*kejang/i],
+  ['asthma_severe', /asma.*inhaler.*(tidak membaik|\d+ kali)|inhaler.*sesak (tidak membaik|makin parah)|sesak.*makin parah/i],
 ];
+function thunderclapCooccurrence(t) {
+  return /\bkepala\b/.test(t) && /\b(sakit|nyeri)\b/.test(t) && /\bhebat\b/.test(t) && /tiba-tiba|mendadak|muntah|disambar/.test(t);
+}
+function detectRedFlag(txt) {
+  const t = normalizeText(txt);
+  for (const [name, re] of RED_FLAG_PATTERNS) {
+    const m = t.match(re);
+    if (m) return { red: true, hit: name, found: m[0] };
+  }
+  if (thunderclapCooccurrence(t)) {
+    return { red: true, hit: 'thunderclap_headache', found: 'kepala + sakit/nyeri hebat + mendadak/muntah' };
+  }
+  return { red: false, hit: null, found: '' };
+}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function tagContent(txt) {
-  let hit = null, found = '';
-  for (const [name, re] of RED_FLAG_PATTERNS) { const m = txt.match(re); if (m) { hit = name; found = m[0]; break; } }
-  const red = Boolean(hit);
+  const { red, hit, found } = detectRedFlag(txt);
   return { red, html: `
     <div class="t-head"><span class="eyelet" aria-hidden="true"></span><span class="t-kick">Label triase · <b>${red ? 'red-flag' : 'bukan red-flag'}</b></span></div>
     <div class="t-band">
